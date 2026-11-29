@@ -48,9 +48,18 @@ async function rss(s) {
   return items.filter((a) => a.published).map((a) => post(s.id, `rss-${a.id}`, a.summary ? `${a.title}. ${a.summary}` : a.title, a.url, a.published, false));
 }
 
-const READ = { telegram, bluesky, rss };
-const results = await Promise.allSettled(SOURCES.map((s) => READ[s.kind](s)));
-const failures = results.map((r, i) => (r.status === "rejected" ? `${SOURCES[i].kind} ${SOURCES[i].source}: ${r.reason.message ?? r.reason}` : null)).filter(Boolean);
+// t.me refuses bursts of parallel requests from one address, so Telegram channels are read one after another.
+const settle = (p) => p.then((value) => ({ status: "fulfilled", value }), (reason) => ({ status: "rejected", reason }));
+const results = new Array(SOURCES.length);
+await Promise.all([
+  (async () => {
+    for (const [i, s] of SOURCES.entries()) if (s.kind === "telegram") results[i] = await settle(telegram(s));
+  })(),
+  ...SOURCES.map(async (s, i) => {
+    if (s.kind !== "telegram") results[i] = await settle(s.kind === "bluesky" ? bluesky(s) : rss(s));
+  }),
+]);
+const failures = results.map((r, i) => (r.status === "rejected" ? `${SOURCES[i].kind} ${SOURCES[i].source}: ${r.reason.message ?? r.reason}${r.reason.cause ? ` (${r.reason.cause.code ?? r.reason.cause.message})` : ""}` : null)).filter(Boolean);
 results.forEach((r, i) => console.log(`${r.status === "fulfilled" ? r.value.length + " posts" : "FAILED"}  ${SOURCES[i].kind} ${SOURCES[i].source}`));
 if (failures.length > SOURCES.length / 4) throw new Error(`${failures.length} of ${SOURCES.length} OSINT sources failed:\n${failures.join("\n")}`);
 if (failures.length) console.warn(`::warning::${failures.length} OSINT source(s) skipped this run:\n${failures.join("\n")}`);
