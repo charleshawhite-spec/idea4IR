@@ -1,69 +1,89 @@
-import { QuoteRow } from "../components/MarketParts";
+import { useState } from "react";
+import { QuoteCard } from "../components/MarketParts";
 import { COUNTRIES } from "../data/countries";
 import { country } from "../lib/countries";
-import { fmtFigure, useMarkets, type Quote } from "../lib/markets";
+import { fmtFigure, useMarkets, type MarketsFile, type Quote } from "../lib/markets";
 import { useStore } from "../lib/store";
 
-const GROUPS: Quote["group"][] = ["Stock indices", "Index funds", "Bonds", "Currencies", "Commodities"];
+const REGIONS = ["World", "Americas", "Europe", "Asia-Pacific", "Middle East and Africa"] as const;
+type MarketRegion = (typeof REGIONS)[number];
+
+function regionOf(q: Quote): MarketRegion {
+  if (q.country === null) return "World";
+  const c = country(q.country);
+  if (c.region === "Americas") return "Americas";
+  if (c.region === "Europe") return "Europe";
+  if (c.region === "Africa" || c.subregion === "Western Asia") return "Middle East and Africa";
+  return "Asia-Pacific";
+}
+
+const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
 
 export function Markets() {
   const markets = useMarkets();
   const { profile } = useStore();
-  const watch = profile && profile.kind !== "observer" ? profile.watch : COUNTRIES.map((c) => c.code);
-  const mine = (q: Quote) => q.country !== null && watch.includes(q.country);
+  const [region, setRegion] = useState<MarketRegion>("World");
+  const [pick, setPick] = useState(profile && profile.kind !== "observer" ? country(profile.watch[0]!).name : "United States");
 
   return (
     <div className="stack">
       <div className="page-head">
         <h1>Markets and public finances</h1>
-        <p className="hint">Prices are delayed and show the last trade or close, with the change from the previous close and the last month as a line. Collected every hour from Yahoo Finance's public charts. Bond yields are OECD monthly averages; public finances are the latest World Bank figures, with the year.</p>
+        <p className="hint">Delayed prices, collected every hour from Yahoo Finance's public charts. Green is up, red is down; the line is the last month. Bond yields are OECD monthly averages; other country figures are the World Bank's latest year. Not investment advice.</p>
       </div>
       {markets.status === "loading" && <p className="hint">Loading market data…</p>}
       {markets.status === "error" && <p className="error">Market data could not be loaded ({markets.message}).</p>}
       {markets.status === "ready" && (
         <>
-          {GROUPS.map((g) => {
-            const list = markets.file.quotes.filter((q) => q.group === g).sort((a, b) => Number(mine(b)) - Number(mine(a)));
-            return list.length > 0 && (
-              <section key={g} className="mkt">
-                <h2>{g}</h2>
-                <table className="quotes fixed">
-                  <colgroup><col style={{ width: "38%" }} /><col style={{ width: "17%" }} /><col style={{ width: "12%" }} /><col style={{ width: "18%" }} /><col style={{ width: "15%" }} /></colgroup>
-                  <thead><tr><th>Name</th><th className="num">Last</th><th className="num">Day</th><th>1 month</th><th>As of</th></tr></thead>
-                  <tbody>{list.map((q) => <QuoteRow key={q.symbol} q={q} />)}</tbody>
-                </table>
-              </section>
-            );
-          })}
+          <CountryPanel file={markets.file} name={pick} setName={setPick} />
           <section className="mkt">
-            <h2>Public finances{profile && profile.kind !== "observer" ? " in your countries" : ""}</h2>
-            <p className="hint">Government debt and budget balance are central government figures; many countries report them late or not at all.</p>
-            <div className="tablewrap">
-              <table className="quotes">
-                <thead><tr><th>Country</th><th className="num">GDP growth</th><th className="num">Inflation</th><th className="num">10-year yield</th><th className="num">Gov. debt, % GDP</th><th className="num">Budget balance, % GDP</th><th className="num">Current account, % GDP</th></tr></thead>
-                <tbody>
-                  {watch.map(country).sort((a, b) => a.name.localeCompare(b.name)).map((c) => {
-                    const e = markets.file.economy[c.code] ?? {};
-                    const y = markets.file.yields[c.code];
-                    return (
-                      <tr key={c.code}>
-                        <td><b>{c.name}</b></td>
-                        <td className="num">{fmtFigure(e.growth)}</td>
-                        <td className="num">{fmtFigure(e.inflation)}</td>
-                        <td className="num">{y ? `${y.value.toFixed(2)}% (${y.period})` : "–"}</td>
-                        <td className="num">{fmtFigure(e.debt)}</td>
-                        <td className="num">{fmtFigure(e.balance)}</td>
-                        <td className="num">{fmtFigure(e.current)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            <h2>Markets by region</h2>
+            <div className="tabs" role="tablist">
+              {REGIONS.map((r) => <button key={r} role="tab" aria-selected={region === r} onClick={() => setRegion(r)}>{r}</button>)}
             </div>
+            {(["Stock indices", "Index funds", "Bonds", "Currencies", "Commodities"] as const).map((g) => {
+              const list = markets.file.quotes.filter((q) => q.group === g && regionOf(q) === region);
+              return list.length > 0 && (
+                <div key={g} className="qgroup">
+                  <h3>{g}</h3>
+                  <div className="qgrid">{list.map((q) => <QuoteCard key={q.symbol} q={q} />)}</div>
+                </div>
+              );
+            })}
           </section>
-          <p className="hint">Updated {new Date(markets.file.fetchedAt).toLocaleString(document.documentElement.lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}. Not investment advice.</p>
+          <p className="hint">Updated {new Date(markets.file.fetchedAt).toLocaleString(document.documentElement.lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.</p>
         </>
       )}
     </div>
+  );
+}
+
+/** One country at a glance: pick it from the list or type to search. */
+function CountryPanel({ file, name, setName }: { file: MarketsFile; name: string; setName: (n: string) => void }) {
+  const c = SORTED.find((x) => x.name.toLowerCase() === name.trim().toLowerCase());
+  const e = c ? file.economy[c.code] : undefined;
+  const y = c ? file.yields[c.code] : undefined;
+  const quotes = c ? file.quotes.filter((q) => q.country === c.code) : [];
+  const tone = (n: number | undefined, goodWhenHigh: boolean) => (n === undefined ? "" : (n >= 0) === goodWhenHigh ? "up" : "down");
+  return (
+    <section className="mkt">
+      <h2>Country</h2>
+      <div className="row">
+        <input id="mk-country" list="mk-countries" aria-label="Country" placeholder="Type or pick a country" value={name} onChange={(ev) => setName(ev.target.value)} onFocus={(ev) => ev.target.select()} />
+        <datalist id="mk-countries">{SORTED.map((x) => <option key={x.code} value={x.name} />)}</datalist>
+      </div>
+      {!c ? <p className="hint">Pick a country from the list.</p> : (
+        <>
+          <dl className="kpis">
+            <div><dt>10-year bond yield</dt><dd>{y ? `${y.value.toFixed(2)}%` : "–"}</dd><span className="hint">{y ? y.period : "no OECD data"}</span></div>
+            <div><dt>GDP growth</dt><dd className={tone(e?.growth?.value, true)}>{e?.growth ? `${e.growth.value.toFixed(1)}%` : "–"}</dd><span className="hint">{e?.growth?.year ?? "no data"}</span></div>
+            <div><dt>Inflation</dt><dd>{e?.inflation ? `${e.inflation.value.toFixed(1)}%` : "–"}</dd><span className="hint">{e?.inflation?.year ?? "no data"}</span></div>
+            <div><dt>Government debt</dt><dd>{e?.debt ? `${e.debt.value.toFixed(0)}%` : "–"}</dd><span className="hint">{e?.debt ? `of GDP, ${e.debt.year}` : "no data"}</span></div>
+            <div><dt>Budget balance</dt><dd className={tone(e?.balance?.value, true)}>{fmtFigure(e?.balance).split(" ")[0]}</dd><span className="hint">{e?.balance ? `of GDP, ${e.balance.year}` : "no data"}</span></div>
+          </dl>
+          {quotes.length > 0 ? <div className="qgrid">{quotes.map((q) => <QuoteCard key={q.symbol} q={q} />)}</div> : <p className="hint">No market prices for {c.name} in our list yet.</p>}
+        </>
+      )}
+    </section>
   );
 }

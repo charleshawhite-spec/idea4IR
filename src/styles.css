@@ -477,3 +477,22 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .folders > input { width: 100% }
 .folders ul + ul { border-top: 2px solid var(--line) }
 .clip.pinned { box-shadow: inset 3px 0 var(--mark); padding-inline-start: 12px }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line) }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; font-weight: 700; color: var(--muted); cursor: pointer }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--mark) }
+.qgroup { display: flex; flex-direction: column; gap: 10px; margin-top: 8px }
+.qgroup h3 { font-size: 18px }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px }
+.qcard { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 3px; padding: 12px 14px; background: var(--bg) }
+.qname { font-size: 14px; font-weight: 700; color: var(--muted) }
+.qprice { font-family: var(--f-head); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums }
+.qchg { font-size: 14px }
+.qcard .spark { width: 100%; height: 44px; margin-top: 4px }
+.up { color: var(--pos) } .down { color: var(--high) }
+#mk-country { font-size: 18px; padding: 9px 12px; width: min(420px, 100%) }
+.kpis { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
+.kpis div { padding: 12px 14px 12px 0; display: flex; flex-direction: column; gap: 2px }
+.kpis div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 14px }
+.kpis dt { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em }
+.kpis dd { margin: 0; font-family: var(--f-head); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums }
+.kpis .hint { font-size: 13px }
