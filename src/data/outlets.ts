@@ -64,6 +64,28 @@ export const OUTLETS: Outlet[] = [
   // Oceania
   { id: "abc", name: "ABC News (Australia)", url: "https://www.abc.net.au/news", lean: "Centre", ownership: "Public media", reliability: "High", covers: "Oceania", note: "Australian public broadcaster" },
   { id: "rnzpacific", name: "RNZ Pacific", url: "https://www.rnz.co.nz/international/pacific-news", lean: "Centre", ownership: "Public media", reliability: "High", covers: "Oceania", note: "New Zealand public radio, Pacific desk" },
+  // Added for wider regional and political spread
+  { id: "telegraph", name: "The Telegraph", url: "https://www.telegraph.co.uk", lean: "Centre-right", ownership: "Private", reliability: "High", covers: c("GB"), note: "British daily" },
+  { id: "foxnews", name: "Fox News", url: "https://www.foxnews.com", lean: "Right", ownership: "Private", reliability: "Mixed", covers: c("US"), note: "US cable news network" },
+  { id: "independent", name: "The Independent", url: "https://www.independent.co.uk", lean: "Centre-left", ownership: "Private", reliability: "High", covers: c("GB"), note: "British online daily" },
+  { id: "npr", name: "NPR", url: "https://www.npr.org", lean: "Centre-left", ownership: "Public media", reliability: "High", covers: c("US"), note: "US public radio" },
+  { id: "cbc", name: "CBC News", url: "https://www.cbc.ca/news", lean: "Centre-left", ownership: "Public media", reliability: "High", covers: c("CA"), note: "Canadian public broadcaster" },
+  { id: "euronews", name: "Euronews", url: "https://www.euronews.com", lean: "Centre", ownership: "Private", reliability: "High", covers: "Europe", note: "Pan-European broadcaster" },
+  { id: "timesofisrael", name: "The Times of Israel", url: "https://www.timesofisrael.com", lean: "Centre", ownership: "Private", reliability: "High", covers: c("IL PS"), note: "Israeli online daily" },
+  { id: "jpost", name: "The Jerusalem Post", url: "https://www.jpost.com", lean: "Centre-right", ownership: "Private", reliability: "Mixed", covers: c("IL"), note: "Israeli daily" },
+  { id: "mee", name: "Middle East Eye", url: "https://www.middleeasteye.net", lean: "Centre-left", ownership: "Private", reliability: "Mixed", covers: c("EG IL PS LB SY JO IQ SA YE IR TR QA AE"), note: "London-based Middle East news site" },
+  { id: "anadolu", name: "Anadolu Agency", url: "https://www.aa.com.tr/en", lean: "State-aligned", ownership: "State-controlled", reliability: "Mixed", covers: c("TR"), note: "Turkish state news agency" },
+  { id: "tass", name: "TASS", url: "https://tass.com", lean: "State-aligned", ownership: "State-controlled", reliability: "Low", covers: c("RU"), note: "Russian state news agency; useful for the Kremlin's position" },
+  { id: "globaltimes", name: "Global Times", url: "https://www.globaltimes.cn", lean: "State-aligned", ownership: "State-controlled", reliability: "Low", covers: c("CN"), note: "Chinese state-run tabloid; useful for Beijing's position" },
+  { id: "toi", name: "The Times of India", url: "https://timesofindia.indiatimes.com", lean: "Centre-right", ownership: "Private", reliability: "Mixed", covers: c("IN"), note: "Indian national daily" },
+  { id: "japantimes", name: "The Japan Times", url: "https://www.japantimes.co.jp", lean: "Centre", ownership: "Private", reliability: "High", covers: c("JP"), note: "Japanese English-language daily" },
+  { id: "bangkokpost", name: "Bangkok Post", url: "https://www.bangkokpost.com", lean: "Centre", ownership: "Private", reliability: "High", covers: c("TH"), note: "Thai English-language daily" },
+  { id: "africanews", name: "Africanews", url: "https://www.africanews.com", lean: "Centre", ownership: "Private", reliability: "High", covers: "Africa", note: "Pan-African broadcaster" },
+  { id: "mg", name: "Mail & Guardian", url: "https://mg.co.za", lean: "Centre-left", ownership: "Private", reliability: "High", covers: c("ZA"), note: "South African weekly" },
+  { id: "mercopress", name: "MercoPress", url: "https://en.mercopress.com", lean: "Centre", ownership: "Private", reliability: "Mixed", covers: "Americas", note: "South Atlantic and Mercosur news agency" },
+  { id: "eurasianet", name: "Eurasianet", url: "https://eurasianet.org", lean: "Centre", ownership: "Nonprofit", reliability: "High", covers: c("KZ KG TJ TM UZ AZ AM GE"), note: "Central Asia and the Caucasus" },
+  { id: "nationalreview", name: "National Review", url: "https://www.nationalreview.com", lean: "Right", ownership: "Private", reliability: "Mixed", covers: c("US"), note: "US conservative magazine" },
+  { id: "thenation", name: "The Nation", url: "https://www.thenation.com", lean: "Left", ownership: "Private", reliability: "Mixed", covers: c("US"), note: "US progressive magazine" },
 ];
 
 export const LEANS = ["Left", "Centre-left", "Centre", "Centre-right", "Right", "State-aligned"] as const;

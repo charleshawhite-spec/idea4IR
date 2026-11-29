@@ -142,5 +142,121 @@
   {
     "outlet": "diplomat",
     "url": "https://thediplomat.com/feed/"
+  },
+  {
+    "outlet": "fp",
+    "url": "https://foreignpolicy.com/feed/"
+  },
+  {
+    "outlet": "cgtn",
+    "url": "https://www.cgtn.com/subscribe/rss/section/world.xml"
+  },
+  {
+    "outlet": "globe",
+    "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/"
+  },
+  {
+    "outlet": "nikkei",
+    "url": "https://asia.nikkei.com/rss/feed/nar"
+  },
+  {
+    "outlet": "thenational",
+    "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml"
+  },
+  {
+    "outlet": "lemonde",
+    "url": "https://www.lemonde.fr/en/rss/une.xml"
+  },
+  {
+    "outlet": "spiegel",
+    "url": "https://www.spiegel.de/international/index.rss"
+  },
+  {
+    "outlet": "haaretz",
+    "url": "https://www.haaretz.com/srv/haaretz-latest-headlines"
+  },
+  {
+    "outlet": "telegraph",
+    "url": "https://www.telegraph.co.uk/world-news/rss.xml"
+  },
+  {
+    "outlet": "foxnews",
+    "url": "https://moxie.foxnews.com/google-publisher/world.xml"
+  },
+  {
+    "outlet": "independent",
+    "url": "https://www.independent.co.uk/news/world/rss"
+  },
+  {
+    "outlet": "npr",
+    "url": "https://feeds.npr.org/1004/rss.xml"
+  },
+  {
+    "outlet": "cbc",
+    "url": "https://www.cbc.ca/webfeed/rss/rss-world"
+  },
+  {
+    "outlet": "euronews",
+    "url": "https://www.euronews.com/rss?level=theme&name=news"
+  },
+  {
+    "outlet": "timesofisrael",
+    "url": "https://www.timesofisrael.com/feed/"
+  },
+  {
+    "outlet": "jpost",
+    "url": "https://www.jpost.com/rss/rssfeedsheadlines.aspx"
+  },
+  {
+    "outlet": "mee",
+    "url": "https://www.middleeasteye.net/rss"
+  },
+  {
+    "outlet": "anadolu",
+    "url": "https://www.aa.com.tr/en/rss/default?cat=world"
+  },
+  {
+    "outlet": "tass",
+    "url": "https://tass.com/rss/v2.xml"
+  },
+  {
+    "outlet": "globaltimes",
+    "url": "https://www.globaltimes.cn/rss/outbrain.xml"
+  },
+  {
+    "outlet": "toi",
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"
+  },
+  {
+    "outlet": "japantimes",
+    "url": "https://www.japantimes.co.jp/feed/"
+  },
+  {
+    "outlet": "bangkokpost",
+    "url": "https://www.bangkokpost.com/rss/data/world.xml"
+  },
+  {
+    "outlet": "africanews",
+    "url": "https://www.africanews.com/feed/rss"
+  },
+  {
+    "outlet": "mg",
+    "url": "https://mg.co.za/feed/"
+  },
+  {
+    "outlet": "mercopress",
+    "url": "https://en.mercopress.com/rss/"
+  },
+  {
+    "outlet": "eurasianet",
+    "url": "https://eurasianet.org/feed"
+  },
+  {
+    "outlet": "nationalreview",
+    "url": "https://www.nationalreview.com/feed/"
+  },
+  {
+    "outlet": "thenation",
+    "url": "https://www.thenation.com/feed/?post_type=article"
   }
 ]
