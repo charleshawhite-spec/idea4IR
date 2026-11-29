@@ -75,11 +75,36 @@ export interface Article {
   countries: string[]; // ISO codes named in the title or summary
 }
 
+/** A story as the daily run writes it: article ids, grouped by shared headline words. */
+export interface StoryRecord {
+  id: string;
+  country: string; // ISO code
+  topic: string | null;
+  articles: string[]; // article ids, newest first
+}
+
+/** public/news/articles.json */
 export interface NewsFile {
   fetchedAt: string;
   feeds: number;
   articles: Article[];
+  stories: StoryRecord[];
 }
+
+/** An AI note on one story, written only from its linked articles. */
+export interface AiNote {
+  summary: string;
+  implications: Record<"country" | "ngo" | "igo" | "mnc", string>;
+}
+
+/** public/news/summaries.json, keyed by the story's lead article id. */
+export interface SummariesFile {
+  model: string;
+  generatedAt: string;
+  items: Record<string, AiNote>;
+}
+
+export type News = NewsFile & { summaries: SummariesFile };
 
 /** Articles about one country that share enough headline words to be the same development. */
 export interface Story {
@@ -88,4 +113,5 @@ export interface Story {
   topic: string | null;
   articles: Article[]; // newest first
   outlets: Outlet[]; // distinct outlets that reported it
+  ai: AiNote | null; // only the most-reported stories get one
 }

@@ -2,7 +2,7 @@
 
 A website for a political early-warning brief built on real news. You choose who you are (a government, an NGO, an international organisation or a multinational company), pick the countries you watch and the focus areas you care about, and get ranked alerts with claim-level sourcing, a sources list and a one-page note.
 
-> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every morning. Grouping and ranking are automatic word matching and are not checked by an editor. There are no AI summaries yet.
+> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every morning. Grouping and ranking are automatic word matching and are not checked by an editor. The 30 most-reported stories get a short AI summary, written only from their linked articles and labelled as AI.
 
 ## Run it
 
@@ -91,7 +91,7 @@ Menus, headings and the home page are translated into the six official UN langua
 
 ## Next steps
 
-1. **AI summaries and "what it means for you"**, grounded only in the linked articles. Needs an AI API key and a small server to keep it secret (for example a Cloudflare Worker); a public static site cannot hold a key.
+1. **AI summaries for more stories.** `scripts/summarize.mjs` runs in the daily workflow and uses GitHub Models (free tier, `openai/gpt-4o-mini`) with the workflow's built-in `GITHUB_TOKEN` (permission `models: read`), so no key or extra account is needed. The free tier is rate-limited, which is why only the top 30 stories are summarised.
 2. Feeds in local languages (Arabic, French, Spanish, Russian, Chinese) with translation.
 3. Email digest and instant alerts using the saved delivery settings.
 4. Accounts and shared focus areas for a team.

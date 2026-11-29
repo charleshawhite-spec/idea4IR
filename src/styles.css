@@ -303,3 +303,5 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 .figures div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 10px; border-top: 1px solid var(--line) }
 .figures dt { font-family: var(--f-head); font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent) }
 .figures dd { margin: 0; font-size: 15px; color: var(--muted) }
+.ai-note { display: flex; flex-direction: column; gap: 6px; border-left: 3px solid var(--mark); padding-left: 12px }
+.ai-note p { margin: 0 }
