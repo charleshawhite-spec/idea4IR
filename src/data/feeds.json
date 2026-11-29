@@ -176,10 +176,6 @@
     "url": "https://www.haaretz.com/srv/haaretz-latest-headlines"
   },
   {
-    "outlet": "telegraph",
-    "url": "https://www.telegraph.co.uk/world-news/rss.xml"
-  },
-  {
     "outlet": "foxnews",
     "url": "https://moxie.foxnews.com/google-publisher/world.xml"
   },
@@ -198,10 +194,6 @@
   {
     "outlet": "euronews",
     "url": "https://www.euronews.com/rss?level=theme&name=news"
-  },
-  {
-    "outlet": "timesofisrael",
-    "url": "https://www.timesofisrael.com/feed/"
   },
   {
     "outlet": "jpost",
@@ -240,16 +232,8 @@
     "url": "https://www.africanews.com/feed/rss"
   },
   {
-    "outlet": "mg",
-    "url": "https://mg.co.za/feed/"
-  },
-  {
     "outlet": "mercopress",
     "url": "https://en.mercopress.com/rss/"
-  },
-  {
-    "outlet": "eurasianet",
-    "url": "https://eurasianet.org/feed"
   },
   {
     "outlet": "nationalreview",

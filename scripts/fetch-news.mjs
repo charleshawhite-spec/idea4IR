@@ -92,7 +92,7 @@ if (failures.length) console.warn(`::warning::${failures.length} feed(s) skipped
 
 const cutoff = Date.now() - MAX_AGE_DAYS * 86400000;
 const byUrl = new Map();
-for (const a of results.flatMap((r) => r.value)) {
+for (const a of results.flatMap((r) => (r.status === "fulfilled" ? r.value : []))) {
   if (!a.title || !a.url || !a.published || Date.parse(a.published) < cutoff || a.countries.length === 0) continue;
   if (!byUrl.has(a.url)) byUrl.set(a.url, a);
 }
