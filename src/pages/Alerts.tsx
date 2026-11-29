@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Composer } from "../components/Composer";
 import { LeanMix } from "../components/Lean";
+import { AddAction } from "../components/Actions";
 import { ArticleRow, Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
 import { country } from "../lib/countries";
@@ -141,6 +142,11 @@ function Detail({ story: s }: { story: Story }) {
         ) : (
           <p className="hint">It names {s.country.name}, which you watch, but matches none of your focus areas.</p>
         )}
+      </section>
+
+      <section className="blk">
+        <h3>Your next steps</h3>
+        <AddAction story={s} />
       </section>
 
       <section className="blk">

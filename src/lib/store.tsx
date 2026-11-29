@@ -2,6 +2,15 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Lang } from "./i18n";
 import type { FocusArea, FocusDraft, Profile } from "../types";
 
+/** A next step the user plans because of a story. Keeps the story's headline and link, since stories age out after three days. */
+export interface Action {
+  id: string;
+  text: string;
+  due: string | null; // "2026-12-03"
+  done: boolean;
+  story: { title: string; url: string; country: string };
+}
+
 export type Theme = "system" | "light" | "dark";
 export interface Delivery {
   digestTime: string; // "07:00"
@@ -14,6 +23,7 @@ interface AppState {
   followed: string[]; // ids of outlets from data/outlets.ts
   read: string[]; // alert ids
   saved: string[]; // alert ids pinned to the daily note
+  actions: Action[];
   theme: Theme;
   lang: Lang;
   delivery: Delivery;
@@ -22,7 +32,7 @@ interface AppState {
 
 const KEY = "ewb-state-v3";
 const EMPTY: AppState = {
-  profile: null, focus: [], followed: [], read: [], saved: [],
+  profile: null, focus: [], followed: [], read: [], saved: [], actions: [],
   theme: "system", lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
 };
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -31,7 +41,7 @@ const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as AppState) : EMPTY;
+    return raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<AppState>) } : EMPTY;
   } catch {
     return EMPTY;
   }
@@ -74,6 +84,10 @@ function useAppState() {
     toggleFollow: (id: string) => setState((s) => ({ ...s, followed: toggle(s.followed, id) })),
     toggleSaved: (id: string) => setState((s) => ({ ...s, saved: toggle(s.saved, id) })),
     markRead: (id: string) => setState((s) => (s.read.includes(id) ? s : { ...s, read: [...s.read, id] })),
+    addAction: (action: Omit<Action, "id" | "done">) =>
+      setState((s) => ({ ...s, actions: [...s.actions, { ...action, id: `a${s.nextId}`, done: false }], nextId: s.nextId + 1 })),
+    toggleAction: (id: string) => setState((s) => ({ ...s, actions: s.actions.map((a) => (a.id === id ? { ...a, done: !a.done } : a)) })),
+    removeAction: (id: string) => setState((s) => ({ ...s, actions: s.actions.filter((a) => a.id !== id) })),
     setTheme: (theme: Theme) => setState((s) => ({ ...s, theme })),
     setLang: (lang: Lang) => setState((s) => ({ ...s, lang })),
     setDelivery: (delivery: Delivery) => setState((s) => ({ ...s, delivery })),

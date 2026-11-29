@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ActionList } from "../components/Actions";
 import { KIND_LABEL } from "../components/ui";
 import { useT } from "../lib/i18n";
 import { useBrief } from "../lib/news";
@@ -10,7 +11,7 @@ const MAX_ITEMS = 12;
 
 export function Note() {
   const profile = useProfile();
-  const { focus, saved } = useStore();
+  const { focus, saved, actions } = useStore();
   const t = useT();
   const brief = useBrief();
   const [copied, setCopied] = useState("");
@@ -23,6 +24,7 @@ export function Note() {
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const sources = (s: Story) => s.articles.map((a) => a.url);
 
+  const open = actions.filter((a) => !a.done);
   const asText = [
     `MORNING BRIEF FOR ${profile.name.toUpperCase()}, ${today.toUpperCase()}`,
     `Focus areas: ${active.join("; ")}`,
@@ -30,6 +32,7 @@ export function Note() {
     ...items.map((s, i) =>
       [`${i + 1}. ${s.country.name}: ${s.articles[0]!.title}`, `Reported by: ${s.outlets.map((o) => o.name).join(", ")}`, `Matches: ${matchingFocus(s, focus).map((f) => f.name).join("; ") || "saved by you"}`, ...sources(s).map((u) => `  ${u}`), ""].join("\n"),
     ),
+    ...(open.length ? ["NEXT STEPS", ...open.map((a) => `- ${a.text}${a.due ? ` (by ${a.due})` : ""}: ${a.story.country}, ${a.story.url}`)] : []),
   ].join("\n");
 
   const copy = () =>
@@ -51,6 +54,12 @@ export function Note() {
           </li>
         ))}
       </ol>
+      {actions.length > 0 && (
+        <>
+          <h2>Next steps</h2>
+          <ActionList actions={actions} showStory />
+        </>
+      )}
       <div className="row"><button className="btn" onClick={copy}>Copy note as text</button><span className="hint" aria-live="polite">{copied}</span></div>
       {copied.startsWith("Copy was blocked") && <textarea id="noteText" readOnly rows={10} value={asText} />}
     </div>
