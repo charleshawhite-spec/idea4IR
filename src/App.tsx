@@ -8,6 +8,7 @@ import { Focus } from "./pages/Focus";
 import { Home } from "./pages/Home";
 import { Note } from "./pages/Note";
 import { Notebook } from "./pages/Notebook";
+import { Search } from "./pages/Search";
 import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
 import { Sources } from "./pages/Sources";
@@ -31,6 +32,7 @@ export function App() {
           {page === "sources" && <Sources />}
           {page === "note" && <Note />}
           {page === "notebook" && <Notebook />}
+          {page === "search" && <Search />}
           {page === "about" && <About />}
           {page === "settings" && <Settings />}
         </main>

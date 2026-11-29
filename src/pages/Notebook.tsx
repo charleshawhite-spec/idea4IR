@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { downloadText, downloadWord } from "../lib/exportFolder";
 import { INBOX, useStore, type Clip, type Folder } from "../lib/store";
 
 const KIND_LABEL: Record<Clip["kind"], string> = { note: "Note", article: "Article", source: "Source" };
@@ -31,7 +32,13 @@ export function Notebook() {
         </aside>
         <section className="folder-view">
           <FolderHead f={folder} onRemoved={() => setOpenId(INBOX)} />
-          <div className="row"><button className="btn small" onClick={() => addClip({ folder: folder.id, kind: "note", title: "", url: null, meta: "", text: "" })}>New note</button></div>
+          <div className="row">
+            <button className="btn small" onClick={() => addClip({ folder: folder.id, kind: "note", title: "", url: null, meta: "", text: "" })}>New note</button>
+            {inFolder.length > 0 && <>
+              <button className="btn ghost small" onClick={() => downloadWord(folder, inFolder)}>Download for Word</button>
+              <button className="btn ghost small" onClick={() => downloadText(folder, inFolder)}>Download as text</button>
+            </>}
+          </div>
           {inFolder.length === 0 && <p className="hint">{folder.id === INBOX ? "Nothing here yet. Use “Save to notebook” on any article or source, or write a note." : "Empty. Drag items here from another folder, or write a note."}</p>}
           <ul className="clips">{inFolder.map((c) => <ClipRow key={c.id} c={c} folders={folders} />)}</ul>
         </section>
