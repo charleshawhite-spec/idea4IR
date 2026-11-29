@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { prepareTranslator, useTranslateSupport } from "../lib/translate";
 import { LANGS, useT, type Key, type Lang } from "../lib/i18n";
 import type { Page } from "../lib/route";
 import { useStore, type Theme } from "../lib/store";
@@ -24,6 +25,7 @@ export function Wordmark() {
 export function Header({ page }: { page: Page }) {
   const { profile, theme, lang, setTheme, setLang } = useStore();
   const t = useT();
+  const support = useTranslateSupport();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [page]);
   return (
@@ -38,7 +40,7 @@ export function Header({ page }: { page: Page }) {
         </nav>
         <div className="tools">
           <label className="sr" htmlFor="lang">{t("head.language")}</label>
-          <select id="lang" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+          <select id="lang" value={lang} onChange={(e) => { const l = e.target.value as Lang; prepareTranslator(l).catch(() => undefined); setLang(l); }}>
             {Object.entries(LANGS).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
           </select>
           <div className="seg-toggle" role="group" aria-label={t("head.theme")}>
@@ -51,7 +53,7 @@ export function Header({ page }: { page: Page }) {
           )}
         </div>
       </div>
-      <p className="notice"><span className="inner">{t("notice")}</span></p>
+      <p className="notice"><span className="inner">{t("notice")}{(support === "browser" || support === "none") && ` ${t(support === "browser" ? "notice.translated" : "notice.untranslated")}`}</span></p>
     </header>
   );
 }

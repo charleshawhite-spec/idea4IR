@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Tr } from "../components/Tr";
 import { ActionList } from "../components/Actions";
 import { KIND_LABEL } from "../components/ui";
 import { useT } from "../lib/i18n";
@@ -49,7 +50,7 @@ export function Note() {
       <ol>
         {items.map((s) => (
           <li key={s.id}>
-            <b>{s.country.name}: <a href={s.articles[0]!.url} target="_blank" rel="noreferrer">{s.articles[0]!.title}</a></b>
+            <b>{s.country.name}: <a href={s.articles[0]!.url} target="_blank" rel="noreferrer"><Tr text={s.articles[0]!.title} /></a></b>
             <p className="hint">Reported by {s.outlets.map((o) => o.name).join(", ")}{matchingFocus(s, focus).length > 0 && <> · matches {matchingFocus(s, focus).map((f) => f.name).join("; ")}</>}</p>
           </li>
         ))}

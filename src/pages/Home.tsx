@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Tr } from "../components/Tr";
 import { LeanMix } from "../components/Lean";
 import { Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
@@ -83,8 +84,8 @@ export function Home() {
             <article className="lead">
               <StoryImage story={lead} size="large" />
               <div className="meta"><Coverage story={lead} /><span>{lead.country.name}{lead.topic ? ` · ${lead.topic}` : ""} · {ago(latest(lead))}</span></div>
-              <h3><a href={lead.articles[0]!.url} target="_blank" rel="noreferrer">{lead.articles[0]!.title}</a></h3>
-              {lead.articles[0]!.summary && <p className="hint">{lead.articles[0]!.summary}</p>}
+              <h3><a href={lead.articles[0]!.url} target="_blank" rel="noreferrer"><Tr text={lead.articles[0]!.title} /></a></h3>
+              {lead.articles[0]!.summary && <p className="hint"><Tr text={lead.articles[0]!.summary} /></p>}
               <LeanMix outlets={lead.outlets} context="story" />
             </article>
             <ol className="side">
@@ -93,7 +94,7 @@ export function Home() {
                   <StoryImage story={s} size="small" />
                   <div>
                     <div className="meta"><Coverage story={s} /><span>{s.country.name}</span></div>
-                    <a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="side-title">{s.articles[0]!.title}</a>
+                    <a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="side-title"><Tr text={s.articles[0]!.title} /></a>
                     <p className="hint">{s.outlets.map((o) => o.name).join(", ")}</p>
                   </div>
                 </li>

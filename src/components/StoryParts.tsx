@@ -1,4 +1,5 @@
 import { outlet } from "../lib/outlets";
+import { Tr } from "./Tr";
 import { leadImage } from "../lib/stories";
 import type { Article, Story } from "../types";
 import { LeanScale } from "./Lean";
@@ -25,9 +26,9 @@ export function ArticleRow({ a }: { a: Article }) {
   const o = outlet(a.outlet);
   return (
     <li className="article">
-      <a href={a.url} target="_blank" rel="noreferrer" className="article-title">{a.title}</a>
+      <a href={a.url} target="_blank" rel="noreferrer" className="article-title"><Tr text={a.title} /></a>
       <span className="article-meta"><b>{o.name}</b> · {ago(a.published)} · <LeanScale lean={o.lean} /> · {hostOf(a.url)}</span>
-      {a.summary && <p className="article-sum">{a.summary}</p>}
+      {a.summary && <p className="article-sum"><Tr text={a.summary} /></p>}
     </li>
   );
 }

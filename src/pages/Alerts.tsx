@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Tr } from "../components/Tr";
 import { Composer } from "../components/Composer";
 import { LeanMix } from "../components/Lean";
 import { AddAction } from "../components/Actions";
@@ -113,7 +114,7 @@ function StoryRow({ r, selected, onSelect, unread, dim = false }: { r: Ranked; s
   return (
     <button className={`alert${s.outlets.length >= 2 ? " lv-priority" : ""}${dim ? " dim" : ""}${unread ? " unread" : ""}`} aria-current={selected} onClick={() => onSelect(s.id)}>
       <span className="meta"><Coverage story={s} /><span>{s.country.name}</span>{s.topic && <span>· {s.topic}</span>}<span className="rel">{ago(latest(s))}</span></span>
-      <span className="ttl">{s.articles[0]!.title}</span>
+      <span className="ttl"><Tr text={s.articles[0]!.title} /></span>
       <span className="srcline">{s.outlets.map((o) => o.name).join(", ")}</span>
     </button>
   );
@@ -128,7 +129,7 @@ function Detail({ story: s }: { story: Story }) {
     <article className="detail" aria-live="polite">
       <div className="d-head">
         <div className="meta"><Coverage story={s} /><span>{s.country.name}{s.topic ? ` · ${s.topic}` : ""} · {ago(latest(s))}</span></div>
-        <h2><a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="plain-link">{s.articles[0]!.title}</a></h2>
+        <h2><a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="plain-link"><Tr text={s.articles[0]!.title} /></a></h2>
         <StoryImage story={s} size="large" />
         <div className="row"><button className={`btn small${isSaved ? "" : " ghost"}`} aria-pressed={isSaved} onClick={() => toggleSaved(s.id)}>{isSaved ? t("detail.unsave") : t("detail.save")}</button></div>
       </div>
