@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  deployments: read
 concurrency:
   group: live
   cancel-in-progress: true
@@ -16,7 +17,24 @@ jobs:
   news:
     runs-on: ubuntu-latest
     steps:
+      # The news must match the site's code (outlet and country lists), so use the commit the site is running,
+      # not the newest one: a push can reach main minutes before its Pages deploy, or its deploy can fail.
+      - name: Find the commit the site is running
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/deployments?environment=github-pages&per_page=30" -q '.[].id'); do
+            if [ "$(gh api "repos/${{ github.repository }}/deployments/$id/statuses?per_page=1" -q '.[0].state')" = "success" ]; then
+              echo "sha=$(gh api "repos/${{ github.repository }}/deployments/$id" -q .sha)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "No successful Pages deployment in the last 30" >&2
+          exit 1
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.site.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

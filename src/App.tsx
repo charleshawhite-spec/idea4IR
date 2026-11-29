@@ -1,5 +1,6 @@
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { PageError } from "./components/PageError";
 import { useRoute, type Page } from "./lib/route";
 import { useStore } from "./lib/store";
 import { About } from "./pages/About";
@@ -26,9 +27,12 @@ export function App() {
     <>
       <Header page={page} />
       {page === "home" ? (
-        <Home />
+        <PageError key={page}>
+          <Home />
+        </PageError>
       ) : (
         <main key={page} className="inner page">
+          <PageError>
           {page === "setup" && <Setup />}
           {page === "alerts" && <Alerts />}
           {page === "focus" && <Focus />}
@@ -41,6 +45,7 @@ export function App() {
           {page === "markets" && <Markets />}
           {page === "about" && <About />}
           {page === "settings" && <Settings />}
+          </PageError>
         </main>
       )}
       <Footer />
