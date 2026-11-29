@@ -110,5 +110,45 @@
   {
     "outlet": "rnzpacific",
     "url": "https://www.rnz.co.nz/rss/pacific.xml"
+  },
+  {
+    "outlet": "allafrica",
+    "url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf"
+  },
+  {
+    "outlet": "maverick",
+    "url": "https://www.dailymaverick.co.za/dmrss/"
+  },
+  {
+    "outlet": "scmp",
+    "url": "https://www.scmp.com/rss/91/feed"
+  },
+  {
+    "outlet": "straits",
+    "url": "https://www.straitstimes.com/news/asia/rss.xml"
+  },
+  {
+    "outlet": "arabnews",
+    "url": "https://www.arabnews.com/rss.xml"
+  },
+  {
+    "outlet": "yonhap",
+    "url": "https://en.yna.co.kr/RSS/news.xml"
+  },
+  {
+    "outlet": "kyodo",
+    "url": "https://english.kyodonews.net/rss/all.xml"
+  },
+  {
+    "outlet": "gleaner",
+    "url": "https://jamaica-gleaner.com/feed/rss.xml"
+  },
+  {
+    "outlet": "reliefweb",
+    "url": "https://reliefweb.int/updates/rss.xml"
+  },
+  {
+    "outlet": "diplomat",
+    "url": "https://thediplomat.com/feed/"
   }
 ]
