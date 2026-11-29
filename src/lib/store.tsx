@@ -29,7 +29,10 @@ export interface Clip {
 }
 export const INBOX = "inbox";
 
-export type Theme = "system" | "light" | "dark";
+export type Theme = "light" | "dark";
+
+// First visit: follow the device setting once; after that the reader's choice is kept.
+const firstTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 export interface Delivery {
   digestTime: string; // "07:00"
   instant: "priority" | "all" | "off";
@@ -53,7 +56,7 @@ interface AppState {
 const KEY = "ewb-state-v3";
 const EMPTY: AppState = {
   profile: null, focus: [], followed: [], read: [], saved: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [],
-  theme: "system", lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
+  theme: firstTheme(), lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
 };
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
@@ -61,7 +64,9 @@ const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<AppState>) } : EMPTY;
+    if (!raw) return EMPTY;
+    const saved = { ...EMPTY, ...(JSON.parse(raw) as Partial<AppState>) };
+    return saved.theme === "light" || saved.theme === "dark" ? saved : { ...saved, theme: firstTheme() };
   } catch {
     return EMPTY;
   }
@@ -79,8 +84,7 @@ function useAppState() {
   useEffect(() => save(state), [state]);
   useEffect(() => {
     const root = document.documentElement;
-    if (state.theme === "system") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", state.theme);
+    root.setAttribute("data-theme", state.theme);
   }, [state.theme]);
   useEffect(() => {
     document.documentElement.lang = state.lang;

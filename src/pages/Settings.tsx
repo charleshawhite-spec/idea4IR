@@ -21,7 +21,7 @@ export function Settings() {
         <div className="fields">
           <label className="field"><span>{t("head.theme")}</span>
             <select id="set-theme" value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
-              <option value="system">{t("theme.system")}</option><option value="light">{t("theme.light")}</option><option value="dark">{t("theme.dark")}</option>
+              <option value="light">{t("theme.light")}</option><option value="dark">{t("theme.dark")}</option>
             </select>
           </label>
           <label className="field"><span>{t("head.language")}</span>

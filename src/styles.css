@@ -4,20 +4,17 @@
   --accent: #1B4D3E; --accent-soft: #E4EEE9; --on-accent: #FFFFFF; --mark: #B8780F;
   --high: #A8231B; --med: #8A5300; --pos: #1F6B45; --unv: #5A4A8C; --info: #1B4D3E;
   --notice: #F6EFD9; --notice-ink: #4F3B05;
+  --mast: #10261F; --mast-ink: #F2EFE6; --mast-muted: #A9B8B0; --mast-line: #2A4238; --paper: #FAF8F3;
   --f-head: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #121513; --subtle: #1A1E1B; --ink: #E8EAE5; --muted: #A0A8A3; --line: #2E3430; --strong-line: #E8EAE5;
-  --accent: #8CCBB0; --accent-soft: #1D2E27; --on-accent: #121513; --mark: #E2A647;
-  --high: #F08A80; --med: #E3AE5C; --pos: #7FCB9E; --unv: #B6A8EA; --info: #8CCBB0;
-  --notice: #2B2615; --notice-ink: #EBD79E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121513; --subtle: #1A1E1B; --ink: #E8EAE5; --muted: #A0A8A3; --line: #2E3430; --strong-line: #E8EAE5;
   --accent: #8CCBB0; --accent-soft: #1D2E27; --on-accent: #121513; --mark: #E2A647;
   --high: #F08A80; --med: #E3AE5C; --pos: #7FCB9E; --unv: #B6A8EA; --info: #8CCBB0;
-  --notice: #2B2615; --notice-ink: #EBD79E; color-scheme: dark }
+  --notice: #2B2615; --notice-ink: #EBD79E; color-scheme: dark;
+  --mast: #0A0D0C; --mast-ink: #ECEAE3; --mast-muted: #98A39D; --mast-line: #26302B; --paper: #161A18 }
 
 * { box-sizing: border-box }
 html, body { margin: 0 }
@@ -376,3 +373,67 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 .clip textarea { width: 100% }
 .saved-clip { color: var(--pos) }
 @media (max-width: 900px) { .notebook { grid-template-columns: minmax(0, 1fr) } }
+
+/* ---- Design pass 2026-11-29: masthead, paper tone, newspaper section labels ---- */
+body { background: var(--bg) }
+.site-header { background: var(--mast); color: var(--mast-ink); border-bottom: 3px solid var(--mark) }
+.site-header .brand { color: var(--mast-ink); font-size: 22px; letter-spacing: -.01em }
+.site-header nav a { color: var(--mast-muted); font-weight: 600; font-size: 16px }
+.site-header nav a:hover { color: var(--mast-ink); border-bottom-color: var(--mast-line) }
+.site-header nav a[aria-current="page"] { color: var(--mast-ink); border-bottom-color: var(--mark) }
+.site-header .who { color: var(--mast-ink) }
+.site-header .tools select { background: transparent; color: var(--mast-ink); border-color: var(--mast-line) }
+.site-header .tools select option { color: #16191A }
+.site-header .seg-toggle { border-color: var(--mast-line) }
+.site-header .seg-toggle button { color: var(--mast-muted) }
+.site-header .seg-toggle button + button { border-left-color: var(--mast-line) }
+.site-header .seg-toggle button[aria-pressed="true"] { background: var(--mast-ink); color: var(--mast) }
+.site-header .btn { background: var(--mark); border-color: var(--mark); color: #1A1206 }
+.site-header .btn:hover { background: var(--mast-ink); border-color: var(--mast-ink); color: var(--mast) }
+.menu-btn { border-color: var(--mast-line); color: var(--mast-ink) }
+.site-header.open nav a { border-bottom-color: var(--mast-line) }
+.notice { font-size: 13.5px; border-bottom: 1px solid var(--line) }
+.notice .inner { padding-block: 5px }
+
+.btn, input, select, textarea { border-radius: 3px }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
+
+/* section labels: small capitals on a heavy rule, as in a printed paper */
+.today-head, .where { border-top: 0 }
+.today-head h2, .where h2, .split h2 { font-family: var(--f-body); font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); border-top: 3px solid var(--ink); padding-top: 10px }
+.today-head { border-top: 0; padding-top: 0 }
+.today, .where, .split { border-bottom: 0 }
+.today, .where { padding-block: 0 56px }
+.split { padding-block: 0 48px }
+
+/* home top */
+.hero { padding-block: 56px 48px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: end }
+.hero h1 { font-size: clamp(34px, 4.4vw, 52px); max-width: 18ch; line-height: 1.06; letter-spacing: -.015em }
+.lede { font-size: 19px; color: var(--muted); max-width: 56ch }
+.figures { border-top: 3px solid var(--ink) }
+.figures div { grid-template-columns: 96px minmax(0, 1fr); padding-block: 12px }
+.figures div:first-child { border-top: 0 }
+.figures dt { font-size: 36px; color: var(--ink) }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 36px 32px } }
+
+/* front page stories */
+.lead h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12 }
+.lead .hint { font-size: 17px }
+.story-img img { border-radius: 2px }
+.story-img.small img { width: 128px; aspect-ratio: 3 / 2 }
+.side li { padding-block: 14px }
+.side-title { font-size: 19px }
+
+/* footer in the masthead colours */
+.footer { background: var(--mast); color: var(--mast-muted); border-top: 3px solid var(--mark); margin-top: 48px }
+.footer .brand { color: var(--mast-ink) }
+.footer nav a { color: var(--mast-ink) }
+.footer .newsletter label { color: var(--mast-ink) }
+.footer .hint { color: var(--mast-muted) }
+.footer input { background: transparent; color: var(--mast-ink); border-color: var(--mast-line) }
+.footer input::placeholder { color: var(--mast-muted) }
+.footer .btn { background: var(--mark); border-color: var(--mark); color: #1A1206 }
+.footer .btn:hover { background: var(--mast-ink); border-color: var(--mast-ink); color: var(--mast) }
+
+/* page heads inside the app */
+.page-head h1, .page > h1, .brief h1 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.01em }

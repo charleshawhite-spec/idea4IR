@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { prepareTranslator, useTranslateSupport } from "../lib/translate";
 import { LANGS, useT, type Key, type Lang } from "../lib/i18n";
 import type { Page } from "../lib/route";
-import { useStore, type Theme } from "../lib/store";
+import { useStore } from "../lib/store";
 
 const NAV: { page: Page; key: Key }[] = [
   { page: "alerts", key: "nav.alerts" },
@@ -12,7 +12,6 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "notebook", key: "nav.notebook" },
   { page: "about", key: "nav.about" },
 ];
-const THEMES: Theme[] = ["system", "light", "dark"];
 
 export function Wordmark() {
   return (
@@ -45,7 +44,7 @@ export function Header({ page }: { page: Page }) {
             {Object.entries(LANGS).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
           </select>
           <div className="seg-toggle" role="group" aria-label={t("head.theme")}>
-            {THEMES.map((th) => <button key={th} aria-pressed={theme === th} onClick={() => setTheme(th)}>{t(`theme.${th}`)}</button>)}
+            {(["light", "dark"] as const).map((th) => <button key={th} aria-pressed={theme === th} onClick={() => setTheme(th)}>{t(`theme.${th}`)}</button>)}
           </div>
           {profile ? (
             <a href="#settings" className="who" aria-current={page === "settings" ? "page" : undefined}>{profile.name}</a>

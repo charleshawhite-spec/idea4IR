@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Tr } from "../components/Tr";
-import { LeanMix } from "../components/Lean";
 import { Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
 import { WorldMap } from "../components/WorldMap";
@@ -86,7 +85,7 @@ export function Home() {
               <div className="meta"><Coverage story={lead} /><span>{lead.country.name}{lead.topic ? ` · ${lead.topic}` : ""} · {ago(latest(lead))}</span></div>
               <h3><a href={lead.articles[0]!.url} target="_blank" rel="noreferrer"><Tr text={lead.articles[0]!.title} /></a></h3>
               {lead.articles[0]!.summary && <p className="hint"><Tr text={lead.articles[0]!.summary} /></p>}
-              <LeanMix outlets={lead.outlets} context="story" />
+              <p className="hint">Reported by {lead.outlets.map((o) => o.name).join(", ")}</p>
             </article>
             <ol className="side">
               {rest.map((s) => (
