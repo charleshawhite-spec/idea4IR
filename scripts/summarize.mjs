@@ -11,6 +11,13 @@ const MODEL = "gemini-3.5-flash-lite";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const TOP = 24; // stories summarised per run
 const BATCH = 6; // stories per request; 4 requests an hour stays far inside the free limits
+const MAX_ARTICLES = 10; // per story sent to the model
+// Gemini must answer in exactly this shape.
+const SCHEMA = {
+  type: "OBJECT",
+  properties: { stories: { type: "ARRAY", items: { type: "OBJECT", properties: { id: { type: "STRING" }, summary: { type: "STRING" } }, required: ["id", "summary"] } } },
+  required: ["stories"],
+};
 
 const key = process.env.GEMINI_API_KEY;
 if (!key) throw new Error("GEMINI_API_KEY is not set. Add it as a repository secret and pass it to this step.");
@@ -38,7 +45,7 @@ Rules:
 - If the material is too thin to say more than the headline, say only what it supports.
 - Neutral tone. No opinions, no predictions.
 - At most three sentences per story.
-Return JSON exactly like: {"stories":[{"id":"<the id given>","summary":"..."}]}`;
+Answer with one summary per story id given; never repeat the input.`;
 
 // Gemini answers 503 when busy and 429 at the free-tier rate limit; both pass within a minute or so.
 async function post(body, tries = 4) {
@@ -52,12 +59,12 @@ async function post(body, tries = 4) {
 }
 
 async function summarise(batch) {
-  const input = batch.map((s) => ({ id: s.id, articles: s.list.map((a) => ({ outlet: a.outlet, headline: a.title, summary: a.summary })) }));
+  const input = batch.map((s) => ({ id: s.id, articles: s.list.slice(0, MAX_ARTICLES).map((a) => ({ outlet: a.outlet, headline: a.title, summary: a.summary.slice(0, 400) })) }));
   const res = await post(
     JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
       contents: [{ role: "user", parts: [{ text: JSON.stringify(input) }] }],
-      generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+      generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: SCHEMA },
     }),
   );
   const body = await res.text();
@@ -66,7 +73,7 @@ async function summarise(batch) {
   return batch.map((s) => {
     const item = out.find((o) => o.id === s.id);
     if (typeof item?.summary !== "string") throw new Error(`Gemini's answer has no summary for story ${s.id}: ${JSON.stringify(item)}`);
-    return { articles: s.articles, summary: item.summary, generatedAt: new Date().toISOString() };
+    return { articles: s.articles, read: Math.min(s.articles.length, MAX_ARTICLES), summary: item.summary, generatedAt: new Date().toISOString() };
   });
 }
 

@@ -3,7 +3,8 @@ import type { Story } from "../types";
 
 /** public/news/summaries.json, written hourly by scripts/summarize.mjs. */
 export interface SummaryItem {
-  articles: string[]; // the article ids the summary was written from
+  articles: string[]; // the story's article ids when the summary was written
+  read: number; // how many of them the model was given (the newest)
   summary: string;
   generatedAt: string;
 }

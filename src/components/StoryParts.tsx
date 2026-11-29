@@ -96,7 +96,7 @@ export function AiSummary({ story }: { story: Story }) {
     <div className="ai-sum">
       <span className="label">AI summary</span>
       <p>{found.item.summary}</p>
-      <span className="hint">Written by Google Gemini ({found.model}) from the headlines and feed summaries of {found.item.articles.length} linked articles only, {ago(found.item.generatedAt)}. It can be wrong: check the articles.</span>
+      <span className="hint">Written by Google Gemini ({found.model}) from the headlines and feed summaries of {found.item.read} linked articles only, {ago(found.item.generatedAt)}. It can be wrong: check the articles.</span>
     </div>
   );
 }
