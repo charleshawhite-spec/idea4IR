@@ -8,24 +8,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: npm i playwright@1.49.1 && npx playwright install --with-deps chromium
-      - name: Shoot
+      - name: Headers
         run: |
-          cat > shot.cjs <<'JS'
-          const { chromium } = require("playwright");
-          (async () => {
-            const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 }, userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" });
-            await p.goto("https://www.arabnews.com/", { waitUntil: "domcontentloaded", timeout: 60000 }); await p.waitForTimeout(6000);
-            await p.screenshot({ path: "an1.png" });
-            await p.mouse.wheel(0, 1200); await p.waitForTimeout(1500); await p.screenshot({ path: "an2.png" });
-            await p.mouse.wheel(0, 1500); await p.waitForTimeout(1500); await p.screenshot({ path: "an3.png" });
-            const styles = await p.evaluate(() => [...document.querySelectorAll("h1,h2,h3,h4,.section-title,[class*=title]")].slice(0, 60).map((e) => { const c = getComputedStyle(e); return `${e.tagName}.${e.className} | ${c.fontFamily} ${c.fontWeight} ${c.fontSize}/${c.lineHeight} ${c.textTransform} ls=${c.letterSpacing} color=${c.color} border=${c.borderBottom} ${c.borderTop} ${c.borderLeft} | ${e.textContent.trim().slice(0, 50)}`; }));
-            console.log(styles.join("\n"));
-            await b.close();
-          })();
-          JS
-          node shot.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: an*.png
+          curl -sL --max-time 120 "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV" -o sdn.csv; head -c 600 sdn.csv; echo; grep -m3 vessel sdn.csv; echo ---
+          curl -sL --max-time 120 "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV" -o alt.csv; head -3 alt.csv; ls -la alt.csv; echo ---
+          curl -sL --max-time 120 "https://scsanctions.un.org/resources/xml/en/consolidated.xml" -o un.xml; head -c 300 un.xml; echo; python3 -c "
+          import re;s=open('un.xml').read();i=s.index('<INDIVIDUAL>');print(s[i:i+2500]);j=s.index('<ENTITY>');print(s[j:j+1500])"; echo ---
+          curl -sL --max-time 180 "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw" -o eu.csv; head -3 eu.csv | cut -c1-3000; ls -la eu.csv; echo ---
+          curl -sL --max-time 180 "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv" -o uk.csv; head -4 uk.csv | cut -c1-3000; ls -la uk.csv
