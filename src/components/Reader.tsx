@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { country } from "../lib/countries";
 import { outlet } from "../lib/outlets";
+import { useStore } from "../lib/store";
 import type { Article } from "../types";
 import { LeanScale } from "./Lean";
 import { SaveClip } from "./SaveClip";
@@ -11,8 +12,10 @@ import { hostOf } from "./ui";
  * and who the outlet is. The full text stays on the outlet's site. */
 export function Reader({ a, onClose }: { a: Article; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const { addOpened } = useStore();
   useEffect(() => {
     ref.current!.showModal();
+    addOpened(a.id, a.outlet);
   }, []);
   const o = outlet(a.outlet);
   const when = new Date(a.published).toLocaleString(document.documentElement.lang, { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });

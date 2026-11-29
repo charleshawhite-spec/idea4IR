@@ -5,7 +5,8 @@ import { Tr } from "../components/Tr";
 import { Composer } from "../components/Composer";
 import { LeanMix } from "../components/Lean";
 import { AddAction } from "../components/Actions";
-import { ArticleRow, Coverage, StoryImage } from "../components/StoryParts";
+import { ArticleRow, CompareHeadlines, Headline, Coverage, StoryBalance, StoryImage } from "../components/StoryParts";
+import { blindspotOf } from "../lib/balance";
 import { ago } from "../components/ui";
 import { WorldMap } from "../components/WorldMap";
 import { country } from "../lib/countries";
@@ -115,7 +116,7 @@ function StoryRow({ r, selected, onSelect, unread, dim = false }: { r: Ranked; s
   const s = r.story;
   return (
     <button className={`alert${s.outlets.length >= 2 ? " lv-priority" : ""}${dim ? " dim" : ""}${unread ? " unread" : ""}`} aria-current={selected} onClick={() => onSelect(s.id)}>
-      <span className="meta"><Coverage story={s} /><span>{s.country.name}</span>{s.topic && <span>· {s.topic}</span>}<span className="rel">{ago(latest(s))}</span></span>
+      <span className="meta"><Coverage story={s} />{blindspotOf(s) && <span className="pill p-blind">Blindspot</span>}<span>{s.country.name}</span>{s.topic && <span>· {s.topic}</span>}<span className="rel">{ago(latest(s))}</span></span>
       <span className="ttl"><Tr text={s.articles[0]!.title} /></span>
       <span className="srcline">{s.outlets.map((o) => o.name).join(", ")}</span>
     </button>
@@ -130,7 +131,7 @@ function Detail({ story: s }: { story: Story }) {
     <article className="detail" aria-live="polite">
       <div className="d-head">
         <div className="meta"><Coverage story={s} /><span>{s.country.name}{s.topic ? ` · ${s.topic}` : ""} · {ago(latest(s))}</span></div>
-        <h2><a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="plain-link"><Tr text={s.articles[0]!.title} /></a></h2>
+        <h2><Headline a={s.articles[0]!} className="plain-link" /></h2>
         <StoryImage story={s} size="large" />
         <div className="row"><SaveClip clip={{ kind: "article", title: s.articles[0]!.title, url: s.articles[0]!.url, meta: `${s.country.name} · reported by ${s.outlets.map((o) => o.name).join(", ")}` }} /></div>
       </div>
@@ -139,7 +140,15 @@ function Detail({ story: s }: { story: Story }) {
         <h3>Who reported it</h3>
         <LeanMix outlets={s.outlets} context="story" />
         <p className="hint">{s.outlets.length >= 2 ? `Reported by ${s.outlets.length} independent outlets.` : "Only one outlet in our list has reported this so far."} Lean labels are rough estimates, see Sources.</p>
+        <StoryBalance story={s} />
       </section>
+
+      {s.outlets.length >= 2 && (
+        <section className="blk">
+          <h3>Compare the headlines</h3>
+          <CompareHeadlines story={s} />
+        </section>
+      )}
 
       <section className="blk">
         <h3>Why it is in your brief</h3>

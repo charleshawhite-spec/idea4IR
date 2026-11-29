@@ -39,6 +39,14 @@ export interface Delivery {
   instant: "priority" | "all" | "off";
 }
 
+/** An article the reader opened. Kept in this browser only. */
+export interface Opened {
+  article: string; // article id
+  outlet: string; // outlet id
+  at: string; // ISO time
+}
+const HISTORY_LIMIT = 1000;
+
 interface AppState {
   profile: Profile | null;
   focus: FocusArea[];
@@ -47,6 +55,7 @@ interface AppState {
   actions: Action[];
   folders: Folder[];
   clips: Clip[];
+  history: Opened[]; // articles opened on this device, newest first, for the reading-balance page
   theme: Theme;
   lang: Lang;
   delivery: Delivery;
@@ -55,7 +64,7 @@ interface AppState {
 
 const KEY = "ewb-state-v3";
 const EMPTY: AppState = {
-  profile: null, focus: [], followed: [], read: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [],
+  profile: null, focus: [], followed: [], read: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [], history: [],
   theme: firstTheme(), lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
 };
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -100,7 +109,7 @@ function useAppState() {
   return {
     ...state,
     start: (profile: Profile, drafts: FocusDraft[]) =>
-      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery, folders: s.folders, clips: s.clips, nextId: s.nextId }, drafts)),
+      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery, folders: s.folders, clips: s.clips, history: s.history, nextId: s.nextId }, drafts)),
     addFocus: (draft: FocusDraft) => setState((s) => withNewFocus(s, [draft])),
     updateFocus: (id: string, patch: Partial<FocusArea>) =>
       setState((s) => ({ ...s, focus: s.focus.map((f) => (f.id === id ? { ...f, ...patch } : f)) })),
@@ -122,6 +131,9 @@ function useAppState() {
     updateClip: (id: string, patch: Partial<Pick<Clip, "folder" | "title" | "text" | "pinned">>) =>
       setState((s) => ({ ...s, clips: s.clips.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
     removeClip: (id: string) => setState((s) => ({ ...s, clips: s.clips.filter((c) => c.id !== id) })),
+    addOpened: (article: string, outlet: string) =>
+      setState((s) => ({ ...s, history: [{ article, outlet, at: new Date().toISOString() }, ...s.history.filter((h) => h.article !== article)].slice(0, HISTORY_LIMIT) })),
+    clearHistory: () => setState((s) => ({ ...s, history: [] })),
     setTheme: (theme: Theme) => setState((s) => ({ ...s, theme })),
     setLang: (lang: Lang) => setState((s) => ({ ...s, lang })),
     setDelivery: (delivery: Delivery) => setState((s) => ({ ...s, delivery })),

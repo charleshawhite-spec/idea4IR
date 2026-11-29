@@ -553,3 +553,15 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .reader-outlet dt { font-weight: 700; color: var(--muted) }
 .reader-outlet dd { margin: 0 }
 @media (max-width: 560px) { .reader-body { padding: 16px } .reader-title { font-size: 22px } .reader-outlet div { grid-template-columns: 1fr; gap: 0 } }
+
+/* coverage balance */
+.p-blind { color: var(--high) }
+.blindspot-note { margin: 0; font-size: 15px; border-left: 3px solid var(--high); padding-left: 10px }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px }
+.compare-col h4 { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 3px solid var(--line) }
+.compare-col.side-left h4 { border-color: #3b6ea8 }
+.compare-col.side-right h4 { border-color: #a8443b }
+.compare-col.side-state h4 { border-color: var(--unv) }
+.compare-col li { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px }
+.compare-title { font-weight: 600; color: var(--ink); text-decoration: none; line-height: 1.35 }
+.compare-title:hover { text-decoration: underline }
