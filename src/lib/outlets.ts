@@ -32,6 +32,6 @@ export function outlet(id: string): Outlet {
   return o;
 }
 
-/** Outlets whose feeds the brief reads every morning. */
-export const READ_DAILY = new Set(FEEDS.map((f) => f.outlet));
-for (const id of READ_DAILY) outlet(id); // fail at load if a feed names an unknown outlet
+/** Outlets whose feeds the brief reads every hour. */
+export const READ_HOURLY = new Set(FEEDS.map((f) => f.outlet));
+for (const id of READ_HOURLY) outlet(id); // fail at load if a feed names an unknown outlet

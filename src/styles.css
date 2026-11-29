@@ -265,7 +265,7 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 .news-title:hover { text-decoration: underline }
 .news-lean { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
 @media (max-width: 560px) { .news-item { grid-template-columns: 96px minmax(0, 1fr) } .thumb img { width: 96px } }
-.read-daily { margin-inline-start: 8px; font-size: 13px; font-weight: 700; color: var(--pos) }
+.read-hourly { margin-inline-start: 8px; font-size: 13px; font-weight: 700; color: var(--pos) }
 .plain-para { max-width: 80ch; color: var(--muted) } .plain-link { color: inherit; text-decoration: none } .plain-link:hover { text-decoration: underline }
 /* stories and home front page */
 .story-img { margin: 0 }

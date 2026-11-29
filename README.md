@@ -2,7 +2,7 @@
 
 A website for a political early-warning brief built on real news. You choose who you are (a government, an NGO, an international organisation or a multinational company), pick the countries you watch and the focus areas you care about, and get ranked alerts with claim-level sourcing, a sources list and a one-page note.
 
-> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every morning. Grouping and ranking are automatic word matching and are not checked by an editor. There are no AI summaries yet.
+> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every hour. Grouping and ranking are automatic word matching and are not checked by an editor. There are no AI summaries yet.
 
 ## Run it
 
@@ -20,7 +20,7 @@ npm run preview    # serves dist/ locally
 
 ### Deploy to GitHub Pages
 
-`.github/workflows/deploy.yml` fetches headlines, builds and publishes the site on every push to `main`, every morning at 05:00 UTC, and on demand from the Actions tab. Turn it on once under the repository's **Settings > Pages > Source: GitHub Actions**.
+`.github/workflows/deploy.yml` fetches headlines, builds and publishes the site on every push to `main`, every hour, and on demand from the Actions tab. Turn it on once under the repository's **Settings > Pages > Source: GitHub Actions**.
 
 ## Pages
 
@@ -46,7 +46,7 @@ src/
     catalogue.ts         real public records and datasets
     outlets.ts           real news outlets with ownership and an estimated lean
     focusSuggestions.ts  suggested focus areas per kind of organisation
-    feeds.json           RSS feeds read every morning (outlet id + URL)
+    feeds.json           RSS feeds read every hour (outlet id + URL)
     topics.ts            keyword lists that label a story's topic
   lib/
     store.tsx            app state (React context), saved to localStorage

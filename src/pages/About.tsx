@@ -2,7 +2,7 @@ import FEEDS from "../data/feeds.json";
 import { outlet } from "../lib/outlets";
 
 const STEPS = [
-  ["Read", "Every morning at 05:00 UTC, GitHub reads the news feeds of the outlets listed below and keeps articles from the last three days."],
+  ["Read", "Every hour, GitHub reads the news feeds of the outlets listed below and keeps articles from the last three days."],
   ["Match countries", "Each article is tagged with the countries its headline or summary names."],
   ["Group", "Articles about the same country that share key headline words become one story."],
   ["Rank", "Stories are ranked by your focus areas, then by how many independent outlets reported them, then by time."],
@@ -21,7 +21,7 @@ export function About() {
       </section>
 
       <section>
-        <h2 className="h2">Outlets read every morning</h2>
+        <h2 className="h2">Outlets read every hour</h2>
         <p className="plain-para">{outlets.map((o) => o.name).join(" · ")}</p>
       </section>
 

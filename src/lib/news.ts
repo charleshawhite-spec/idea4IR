@@ -8,9 +8,9 @@ export type NewsState = { status: "loading" } | { status: "error"; message: stri
 
 let request: Promise<NewsFile> | null = null;
 
-/** Loads news/articles.json once per page load. The deploy workflow writes it every morning. */
+/** Loads news/articles.json once per page load. The deploy workflow writes it every hour. */
 function loadNews(): Promise<NewsFile> {
-  request ??= fetch("news/articles.json").then((res) => {
+  request ??= fetch("news/articles.json", { cache: "no-cache" }).then((res) => {
     if (!res.ok) throw new Error(`news/articles.json returned ${res.status}`);
     return res.json() as Promise<NewsFile>;
   });
