@@ -13,6 +13,7 @@ import { Balance } from "./pages/Balance";
 import { Live } from "./pages/Live";
 import { Osint } from "./pages/Osint";
 import { Sanctions } from "./pages/Sanctions";
+import { Business } from "./pages/Business";
 import { Markets } from "./pages/Markets";
 import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
@@ -42,6 +43,7 @@ export function App() {
           {page === "live" && <Live />}
           {page === "osint" && <Osint />}
           {page === "sanctions" && <Sanctions />}
+          {page === "business" && <Business />}
           {page === "balance" && <Balance />}
           {page === "council" && <Council />}
           {page === "markets" && <Markets />}

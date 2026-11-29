@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Lang } from "./i18n";
-import type { FocusArea, FocusDraft, Profile } from "../types";
+import type { Company, FocusArea, FocusDraft, Profile } from "../types";
 
 /** A next step the user plans because of a story. Keeps the story's headline and link, since stories age out after three days. */
 export interface Action {
@@ -56,6 +56,7 @@ interface AppState {
   folders: Folder[];
   clips: Clip[];
   history: Opened[]; // articles opened on this device, newest first, for the reading-balance page
+  company: Company | null; // the Business tab's exposure profile
   theme: Theme;
   lang: Lang;
   delivery: Delivery;
@@ -64,7 +65,7 @@ interface AppState {
 
 const KEY = "ewb-state-v3";
 const EMPTY: AppState = {
-  profile: null, focus: [], followed: [], read: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [], history: [],
+  profile: null, focus: [], followed: [], read: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [], history: [], company: null,
   theme: firstTheme(), lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
 };
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -109,7 +110,7 @@ function useAppState() {
   return {
     ...state,
     start: (profile: Profile, drafts: FocusDraft[]) =>
-      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery, folders: s.folders, clips: s.clips, history: s.history, nextId: s.nextId }, drafts)),
+      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery, folders: s.folders, clips: s.clips, history: s.history, company: s.company, nextId: s.nextId }, drafts)),
     addFocus: (draft: FocusDraft) => setState((s) => withNewFocus(s, [draft])),
     updateFocus: (id: string, patch: Partial<FocusArea>) =>
       setState((s) => ({ ...s, focus: s.focus.map((f) => (f.id === id ? { ...f, ...patch } : f)) })),
@@ -134,6 +135,7 @@ function useAppState() {
     addOpened: (article: string, outlet: string) =>
       setState((s) => ({ ...s, history: [{ article, outlet, at: new Date().toISOString() }, ...s.history.filter((h) => h.article !== article)].slice(0, HISTORY_LIMIT) })),
     clearHistory: () => setState((s) => ({ ...s, history: [] })),
+    setCompany: (company: Company | null) => setState((s) => ({ ...s, company })),
     setTheme: (theme: Theme) => setState((s) => ({ ...s, theme })),
     setLang: (lang: Lang) => setState((s) => ({ ...s, lang })),
     setDelivery: (delivery: Delivery) => setState((s) => ({ ...s, delivery })),

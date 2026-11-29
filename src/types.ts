@@ -124,3 +124,12 @@ export interface SanctionsFile {
   }[];
   recent: (Listing & { name: string; type: "person" | "entity" | "vessel" })[];
 }
+
+/** The Business tab's company: where it is exposed. Kept in this browser only. */
+export interface Company {
+  name: string;
+  operate: string[]; // ISO codes: offices, plants, staff
+  source: string[]; // suppliers and inputs come from here
+  sell: string[]; // customers are here
+  goods: string[]; // words for what it moves or depends on: "oil", "wheat", "chips"
+}

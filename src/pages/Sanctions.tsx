@@ -10,7 +10,7 @@ const SHORT: Record<SanctionsList, string> = { ofac: "US", un: "UN", eu: "EU", u
 const TYPE = { person: "Person", entity: "Organisation", vessel: "Ship" };
 const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short", year: "numeric" });
 
-function useSanctions(): State {
+export function useSanctions(): State {
   const [state, setState] = useState<State>({ status: "loading" });
   useEffect(() => {
     fetch("news/sanctions.json", { cache: "no-cache" })

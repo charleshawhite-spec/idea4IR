@@ -700,3 +700,34 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
 .brief-band p { margin: 0; color: var(--muted); max-width: 640px }
 .brief-band .row { flex-wrap: wrap }
 .front-head { padding-top: 18px }
+/* Business tab */
+.exp-form { max-width: 760px }
+.exp-field { display: flex; flex-direction: column; gap: 6px }
+.exp-field input { max-width: 480px }
+.exp-field select { max-width: 260px }
+.screen-input { width: 100%; font: inherit; font-size: 15px; padding: 8px }
+.pdb { display: flex; flex-direction: column; gap: 14px; max-width: 900px }
+.pdb-head { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--line); padding: 12px 0 10px; display: flex; flex-direction: column; gap: 2px }
+.pdb-head h2 { font-size: 30px }
+.pdb-items { list-style: none; margin: 0; padding: 0 }
+.pdb-items > li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--line) }
+.pdb-num { font-family: var(--f-head); font-size: 26px; font-weight: 700; line-height: 1 }
+.pdb-body { display: flex; flex-direction: column; gap: 6px }
+.pdb-body p { margin: 0; font-size: 15.5px }
+.pdb-bluf { font-family: var(--f-head); font-size: 21px; font-weight: 700; line-height: 1.25; margin: 0 }
+.pdb-facts { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 14px; margin: 4px 0 0; font-size: 14.5px }
+.pdb-facts > div { display: contents }
+.pdb-facts dt { font-weight: 700; color: var(--muted) }
+.pdb-facts dd { margin: 0 }
+@media (max-width: 600px) { .pdb-facts { grid-template-columns: 1fr } .pdb-facts dd { margin-bottom: 6px } }
+.conf-high { color: var(--pos) } .conf-moderate { color: var(--med) } .conf-low { color: var(--high) }
+.pdb-corner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; border-top: 3px solid var(--ink); padding-top: 12px }
+@media (max-width: 700px) { .pdb-corner { grid-template-columns: 1fr } }
+.pdb-corner h3 { font-size: 17px; margin-bottom: 6px }
+.pdb-list { margin: 0; padding-left: 18px; font-size: 14.5px; display: flex; flex-direction: column; gap: 4px }
+.pdb-foot { font-size: 13px }
+@media print {
+  .site-header, .site-footer, footer, .tabs, .page-head, .no-print { display: none !important }
+  .pdb { max-width: none }
+  body { background: #fff; color: #000 }
+}

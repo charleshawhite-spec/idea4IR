@@ -189,6 +189,25 @@ const recent = entries
 
 const lists = Object.fromEntries(["ofac", "un", "eu", "uk"].map((l) => [l, { name: LISTS[l].name, page: LISTS[l].page, records: counts[l] }]));
 writeFileSync(new URL("../public/news/sanctions.json", import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), lists, matches, recent }));
+// ---- Every name and alias, for screening partner names in the browser (the names a user checks never leave their device).
+const records = [];
+const recordIndex = new Map();
+const names = [];
+const seenName = new Set();
+for (const e of entries) {
+  const id = `${e.list}|${e.ref}`;
+  if (!recordIndex.has(id)) {
+    recordIndex.set(id, records.length);
+    records.push([e.list, e.ref, e.type, e.program, e.name, e.listed]);
+  }
+  const n = norm(e.name);
+  if (n && !seenName.has(`${n}|${id}`)) {
+    seenName.add(`${n}|${id}`);
+    names.push([n, recordIndex.get(id)]);
+  }
+}
+writeFileSync(new URL("../public/news/sanctions-names.json", import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), lists, records, names }));
+
 console.log(`Read ${entries.length} names (${Object.entries(counts).map(([l, n]) => `${l} ${n}`).join(", ")}); ${byName.size} usable for matching`);
 console.log(`${matches.length} listed names in the news (${matches.filter((m) => m.confidence === "high").length} high confidence); ${recent.length} listed in the last ${RECENT_DAYS} days`);
 for (const m of matches.slice(0, 25)) console.log(`  [${m.confidence}] ${m.name} (${m.type}; ${m.lists.map((l) => l.list).join(", ")}) in ${m.articles.length}: ${m.articles[0].title}`);

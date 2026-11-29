@@ -15,6 +15,7 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "notebook", key: "nav.notebook" },
   { page: "markets", key: "nav.markets" },
   { page: "council", key: "nav.council" },
+  { page: "business", key: "nav.business" },
   { page: "about", key: "nav.about" },
 ];
 
@@ -55,7 +56,7 @@ export function Header({ page }: { page: Page }) {
       </div>
       <div className="inner navrow">
         <nav id="site-menu" aria-label="Main">
-          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "live" || n.page === "osint" || n.page === "sanctions" || n.page === "balance" || n.page === "council" || n.page === "markets")).map((n) => (
+          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "live" || n.page === "osint" || n.page === "sanctions" || n.page === "balance" || n.page === "council" || n.page === "markets" || n.page === "business")).map((n) => (
             <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
           ))}
         </nav>
