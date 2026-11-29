@@ -1,4 +1,4 @@
-name: Probe UN votes
+name: Probe feeds
 on:
   push:
     branches: [probe2]
@@ -12,14 +12,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run news && npm run unvotes
-      - run: |
-          cd public/news
-          git init -q -b probe-data
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -qm "News at $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-data
+      - run: node scripts/probe-feeds.mjs scripts/candidates.json
