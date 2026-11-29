@@ -188,10 +188,6 @@
     "url": "https://feeds.npr.org/1004/rss.xml"
   },
   {
-    "outlet": "cbc",
-    "url": "https://www.cbc.ca/webfeed/rss/rss-world"
-  },
-  {
     "outlet": "euronews",
     "url": "https://www.euronews.com/rss?level=theme&name=news"
   },
@@ -222,10 +218,6 @@
   {
     "outlet": "japantimes",
     "url": "https://www.japantimes.co.jp/feed/"
-  },
-  {
-    "outlet": "bangkokpost",
-    "url": "https://www.bangkokpost.com/rss/data/world.xml"
   },
   {
     "outlet": "africanews",
