@@ -352,3 +352,7 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 .where { padding-block: 0 48px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px }
 .where h2 { font-size: 28px; border-top: 2px solid var(--strong-line); padding-top: 14px }
 .worldmap.compact { max-width: 640px }
+.newsletter { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; max-width: 460px }
+.newsletter label { display: flex; flex-direction: column; gap: 2px; color: var(--ink) }
+.newsletter .row { flex-wrap: nowrap }
+.newsletter input { flex: 1; min-width: 0 }

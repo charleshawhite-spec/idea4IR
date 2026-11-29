@@ -95,3 +95,7 @@ Menus, headings and the home page are translated into the six official UN langua
 2. Feeds in local languages (Arabic, French, Spanish, Russian, Chinese) with translation.
 3. Email digest and instant alerts using the saved delivery settings.
 4. Accounts and shared focus areas for a team.
+
+## Newsletter
+
+`.github/workflows/newsletter.yml` runs `scripts/send-newsletter.mjs` every day at 06:30 UTC and emails the 10 most-reported stories through [Buttondown](https://buttondown.com) (free up to 100 subscribers). Buttondown keeps the subscriber list; the sign-up form in the footer posts straight to it. The API key is the repository secret `BUTTONDOWN_API_KEY`. Run the workflow by hand from the Actions tab to preview the email in the log; tick "send" to really send it.

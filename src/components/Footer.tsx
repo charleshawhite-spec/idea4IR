@@ -1,5 +1,6 @@
 import { useT } from "../lib/i18n";
 import { Wordmark } from "./Header";
+import { Newsletter } from "./Newsletter";
 
 export function Footer() {
   const t = useT();
@@ -9,6 +10,7 @@ export function Footer() {
         <div className="footer-main">
           <Wordmark />
           <p>{t("footer.tagline")}</p>
+          <Newsletter />
         </div>
         <nav aria-label="Footer">
           <a href="#alerts">{t("nav.alerts")}</a>
