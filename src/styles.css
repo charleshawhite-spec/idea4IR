@@ -638,3 +638,14 @@ h1 { font-size: clamp(28px, 3vw, 34px); line-height: 1.1 }
 .narr-others { border-left: 3px solid var(--line); padding-left: 12px; display: flex; flex-direction: column; gap: 10px }
 .narr-item { display: flex; flex-direction: column; gap: 2px }
 .own-word { font-weight: 800; background: color-mix(in srgb, var(--unv) 14%, transparent) }
+
+/* Balance page: compact rows */
+.compact-list { list-style: none; margin: 0; padding: 0 }
+.compact-list > li { display: flex; flex-direction: column; gap: 2px; padding-block: 7px; border-bottom: 1px solid var(--line) }
+.compact-list .compare-title { font-size: 16px }
+.compact-list .hint { font-size: 13px }
+.compact-list .narr-others { border-left: 0; padding-left: 0; gap: 0 }
+.compact-list .narr-others summary { cursor: pointer; font-size: 13px; color: var(--muted) }
+.compact-list .narr-others[open] { border-left: 3px solid var(--line); padding-left: 10px; display: flex; flex-direction: column; gap: 6px }
+details.how summary { cursor: pointer; font-size: 13px; color: var(--muted) }
+details.how p { margin: 6px 0 0 }
