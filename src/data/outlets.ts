@@ -15,7 +15,6 @@ export const OUTLETS: Outlet[] = [
   { id: "dw", name: "Deutsche Welle", url: "https://www.dw.com", lean: "Centre", ownership: "Public media", reliability: "High", covers: "global", note: "German international broadcaster" },
   { id: "france24", name: "France 24", url: "https://www.france24.com/en/", lean: "Centre", ownership: "Public media", reliability: "High", covers: "global", note: "French international broadcaster" },
   { id: "unnews", name: "UN News", url: "https://news.un.org/en/", lean: "Centre", ownership: "Intergovernmental", reliability: "High", covers: "global", note: "The UN's own news service; reports the UN's view" },
-  { id: "reliefweb", name: "ReliefWeb", url: "https://reliefweb.int", lean: "Centre", ownership: "Intergovernmental", reliability: "High", covers: "global", note: "Run by UN OCHA; reports from aid agencies, UN bodies and governments" },
   { id: "aljazeera", name: "Al Jazeera English", url: "https://www.aljazeera.com", lean: "Centre-left", ownership: "State-controlled", reliability: "Mixed", covers: "global", note: "Funded by the government of Qatar" },
   { id: "economist", name: "The Economist", url: "https://www.economist.com", lean: "Centre", ownership: "Private", reliability: "High", covers: "global", note: "Weekly analysis" },
   { id: "ft", name: "Financial Times", url: "https://www.ft.com", lean: "Centre", ownership: "Private", reliability: "High", covers: "global", note: "Business and economics" },

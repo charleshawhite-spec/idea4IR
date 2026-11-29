@@ -136,16 +136,8 @@
     "url": "https://en.yna.co.kr/RSS/news.xml"
   },
   {
-    "outlet": "kyodo",
-    "url": "https://english.kyodonews.net/rss/all.xml"
-  },
-  {
     "outlet": "gleaner",
     "url": "https://jamaica-gleaner.com/feed/rss.xml"
-  },
-  {
-    "outlet": "reliefweb",
-    "url": "https://reliefweb.int/updates/rss.xml"
   },
   {
     "outlet": "diplomat",

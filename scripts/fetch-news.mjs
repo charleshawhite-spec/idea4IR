@@ -84,7 +84,10 @@ async function readFeed({ outlet, url }) {
 const results = await Promise.allSettled(FEEDS.map(readFeed));
 const failures = results.map((r, i) => (r.status === "rejected" ? `${FEEDS[i].url}: ${r.reason.message ?? r.reason}` : null)).filter(Boolean);
 results.forEach((r, i) => console.log(`${r.status === "fulfilled" ? r.value.length + " items" : "FAILED"}  ${FEEDS[i].url}`));
-if (failures.length) throw new Error(`${failures.length} feed(s) failed:\n${failures.join("\n")}`);
+// The run is hourly and single feeds go down now and then: publish what was read unless many feeds failed.
+const MAX_FAILED_SHARE = 0.25;
+if (failures.length > FEEDS.length * MAX_FAILED_SHARE) throw new Error(`${failures.length} of ${FEEDS.length} feeds failed:\n${failures.join("\n")}`);
+if (failures.length) console.warn(`::warning::${failures.length} feed(s) skipped this hour:\n${failures.join("\n")}`);
 
 const cutoff = Date.now() - MAX_AGE_DAYS * 86400000;
 const byUrl = new Map();
@@ -94,7 +97,7 @@ for (const a of results.flatMap((r) => r.value)) {
 }
 const articles = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
 mkdirSync(OUT, { recursive: true });
-writeFileSync(new URL("articles.json", OUT), JSON.stringify({ fetchedAt: new Date().toISOString(), feeds: FEEDS.length, articles }));
+writeFileSync(new URL("articles.json", OUT), JSON.stringify({ fetchedAt: new Date().toISOString(), feeds: FEEDS.length - failures.length, articles }));
 const counts = {};
 for (const a of articles) for (const c of a.countries) counts[c] = (counts[c] ?? 0) + 1;
 const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c, n]) => `${c} ${n}`).join(", ");

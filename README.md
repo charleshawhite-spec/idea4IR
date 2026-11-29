@@ -73,7 +73,7 @@ scripts/gen-countries.mjs  regenerates src/data/countries.ts
 
 ## News
 
-`scripts/fetch-news.mjs` reads every feed in `src/data/feeds.json`, keeps articles from the last three days, tags each with the countries its headline or summary names, and writes `public/news/articles.json`. It fails, listing every broken feed, if any feed cannot be read. Each article keeps its title, summary, link, outlet and the outlet's own image, which the site shows with a credit and a link back.
+`scripts/fetch-news.mjs` reads every feed in `src/data/feeds.json`, keeps articles from the last three days, tags each with the countries its headline or summary names, and writes `public/news/articles.json`. A feed that cannot be read is skipped for that hour with a warning in the run log; the run fails, listing every broken feed, if more than a quarter fail. Each article keeps its title, summary, link, outlet and the outlet's own image, which the site shows with a credit and a link back.
 
 To add an outlet: add it to `src/data/outlets.ts` (with ownership and an estimated lean), then add its feed URL to `feeds.json`.
 
