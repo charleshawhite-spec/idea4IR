@@ -8,8 +8,13 @@ import isoCountries from "i18n-iso-countries";
 
 const INSTRUMENTS = JSON.parse(readFileSync(new URL("../src/data/instruments.json", import.meta.url), "utf8"));
 const MAX_FAILED_SHARE = 0.25;
-const get = async (url, as) => {
+// The OECD server answers the same query with 200 or 500 from one minute to the next, so server errors get two more tries.
+const get = async (url, as, tries = 3) => {
   const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(30000) });
+  if (res.status >= 500 && tries > 1) {
+    await new Promise((r) => setTimeout(r, 15000));
+    return get(url, as, tries - 1);
+  }
   if (!res.ok) throw new Error(`${url} returned ${res.status}`);
   return as === "text" ? res.text() : res.json();
 };

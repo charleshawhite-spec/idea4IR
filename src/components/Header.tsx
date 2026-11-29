@@ -6,6 +6,7 @@ import { useStore } from "../lib/store";
 
 const NAV: { page: Page; key: Key }[] = [
   { page: "alerts", key: "nav.alerts" },
+  { page: "live", key: "nav.live" },
   { page: "focus", key: "nav.focus" },
   { page: "sources", key: "nav.sources" },
   { page: "notebook", key: "nav.notebook" },
@@ -36,7 +37,7 @@ export function Header({ page }: { page: Page }) {
         <Wordmark />
         <button className="menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Menu"}</button>
         <nav id="site-menu" aria-label="Main">
-          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "search" || n.page === "council" || n.page === "markets")).map((n) => (
+          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "live" || n.page === "search" || n.page === "council" || n.page === "markets")).map((n) => (
             <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
           ))}
         </nav>

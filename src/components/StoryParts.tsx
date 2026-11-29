@@ -23,10 +23,11 @@ export function Coverage({ story }: { story: Story }) {
   return <span className={`pill ${n >= 2 ? "p-pos" : "p-med"}`}>{n >= 2 ? `${n} outlets` : "1 outlet"}</span>;
 }
 
-export function ArticleRow({ a }: { a: Article }) {
+export function ArticleRow({ a, fresh = false }: { a: Article; fresh?: boolean }) {
   const o = outlet(a.outlet);
   return (
-    <li className="article">
+    <li className={fresh ? "article fresh" : "article"}>
+      {fresh && <span className="new-tag">New</span>}
       <a href={a.url} target="_blank" rel="noreferrer" className="article-title"><Tr text={a.title} /></a>
       <span className="article-meta"><b>{o.name}</b> · {ago(a.published)} · <LeanScale lean={o.lean} /> · {hostOf(a.url)} · <SaveClip clip={{ kind: "article", title: a.title, url: a.url, meta: `${o.name}, ${new Date(a.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}` }} /></span>
       {a.summary && <p className="article-sum"><Tr text={a.summary} /></p>}

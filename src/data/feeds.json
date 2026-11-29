@@ -234,5 +234,289 @@
   {
     "outlet": "thenation",
     "url": "https://www.thenation.com/feed/?post_type=article"
+  },
+  {
+    "outlet": "nyt",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+  },
+  {
+    "outlet": "nyt",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Africa.xml"
+  },
+  {
+    "outlet": "nyt",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml"
+  },
+  {
+    "outlet": "nyt",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml"
+  },
+  {
+    "outlet": "nyt",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Europe.xml"
+  },
+  {
+    "outlet": "nyt",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/MiddleEast.xml"
+  },
+  {
+    "outlet": "wapo",
+    "url": "https://feeds.washingtonpost.com/rss/world"
+  },
+  {
+    "outlet": "sky",
+    "url": "https://feeds.skynews.com/feeds/rss/world.xml"
+  },
+  {
+    "outlet": "cbs",
+    "url": "https://www.cbsnews.com/latest/rss/world"
+  },
+  {
+    "outlet": "nbc",
+    "url": "https://feeds.nbcnews.com/nbcnews/public/world"
+  },
+  {
+    "outlet": "abcus",
+    "url": "https://abcnews.go.com/abcnews/internationalheadlines"
+  },
+  {
+    "outlet": "pbs",
+    "url": "https://www.pbs.org/newshour/feeds/rss/world"
+  },
+  {
+    "outlet": "bloomberg",
+    "url": "https://feeds.bloomberg.com/politics/news.rss"
+  },
+  {
+    "outlet": "cnbc",
+    "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html"
+  },
+  {
+    "outlet": "rfi",
+    "url": "https://www.rfi.fr/en/rss"
+  },
+  {
+    "outlet": "rte",
+    "url": "https://www.rte.ie/feeds/rss/?index=/news/world/"
+  },
+  {
+    "outlet": "moscowtimes",
+    "url": "https://www.themoscowtimes.com/rss/news"
+  },
+  {
+    "outlet": "notesfrompoland",
+    "url": "https://notesfrompoland.com/feed/"
+  },
+  {
+    "outlet": "ocmedia",
+    "url": "https://oc-media.org/feed/"
+  },
+  {
+    "outlet": "civilge",
+    "url": "https://civil.ge/feed"
+  },
+  {
+    "outlet": "pravda",
+    "url": "https://www.pravda.com.ua/eng/rss/"
+  },
+  {
+    "outlet": "ukrinform",
+    "url": "https://www.ukrinform.net/rss/block-lastnews"
+  },
+  {
+    "outlet": "kyivpost",
+    "url": "https://www.kyivpost.com/feed"
+  },
+  {
+    "outlet": "lrt",
+    "url": "https://www.lrt.lt/en/news-in-english?rss"
+  },
+  {
+    "outlet": "err",
+    "url": "https://news.err.ee/rss"
+  },
+  {
+    "outlet": "elpais",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada"
+  },
+  {
+    "outlet": "ansa",
+    "url": "https://www.ansa.it/english/news/english_nr_rss.xml"
+  },
+  {
+    "outlet": "cyprusmail",
+    "url": "https://cyprus-mail.com/feed/"
+  },
+  {
+    "outlet": "asiatimes",
+    "url": "https://asiatimes.com/feed/"
+  },
+  {
+    "outlet": "nknews",
+    "url": "https://www.nknews.org/feed/"
+  },
+  {
+    "outlet": "taipeitimes",
+    "url": "https://www.taipeitimes.com/xml/index.rss"
+  },
+  {
+    "outlet": "hkfp",
+    "url": "https://hongkongfp.com/feed/"
+  },
+  {
+    "outlet": "irrawaddy",
+    "url": "https://www.irrawaddy.com/feed"
+  },
+  {
+    "outlet": "tribune",
+    "url": "https://tribune.com.pk/feed/home"
+  },
+  {
+    "outlet": "indianexpress",
+    "url": "https://indianexpress.com/section/world/feed/"
+  },
+  {
+    "outlet": "khaama",
+    "url": "https://www.khaama.com/feed/"
+  },
+  {
+    "outlet": "iranintl",
+    "url": "https://www.iranintl.com/en/feed"
+  },
+  {
+    "outlet": "tehrantimes",
+    "url": "https://www.tehrantimes.com/rss"
+  },
+  {
+    "outlet": "aawsat",
+    "url": "https://english.aawsat.com/feed"
+  },
+  {
+    "outlet": "egyptindependent",
+    "url": "https://www.egyptindependent.com/feed/"
+  },
+  {
+    "outlet": "dabanga",
+    "url": "https://www.dabangasudan.org/en/feed"
+  },
+  {
+    "outlet": "punch",
+    "url": "https://punchng.com/feed/"
+  },
+  {
+    "outlet": "vanguard",
+    "url": "https://www.vanguardngr.com/feed/"
+  },
+  {
+    "outlet": "newzimbabwe",
+    "url": "https://www.newzimbabwe.com/feed/"
+  },
+  {
+    "outlet": "africareport",
+    "url": "https://www.theafricareport.com/feed/"
+  },
+  {
+    "outlet": "batimes",
+    "url": "https://www.batimes.com.ar/feed"
+  },
+  {
+    "outlet": "riotimes",
+    "url": "https://www.riotimesonline.com/feed/"
+  },
+  {
+    "outlet": "mexiconewsdaily",
+    "url": "https://mexiconewsdaily.com/feed/"
+  },
+  {
+    "outlet": "colombiareports",
+    "url": "https://colombiareports.com/feed/"
+  },
+  {
+    "outlet": "caracaschronicles",
+    "url": "https://www.caracaschronicles.com/feed/"
+  },
+  {
+    "outlet": "ticotimes",
+    "url": "https://ticotimes.net/feed"
+  },
+  {
+    "outlet": "lowy",
+    "url": "https://www.lowyinstitute.org/the-interpreter/rss.xml"
+  },
+  {
+    "outlet": "warontherocks",
+    "url": "https://warontherocks.com/feed/"
+  },
+  {
+    "outlet": "responsiblestatecraft",
+    "url": "https://responsiblestatecraft.org/feed/"
+  },
+  {
+    "outlet": "justsecurity",
+    "url": "https://www.justsecurity.org/feed/"
+  },
+  {
+    "outlet": "atlanticcouncil",
+    "url": "https://www.atlanticcouncil.org/feed/"
+  },
+  {
+    "outlet": "defensenews",
+    "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"
+  },
+  {
+    "outlet": "breakingdefense",
+    "url": "https://breakingdefense.com/feed/"
+  },
+  {
+    "outlet": "newhumanitarian",
+    "url": "https://www.thenewhumanitarian.org/rss/all.xml"
+  },
+  {
+    "outlet": "conversation",
+    "url": "https://theconversation.com/global/articles.atom"
+  },
+  {
+    "outlet": "crisisgroup",
+    "url": "https://www.crisisgroup.org/rss.xml"
+  },
+  {
+    "outlet": "vnexpress",
+    "url": "https://e.vnexpress.net/rss/news.rss"
+  },
+  {
+    "outlet": "inquirer",
+    "url": "https://globalnation.inquirer.net/feed"
+  },
+  {
+    "outlet": "timesca",
+    "url": "https://timesca.com/feed/"
+  },
+  {
+    "outlet": "koreaherald",
+    "url": "https://www.koreaherald.com/rss/newsAll"
+  },
+  {
+    "outlet": "middleeastmonitor",
+    "url": "https://www.middleeastmonitor.com/feed/"
+  },
+  {
+    "outlet": "axios",
+    "url": "https://api.axios.com/feed/"
+  },
+  {
+    "outlet": "thehill",
+    "url": "https://thehill.com/policy/international/feed/"
+  },
+  {
+    "outlet": "foreignaffairs",
+    "url": "https://www.foreignaffairs.com/rss.xml"
+  },
+  {
+    "outlet": "economist",
+    "url": "https://www.economist.com/international/rss.xml"
+  },
+  {
+    "outlet": "ft",
+    "url": "https://www.ft.com/world?format=rss"
   }
 ]

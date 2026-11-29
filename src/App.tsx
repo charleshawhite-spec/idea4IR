@@ -9,6 +9,7 @@ import { Home } from "./pages/Home";
 import { Notebook } from "./pages/Notebook";
 import { Search } from "./pages/Search";
 import { Council } from "./pages/Council";
+import { Live } from "./pages/Live";
 import { Markets } from "./pages/Markets";
 import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
@@ -32,6 +33,7 @@ export function App() {
           {page === "focus" && <Focus />}
           {page === "sources" && <Sources />}
           {page === "notebook" && <Notebook />}
+          {page === "live" && <Live />}
           {page === "search" && <Search />}
           {page === "council" && <Council />}
           {page === "markets" && <Markets />}

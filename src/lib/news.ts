@@ -6,14 +6,22 @@ import { useStore } from "./store";
 
 export type NewsState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; news: NewsFile };
 
-let request: Promise<NewsFile> | null = null;
+/** The live workflow (.github/workflows/live.yml) rewrites this file every five minutes on the "live" branch.
+ * GitHub's file server caches it for up to five minutes more. */
+export const LIVE_URL = "https://raw.githubusercontent.com/charleshawhite-spec/idea4IR/live/articles.json";
 
-/** Loads news/articles.json once per page load. The deploy workflow writes it every hour. */
-function loadNews(): Promise<NewsFile> {
-  request ??= fetch("news/articles.json", { cache: "no-cache" }).then((res) => {
-    if (!res.ok) throw new Error(`news/articles.json returned ${res.status}`);
+export function fetchNews(): Promise<NewsFile> {
+  return fetch(LIVE_URL, { cache: "no-cache" }).then((res) => {
+    if (!res.ok) throw new Error(`The live news file returned ${res.status}`);
     return res.json() as Promise<NewsFile>;
   });
+}
+
+let request: Promise<NewsFile> | null = null;
+
+/** Loads the news once per page load; the live page polls fetchNews itself. */
+function loadNews(): Promise<NewsFile> {
+  request ??= fetchNews();
   return request;
 }
 

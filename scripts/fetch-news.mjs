@@ -1,6 +1,6 @@
 // Reads the RSS/Atom feeds in src/data/feeds.json and writes public/news/articles.json:
 // real headlines with their links, the outlet's own image, and the countries each one names.
-// Runs in the GitHub Pages workflow before the build. Fails if any feed fails, listing every failure.
+// Runs every five minutes in the live workflow, and in the hourly Pages workflow for the per-country feeds.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { XMLParser } from "fast-xml-parser";
@@ -85,10 +85,10 @@ async function readFeed({ outlet, url }) {
 const results = await Promise.allSettled(FEEDS.map(readFeed));
 const failures = results.map((r, i) => (r.status === "rejected" ? `${FEEDS[i].url}: ${r.reason.message ?? r.reason}` : null)).filter(Boolean);
 results.forEach((r, i) => console.log(`${r.status === "fulfilled" ? r.value.length + " items" : "FAILED"}  ${FEEDS[i].url}`));
-// The run is hourly and single feeds go down now and then: publish what was read unless many feeds failed.
+// Single feeds go down now and then: publish what was read unless many feeds failed.
 const MAX_FAILED_SHARE = 0.25;
 if (failures.length > FEEDS.length * MAX_FAILED_SHARE) throw new Error(`${failures.length} of ${FEEDS.length} feeds failed:\n${failures.join("\n")}`);
-if (failures.length) console.warn(`::warning::${failures.length} feed(s) skipped this hour:\n${failures.join("\n")}`);
+if (failures.length) console.warn(`::warning::${failures.length} feed(s) skipped this run:\n${failures.join("\n")}`);
 
 const cutoff = Date.now() - MAX_AGE_DAYS * 86400000;
 const byUrl = new Map();

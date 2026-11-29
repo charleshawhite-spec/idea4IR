@@ -18,7 +18,7 @@ export function Sources() {
     <div className="stack">
       <div className="page-head">
         <h1>{t("sources.title")}</h1>
-        <p className="hint">Outlets marked “Read every hour” feed your brief. Follow outlets to see how your mix leans.</p>
+        <p className="hint">Outlets marked “Read every few minutes” feed your brief. Follow outlets to see how your mix leans.</p>
       </div>
 
       <section className="panel">
@@ -39,7 +39,7 @@ export function Sources() {
             <tbody>
               {recs.map(({ outlet: o, why }) => (
                 <tr key={o.id}>
-                  <td><a href={o.url} target="_blank" rel="noreferrer">{o.name}</a>{READ_HOURLY.has(o.id) && <span className="read-hourly">Read every hour</span>}<br /><span className="hint">{o.note}</span></td>
+                  <td><a href={o.url} target="_blank" rel="noreferrer">{o.name}</a>{READ_HOURLY.has(o.id) && <span className="read-hourly">Read every few minutes</span>}<br /><span className="hint">{o.note}</span></td>
                   <td>{why}</td>
                   <td><LeanScale lean={o.lean} /></td>
                   <td>{o.ownership}</td>

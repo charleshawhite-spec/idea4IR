@@ -21,7 +21,7 @@ export function About() {
       </section>
 
       <section>
-        <h2 className="h2">Outlets read every hour</h2>
+        <h2 className="h2">Outlets we read</h2>
         <p className="plain-para">{outlets.map((o) => o.name).join(" · ")}</p>
       </section>
 
