@@ -74,6 +74,7 @@ function InTheNews({ file }: { file: SanctionsFile }) {
                 <details className="how">
                   <summary>Listing details</summary>
                   <ul className="sx-detail">
+                    {m.also.length > 0 && <li>Also named as {m.also.join(", ")}</li>}
                     {m.lists.map((l) => <li key={`${l.list}${l.ref}`}>{file.lists[l.list].name}: {l.program || "programme not given"}{l.listed && `, listed ${day(l.listed)}`} (ref. {l.ref})</li>)}
                     {more.map((a) => <li key={a.id}><a href={a.url} target="_blank" rel="noreferrer">{a.title}</a> <span className="hint">{outlet(a.outlet).name}</span></li>)}
                   </ul>

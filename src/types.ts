@@ -116,6 +116,7 @@ export interface SanctionsFile {
   lists: Record<SanctionsList, { name: string; page: string; records: number }>;
   matches: {
     name: string;
+    also: string[]; // other spellings of the same listed record found in the news
     type: "person" | "entity" | "vessel";
     confidence: "high" | "medium";
     lists: Listing[];

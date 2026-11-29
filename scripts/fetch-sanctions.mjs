@@ -151,15 +151,30 @@ for (const a of articles) {
   }
 }
 // A shorter name inside a longer matched one ("Ali Khan" in "Ali Khan Mohammed") is dropped.
-const keys = [...found.keys()];
-const matches = keys
-  .filter((k) => !keys.some((o) => o !== k && o.includes(k)))
-  .map((k) => {
-    const m = found.get(k);
-    const type = m.entries[0].type;
-    const confidence = words(k).length >= 3 ? "high" : "medium";
-    const lists = [...new Map(m.entries.map((e) => [`${e.list}|${e.ref}`, { list: e.list, ref: e.ref, program: e.program, listed: e.listed }])).values()];
-    return { name: m.name, type, confidence, lists, articles: [...m.articles.values()].sort((x, y) => y.published.localeCompare(x.published)) };
+const keys = [...found.keys()].filter((k, _, all) => !all.some((o) => o !== k && o.includes(k)));
+// Spellings of the same listed record ("IRGC", "Islamic Revolution Guards Corps") become one match.
+const groups = [];
+for (const k of keys) {
+  const refs = new Set(found.get(k).entries.map((e) => `${e.list}|${e.ref}`));
+  const g = groups.find((x) => [...refs].some((r) => x.refs.has(r)));
+  if (g) { g.keys.push(k); refs.forEach((r) => g.refs.add(r)); }
+  else groups.push({ keys: [k], refs });
+}
+const matches = groups
+  .map(({ keys: ks }) => {
+    const parts = ks.map((k) => found.get(k));
+    const all = parts.flatMap((m) => m.entries);
+    const best = ks.reduce((x, y) => (words(y).length > words(x).length ? y : x));
+    const lists = [...new Map(all.map((e) => [`${e.list}|${e.ref}`, { list: e.list, ref: e.ref, program: e.program, listed: e.listed }])).values()];
+    const articles = [...new Map(parts.flatMap((m) => [...m.articles.values()]).map((a) => [a.id, a])).values()];
+    return {
+      name: found.get(best).name,
+      also: ks.filter((k) => k !== best).map((k) => found.get(k).name),
+      type: all[0].type,
+      confidence: words(best).length >= 3 ? "high" : "medium",
+      lists,
+      articles: articles.sort((x, y) => y.published.localeCompare(x.published)),
+    };
   })
   .sort((a, b) => (a.confidence === b.confidence ? b.articles.length - a.articles.length : a.confidence === "high" ? -1 : 1));
 
