@@ -8,6 +8,10 @@ import isoCountries from "i18n-iso-countries";
 
 const INSTRUMENTS = JSON.parse(readFileSync(new URL("../src/data/instruments.json", import.meta.url), "utf8"));
 const MAX_FAILED_SHARE = 0.25;
+// The site looks up every instrument's country; a code outside src/data/countries.ts breaks the Markets page.
+const KNOWN = new Set([...readFileSync(new URL("../src/data/countries.ts", import.meta.url), "utf8").matchAll(/"code":"([A-Z]{2})"/g)].map((m) => m[1]));
+const unknown = INSTRUMENTS.filter((i) => i.country !== null && !KNOWN.has(i.country));
+if (unknown.length) throw new Error(`Instruments with a country the site does not know: ${unknown.map((i) => `${i.symbol} ${i.country}`).join(", ")}`);
 // The OECD server answers the same query with 200 or 500 from one minute to the next, so server errors get two more tries.
 const get = async (url, as, tries = 3) => {
   const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(30000) });
