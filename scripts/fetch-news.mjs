@@ -95,4 +95,9 @@ for (const a of results.flatMap((r) => r.value)) {
 const articles = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
 mkdirSync(OUT, { recursive: true });
 writeFileSync(new URL("articles.json", OUT), JSON.stringify({ fetchedAt: new Date().toISOString(), feeds: FEEDS.length, articles }));
+const counts = {};
+for (const a of articles) for (const c of a.countries) counts[c] = (counts[c] ?? 0) + 1;
+const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c, n]) => `${c} ${n}`).join(", ");
 console.log(`Wrote ${articles.length} articles naming at least one country, from ${FEEDS.length} feeds`);
+console.log(`With an image: ${articles.filter((a) => a.image).length}. Most named: ${top}`);
+for (const a of articles.slice(0, 5)) console.log(`  [${a.outlet}] [${a.countries.join(" ")}] ${a.title}`);
