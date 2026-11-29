@@ -40,17 +40,26 @@ Rules:
 - At most three sentences per story.
 Return JSON exactly like: {"stories":[{"id":"<the id given>","summary":"..."}]}`;
 
+// Gemini answers 503 when busy and 429 at the free-tier rate limit; both pass within a minute or so.
+async function post(body, tries = 4) {
+  const res = await fetch(ENDPOINT, { method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body });
+  if ((res.status === 503 || res.status === 429) && tries > 1) {
+    console.log(`Gemini returned ${res.status}; retrying in 30 s`);
+    await new Promise((r) => setTimeout(r, 30000));
+    return post(body, tries - 1);
+  }
+  return res;
+}
+
 async function summarise(batch) {
   const input = batch.map((s) => ({ id: s.id, articles: s.list.map((a) => ({ outlet: a.outlet, headline: a.title, summary: a.summary })) }));
-  const res = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-    body: JSON.stringify({
+  const res = await post(
+    JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
       contents: [{ role: "user", parts: [{ text: JSON.stringify(input) }] }],
       generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
     }),
-  });
+  );
   const body = await res.text();
   if (!res.ok) throw new Error(`Gemini returned ${res.status}: ${body.slice(0, 300)}`);
   const out = JSON.parse(JSON.parse(body).candidates[0].content.parts[0].text).stories;
