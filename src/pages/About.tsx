@@ -25,17 +25,6 @@ export function About() {
         <p className="plain-para">{outlets.map((o) => o.name).join(" · ")}</p>
       </section>
 
-      <section>
-        <h2 className="h2">Ideas taken from other tools</h2>
-        <ul className="plain">
-          <li><b>Lean bar and blind spots</b>, as on news-comparison sites such as Ground News: see who reported a story and how your outlets lean.</li>
-          <li><b>Next steps on a story</b>, as in public-affairs tools such as Polibri: turn a warning into a task with a deadline, listed on your daily note.</li>
-          <li><b>Email alerts per country and a daily newsletter</b>, as in alerting services such as Dataminr: an hourly feed for every country and a morning email of the most-reported stories.</li>
-          <li><b>Unread markers and saving stories for the note</b>, as in newsroom alert desks.</li>
-          <li><b>Counting independent sources</b>, as in verified-incident services such as Factal: a story reported by one outlet is marked as such.</li>
-        </ul>
-      </section>
-
       <section className="cols">
         <div>
           <h2 className="h2">What is real</h2>

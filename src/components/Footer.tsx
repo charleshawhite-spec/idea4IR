@@ -18,6 +18,7 @@ export function Footer() {
           <a href="#sources">{t("nav.sources")}</a>
           <a href="#note">{t("nav.note")}</a>
           <a href="#notebook">{t("nav.notebook")}</a>
+          <a href="#markets">{t("nav.markets")}</a>
           <a href="#council">{t("nav.council")}</a>
           <a href="#search">{t("nav.search")}</a>
           <a href="#about">{t("nav.about")}</a>

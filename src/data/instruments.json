@@ -1,0 +1,296 @@
+[
+  {
+    "symbol": "^GSPC",
+    "name": "S&P 500",
+    "group": "Stock indices",
+    "country": "US"
+  },
+  {
+    "symbol": "^DJI",
+    "name": "Dow Jones",
+    "group": "Stock indices",
+    "country": "US"
+  },
+  {
+    "symbol": "^IXIC",
+    "name": "Nasdaq Composite",
+    "group": "Stock indices",
+    "country": "US"
+  },
+  {
+    "symbol": "^GSPTSE",
+    "name": "S&P/TSX",
+    "group": "Stock indices",
+    "country": "CA"
+  },
+  {
+    "symbol": "^BVSP",
+    "name": "Bovespa",
+    "group": "Stock indices",
+    "country": "BR"
+  },
+  {
+    "symbol": "^MXX",
+    "name": "IPC Mexico",
+    "group": "Stock indices",
+    "country": "MX"
+  },
+  {
+    "symbol": "^FTSE",
+    "name": "FTSE 100",
+    "group": "Stock indices",
+    "country": "GB"
+  },
+  {
+    "symbol": "^GDAXI",
+    "name": "DAX",
+    "group": "Stock indices",
+    "country": "DE"
+  },
+  {
+    "symbol": "^FCHI",
+    "name": "CAC 40",
+    "group": "Stock indices",
+    "country": "FR"
+  },
+  {
+    "symbol": "^STOXX50E",
+    "name": "Euro Stoxx 50",
+    "group": "Stock indices",
+    "country": null
+  },
+  {
+    "symbol": "XU100.IS",
+    "name": "BIST 100",
+    "group": "Stock indices",
+    "country": "TR"
+  },
+  {
+    "symbol": "^TA125.TA",
+    "name": "TA-125",
+    "group": "Stock indices",
+    "country": "IL"
+  },
+  {
+    "symbol": "^N225",
+    "name": "Nikkei 225",
+    "group": "Stock indices",
+    "country": "JP"
+  },
+  {
+    "symbol": "000001.SS",
+    "name": "Shanghai Composite",
+    "group": "Stock indices",
+    "country": "CN"
+  },
+  {
+    "symbol": "^HSI",
+    "name": "Hang Seng (Hong Kong)",
+    "group": "Stock indices",
+    "country": "CN"
+  },
+  {
+    "symbol": "^KS11",
+    "name": "KOSPI",
+    "group": "Stock indices",
+    "country": "KR"
+  },
+  {
+    "symbol": "^BSESN",
+    "name": "BSE Sensex",
+    "group": "Stock indices",
+    "country": "IN"
+  },
+  {
+    "symbol": "^AXJO",
+    "name": "S&P/ASX 200",
+    "group": "Stock indices",
+    "country": "AU"
+  },
+  {
+    "symbol": "URTH",
+    "name": "iShares MSCI World ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "VT",
+    "name": "Vanguard Total World Stock ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "SPY",
+    "name": "SPDR S&P 500 ETF",
+    "group": "Index funds",
+    "country": "US"
+  },
+  {
+    "symbol": "EEM",
+    "name": "iShares MSCI Emerging Markets ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "EWG",
+    "name": "iShares MSCI Germany ETF",
+    "group": "Index funds",
+    "country": "DE"
+  },
+  {
+    "symbol": "EWJ",
+    "name": "iShares MSCI Japan ETF",
+    "group": "Index funds",
+    "country": "JP"
+  },
+  {
+    "symbol": "FXI",
+    "name": "iShares China Large-Cap ETF",
+    "group": "Index funds",
+    "country": "CN"
+  },
+  {
+    "symbol": "INDA",
+    "name": "iShares MSCI India ETF",
+    "group": "Index funds",
+    "country": "IN"
+  },
+  {
+    "symbol": "EWZ",
+    "name": "iShares MSCI Brazil ETF",
+    "group": "Index funds",
+    "country": "BR"
+  },
+  {
+    "symbol": "EZA",
+    "name": "iShares MSCI South Africa ETF",
+    "group": "Index funds",
+    "country": "ZA"
+  },
+  {
+    "symbol": "^TNX",
+    "name": "US 10-year Treasury yield (%)",
+    "group": "Bonds",
+    "country": "US"
+  },
+  {
+    "symbol": "^IRX",
+    "name": "US 13-week Treasury bill yield (%)",
+    "group": "Bonds",
+    "country": "US"
+  },
+  {
+    "symbol": "TLT",
+    "name": "iShares 20+ Year Treasury Bond ETF",
+    "group": "Bonds",
+    "country": "US"
+  },
+  {
+    "symbol": "BNDX",
+    "name": "Vanguard Total International Bond ETF",
+    "group": "Bonds",
+    "country": null
+  },
+  {
+    "symbol": "EMB",
+    "name": "iShares J.P. Morgan EM Bond ETF",
+    "group": "Bonds",
+    "country": null
+  },
+  {
+    "symbol": "EURUSD=X",
+    "name": "Euro in US dollars",
+    "group": "Currencies",
+    "country": null
+  },
+  {
+    "symbol": "GBPUSD=X",
+    "name": "Pound in US dollars",
+    "group": "Currencies",
+    "country": "GB"
+  },
+  {
+    "symbol": "JPY=X",
+    "name": "US dollar in yen",
+    "group": "Currencies",
+    "country": "JP"
+  },
+  {
+    "symbol": "CNY=X",
+    "name": "US dollar in yuan",
+    "group": "Currencies",
+    "country": "CN"
+  },
+  {
+    "symbol": "INR=X",
+    "name": "US dollar in rupees",
+    "group": "Currencies",
+    "country": "IN"
+  },
+  {
+    "symbol": "BRL=X",
+    "name": "US dollar in reais",
+    "group": "Currencies",
+    "country": "BR"
+  },
+  {
+    "symbol": "RUB=X",
+    "name": "US dollar in roubles",
+    "group": "Currencies",
+    "country": "RU"
+  },
+  {
+    "symbol": "TRY=X",
+    "name": "US dollar in lira",
+    "group": "Currencies",
+    "country": "TR"
+  },
+  {
+    "symbol": "ZAR=X",
+    "name": "US dollar in rand",
+    "group": "Currencies",
+    "country": "ZA"
+  },
+  {
+    "symbol": "NGN=X",
+    "name": "US dollar in naira",
+    "group": "Currencies",
+    "country": "NG"
+  },
+  {
+    "symbol": "BZ=F",
+    "name": "Brent crude oil (USD/barrel)",
+    "group": "Commodities",
+    "country": null
+  },
+  {
+    "symbol": "CL=F",
+    "name": "WTI crude oil (USD/barrel)",
+    "group": "Commodities",
+    "country": null
+  },
+  {
+    "symbol": "NG=F",
+    "name": "Natural gas (USD/MMBtu)",
+    "group": "Commodities",
+    "country": null
+  },
+  {
+    "symbol": "GC=F",
+    "name": "Gold (USD/ounce)",
+    "group": "Commodities",
+    "country": null
+  },
+  {
+    "symbol": "HG=F",
+    "name": "Copper (USD/pound)",
+    "group": "Commodities",
+    "country": null
+  },
+  {
+    "symbol": "ZW=F",
+    "name": "Wheat (US cents/bushel)",
+    "group": "Commodities",
+    "country": null
+  }
+]

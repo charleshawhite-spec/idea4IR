@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { EconomyLine } from "../components/EconomyLine";
 import { Tr } from "../components/Tr";
 import { Composer } from "../components/Composer";
 import { LeanMix } from "../components/Lean";
@@ -148,6 +149,8 @@ function Detail({ story: s }: { story: Story }) {
           <p className="hint">It names {s.country.name}, which you watch, but matches none of your focus areas.</p>
         )}
       </section>
+
+      <EconomyLine code={s.country.code} name={s.country.name} />
 
       <section className="blk">
         <h3>Your next steps</h3>

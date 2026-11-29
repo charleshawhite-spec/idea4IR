@@ -10,6 +10,7 @@ import { Note } from "./pages/Note";
 import { Notebook } from "./pages/Notebook";
 import { Search } from "./pages/Search";
 import { Council } from "./pages/Council";
+import { Markets } from "./pages/Markets";
 import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
 import { Sources } from "./pages/Sources";
@@ -35,6 +36,7 @@ export function App() {
           {page === "notebook" && <Notebook />}
           {page === "search" && <Search />}
           {page === "council" && <Council />}
+          {page === "markets" && <Markets />}
           {page === "about" && <About />}
           {page === "settings" && <Settings />}
         </main>

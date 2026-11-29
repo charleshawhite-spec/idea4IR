@@ -10,6 +10,7 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "sources", key: "nav.sources" },
   { page: "note", key: "nav.note" },
   { page: "notebook", key: "nav.notebook" },
+  { page: "markets", key: "nav.markets" },
   { page: "council", key: "nav.council" },
   { page: "search", key: "nav.search" },
   { page: "about", key: "nav.about" },
@@ -36,7 +37,7 @@ export function Header({ page }: { page: Page }) {
         <Wordmark />
         <button className="menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Menu"}</button>
         <nav id="site-menu" aria-label="Main">
-          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "search" || n.page === "council")).map((n) => (
+          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "search" || n.page === "council" || n.page === "markets")).map((n) => (
             <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
           ))}
         </nav>
