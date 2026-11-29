@@ -1,4 +1,4 @@
-name: Probe OECD
+name: Probe FRED
 on:
   push:
     branches: [probe2]
@@ -6,22 +6,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - run: |
-          cat > p.mjs <<'JS'
-          const B = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/";
-          for (const [q, h] of [
-            [".M.IRLT.PA.....?lastNObservations=1&format=csvfilewithlabels", { "User-Agent": "Mozilla/5.0" }],
-            [".M.IRLT.PA.....?lastNObservations=1&format=csvfilewithlabels", {}],
-            [".M.IRLT.PA.....?lastNObservations=1&format=csv", { "User-Agent": "Mozilla/5.0" }],
-            [".M.IRLT.PA.....?startPeriod=2026-05&format=csvfilewithlabels", { "User-Agent": "Mozilla/5.0" }],
-            [".M.IRLT.PA.....?startPeriod=2026-05&dimensionAtObservation=AllDimensions&format=csv", {}],
-            [".M.IRLT.PA.....?lastNObservations=1", { Accept: "application/vnd.sdmx.data+csv; charset=utf-8" }],
-          ]) {
-            const r = await fetch(B + q, { headers: h }); const t = await r.text();
-            console.log(r.status, t.length, JSON.stringify(h), q, "|", t.slice(0, 160).replace(/\n/g, " / "));
-          }
-          JS
-          node p.mjs
+          curl -s -m 60 -w ' HTTP %{http_code}\n' 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01DEM156N,IRLTLT01USM156N,IRLTLT01JPM156N' | tail -5
+          for c in AU AT BE CA CL CO CR CZ DK EE FI FR DE GR HU IS IE IL IT JP KR LV LT LU MX NL NZ NO PL PT SK SI ES SE CH TR GB US ZA IN CN BR RU ID; do printf "$c "; curl -s -m 30 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01${c}M156N" | tail -1; done
+          curl -s -m 60 -o /dev/null -w 'OECD HTTP %{http_code}\n' 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.IRLT.PA.....?lastNObservations=1&format=csvfilewithlabels'
