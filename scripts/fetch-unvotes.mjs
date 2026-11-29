@@ -10,7 +10,6 @@ const url = (start) => `https://digitallibrary.un.org/search?cc=Voting%20Data&ln
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const fields = (rec, tag) => [...rec.matchAll(new RegExp(`<datafield tag="${tag}"[^>]*>(.*?)</datafield>`, "gs"))].map((m) => Object.fromEntries([...m[1].matchAll(/<subfield code="(.)">(.*?)<\/subfield>/gs)].map((s) => [s[1], decode(s[2])])));
 const first = (rec, tag) => fields(rec, tag)[0] ?? {};
-const sentence = (s) => s.charAt(0) + s.slice(1).toLowerCase();
 
 const votes = [];
 for (let p = 0; p < PAGES; p++) {
@@ -22,7 +21,9 @@ for (let p = 0; p < PAGES; p++) {
     const cast = fields(rec, "967");
     if (cast.length === 0) continue;
     const t = first(rec, "245");
-    const title = [t.a, t.b, t.c].filter(Boolean).join(" ").replace(/\s*[:/]\s*$/, "").replace(/\s+([:/])/g, "$1");
+    // Security Council titles read "Security Council resolution 2838 (2026) [on extension of …]"; General Assembly titles are the subject itself.
+    const bracket = t.a.match(/\[(.*)\]/)?.[1];
+    const title = bracket ? bracket.charAt(0).toUpperCase() + bracket.slice(1) : t.a.replace(/\s*:$/, "");
     const tally = first(rec, "996");
     const byCountry = {};
     for (const c of cast) {
@@ -37,7 +38,7 @@ for (let p = 0; p < PAGES; p++) {
       body: first(rec, "981").a,
       date: first(rec, "992").a,
       title,
-      about: [...new Set(fields(rec, "991").map((f) => f.d).filter(Boolean).map(sentence))],
+      agenda: fields(rec, "991").find((f) => f.c)?.c ?? null,
       yes: Number(tally.b), no: Number(tally.c), abstain: Number(tally.d), absent: Number(tally.e),
       meeting: first(rec, "952").a ?? null,
       votes: byCountry,
@@ -50,5 +51,5 @@ mkdirSync(new URL("../public/news/", import.meta.url), { recursive: true });
 writeFileSync(new URL("../public/news/unvotes.json", import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), votes }));
 const count = (body) => votes.filter((v) => v.body === body).length;
 console.log(`Wrote ${votes.length} recorded votes (${count("General Assembly")} General Assembly, ${count("Security Council")} Security Council), ${votes.at(-1).date} to ${votes[0].date}`);
-for (const v of votes.slice(0, 4)) console.log(`  ${v.date} ${v.symbol} ${v.yes}-${v.no}-${v.abstain} ${v.title.slice(0, 120)} | ${v.about.join("; ")}`);
-for (const v of votes.filter((v) => v.body === "General Assembly").slice(0, 3)) console.log(`  GA ${v.date} ${v.symbol} ${v.title.slice(0, 160)} | ${v.about.join("; ")}`);
+for (const v of votes.slice(0, 4)) console.log(`  ${v.date} ${v.symbol} ${v.yes}-${v.no}-${v.abstain} ${v.title.slice(0, 120)} | ${v.agenda}`);
+for (const v of votes.filter((v) => v.body === "General Assembly").slice(0, 3)) console.log(`  GA ${v.date} ${v.symbol} ${v.title.slice(0, 160)} | ${v.agenda}`);
