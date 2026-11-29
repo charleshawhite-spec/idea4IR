@@ -1,0 +1,32 @@
+import { Header } from "./components/Header";
+import { useRoute, type Page } from "./lib/route";
+import { useStore } from "./lib/store";
+import { About } from "./pages/About";
+import { Alerts } from "./pages/Alerts";
+import { Focus } from "./pages/Focus";
+import { Home } from "./pages/Home";
+import { Note } from "./pages/Note";
+import { Setup } from "./pages/Setup";
+import { Sources } from "./pages/Sources";
+
+const NEEDS_PROFILE: Page[] = ["alerts", "focus", "sources", "note"];
+
+export function App() {
+  const route = useRoute();
+  const { profile } = useStore();
+  const page: Page = !profile && NEEDS_PROFILE.includes(route) ? "setup" : route;
+  return (
+    <div className="wrap">
+      <Header page={page} />
+      <main>
+        {page === "home" && <Home />}
+        {page === "setup" && <Setup />}
+        {page === "alerts" && <Alerts />}
+        {page === "focus" && <Focus />}
+        {page === "sources" && <Sources />}
+        {page === "note" && <Note />}
+        {page === "about" && <About />}
+      </main>
+    </div>
+  );
+}
