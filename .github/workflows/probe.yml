@@ -14,6 +14,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Which models answer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for m in gemini-3.8-flash gemini-3.7-flash gemini-3.6-flash gemini-3.5-flash gemini-3.5-flash-lite gemini-3.1-flash-lite gemini-2.5-flash-lite; do
+            code=$(curl -s -o out.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' -d '{"contents":[{"parts":[{"text":"Say OK"}]}]}' https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent)
+            echo "$m $code $(grep -o '"message": "[^"]*' out.json | head -1 | cut -c1-150)"
+          done
       - run: npm run news
       - run: node scripts/summarize.mjs
         env:

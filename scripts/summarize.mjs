@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const NEWS = new URL("../public/news/", import.meta.url);
 const OUT = new URL("summaries.json", NEWS);
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const TOP = 24; // stories summarised per run
 const BATCH = 6; // stories per request; 4 requests an hour stays far inside the free limits
