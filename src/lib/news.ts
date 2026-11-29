@@ -1,22 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import type { News, NewsFile, SummariesFile } from "../types";
+import type { NewsFile } from "../types";
 import { rank, type Ranked } from "./relevance";
-import { hydrateStories } from "./stories";
+import { buildStories } from "./stories";
 import { useStore } from "./store";
 
-export type NewsState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; news: News };
+export type NewsState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; news: NewsFile };
 
-let request: Promise<News> | null = null;
+let request: Promise<NewsFile> | null = null;
 
-async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`${path} returned ${res.status}`);
-  return res.json() as Promise<T>;
-}
-
-/** Loads the articles and AI notes once per page load. The deploy workflow writes both every morning. */
-function loadNews(): Promise<News> {
-  request ??= Promise.all([getJson<NewsFile>("news/articles.json"), getJson<SummariesFile>("news/summaries.json")]).then(([file, summaries]) => ({ ...file, summaries }));
+/** Loads news/articles.json once per page load. The deploy workflow writes it every morning. */
+function loadNews(): Promise<NewsFile> {
+  request ??= fetch("news/articles.json").then((res) => {
+    if (!res.ok) throw new Error(`news/articles.json returned ${res.status}`);
+    return res.json() as Promise<NewsFile>;
+  });
   return request;
 }
 
@@ -39,7 +36,7 @@ export function useBrief(): BriefState {
   const { profile, focus } = useStore();
   if (!profile) throw new Error("useBrief needs a profile");
   const watch = profile.watch;
-  const stories = useMemo(() => (news.status === "ready" ? hydrateStories(news.news, watch) : []), [news, watch]);
+  const stories = useMemo(() => (news.status === "ready" ? buildStories(news.news.articles, watch) : []), [news, watch]);
   const ranked = useMemo(() => rank(stories, focus), [stories, focus]);
   return news.status === "ready" ? { status: "ready", news: news.news, ranked } : news;
 }

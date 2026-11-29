@@ -49,7 +49,7 @@ export function About() {
           <ul>
             <li>Grouping and ranking use word matching, so some stories are split or merged wrongly, and a country can be tagged because its name appears in passing.</li>
             <li>Feeds are English-language for now.</li>
-            <li>The 30 most-reported stories each morning get a short AI summary and a line on what it could mean for your kind of organisation. They are written by openai/gpt-4o-mini through GitHub Models (free), only from the linked headlines and article summaries, and are marked as AI. They can still contain mistakes.</li>
+            <li>There are no AI summaries yet. Adding them needs an AI API key and a small server to keep it secret.</li>
             <li>Lean labels are rough estimates made for this prototype, not verified ratings.</li>
             <li>Delivery settings are saved, but nothing is sent yet.</li>
           </ul>

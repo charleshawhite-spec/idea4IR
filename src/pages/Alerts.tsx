@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Composer } from "../components/Composer";
 import { LeanMix } from "../components/Lean";
-import { AiSummary, ArticleRow, Coverage, StoryImage } from "../components/StoryParts";
+import { ArticleRow, Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
 import { country } from "../lib/countries";
 import { useT } from "../lib/i18n";
@@ -116,7 +116,7 @@ function StoryRow({ r, selected, onSelect, unread, dim = false }: { r: Ranked; s
 
 function Detail({ story: s }: { story: Story }) {
   const t = useT();
-  const { profile, focus, saved, toggleSaved } = useStore();
+  const { focus, saved, toggleSaved } = useStore();
   const isSaved = saved.includes(s.id);
   const matched = matchingFocus(s, focus);
   return (
@@ -127,13 +127,6 @@ function Detail({ story: s }: { story: Story }) {
         <StoryImage story={s} size="large" />
         <div className="row"><button className={`btn small${isSaved ? "" : " ghost"}`} aria-pressed={isSaved} onClick={() => toggleSaved(s.id)}>{isSaved ? t("detail.unsave") : t("detail.save")}</button></div>
       </div>
-
-      {s.ai && (
-        <section className="blk">
-          <h3>Summary</h3>
-          <AiSummary story={s} kind={profile?.kind} />
-        </section>
-      )}
 
       <section className="blk">
         <h3>Who reported it</h3>

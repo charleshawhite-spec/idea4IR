@@ -1,15 +1,15 @@
 import { useMemo } from "react";
 import { LeanMix } from "../components/Lean";
-import { AiSummary, Coverage, StoryImage } from "../components/StoryParts";
+import { Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
 import { COUNTRIES } from "../data/countries";
 import { useT, type Key } from "../lib/i18n";
 import { useNews } from "../lib/news";
-import { hydrateStories, latest } from "../lib/stories";
+import { buildStories, latest } from "../lib/stories";
 import { OBSERVER } from "../data/actors";
 import { go } from "../lib/route";
 import { useStore } from "../lib/store";
-import type { News, Story } from "../types";
+import type { Article, Story } from "../types";
 
 const AUDIENCES: [Key, Key][] = [
   ["home.for.gov", "home.for.gov.d"],
@@ -21,9 +21,9 @@ const STEPS: Key[] = ["home.step1", "home.step2", "home.step3", "home.step4"];
 const ALL_CODES = COUNTRIES.map((c) => c.code);
 
 /** The stories reported by the most outlets, across all countries, without repeats. */
-function topStories(news: News, n: number): Story[] {
+function topStories(articles: Article[], n: number): Story[] {
   const seen = new Set<string>();
-  return hydrateStories(news, ALL_CODES)
+  return buildStories(articles, ALL_CODES)
     .sort((a, b) => b.outlets.length - a.outlets.length || latest(b).localeCompare(latest(a)))
     .filter((s) => {
       const key = s.articles[0]!.id;
@@ -42,7 +42,7 @@ export function Home() {
   };
   const t = useT();
   const news = useNews();
-  const top = useMemo(() => (news.status === "ready" ? topStories(news.news, 7) : []), [news]);
+  const top = useMemo(() => (news.status === "ready" ? topStories(news.news.articles, 7) : []), [news]);
   const [lead, ...rest] = top;
 
   return (
@@ -78,7 +78,7 @@ export function Home() {
               <StoryImage story={lead} size="large" />
               <div className="meta"><Coverage story={lead} /><span>{lead.country.name}{lead.topic ? ` · ${lead.topic}` : ""} · {ago(latest(lead))}</span></div>
               <h3><a href={lead.articles[0]!.url} target="_blank" rel="noreferrer">{lead.articles[0]!.title}</a></h3>
-              {lead.ai ? <AiSummary story={lead} /> : lead.articles[0]!.summary && <p className="hint">{lead.articles[0]!.summary}</p>}
+              {lead.articles[0]!.summary && <p className="hint">{lead.articles[0]!.summary}</p>}
               <LeanMix outlets={lead.outlets} context="story" />
             </article>
             <ol className="side">
