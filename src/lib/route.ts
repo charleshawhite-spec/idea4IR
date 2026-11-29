@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const PAGES = ["home", "setup", "alerts", "focus", "sources", "note", "notebook", "search", "about", "settings"] as const;
+export const PAGES = ["home", "setup", "alerts", "focus", "sources", "note", "notebook", "search", "council", "about", "settings"] as const;
 export type Page = (typeof PAGES)[number];
 
 const isPage = (s: string): s is Page => (PAGES as readonly string[]).includes(s);

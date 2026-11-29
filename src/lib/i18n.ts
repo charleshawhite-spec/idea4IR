@@ -11,7 +11,7 @@ const en = {
   "nav.news": "Headlines",
   "nav.focus": "Focus areas",
   "nav.sources": "Sources",
-  "nav.note": "Daily note", "nav.notebook": "Notebook", "nav.search": "Search",
+  "nav.note": "Daily note", "nav.notebook": "Notebook", "nav.search": "Search", "nav.council": "Security Council",
   "nav.about": "How it works",
   "nav.settings": "Settings",
   "head.start": "Get started",
@@ -79,7 +79,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const fr: Record<Key, string> = {
-  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.notebook": "Carnet", "nav.search": "Recherche", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
+  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.notebook": "Carnet", "nav.search": "Recherche", "nav.council": "Conseil de sécurité", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
   "head.start": "Commencer", "head.theme": "Thème", "head.language": "Langue",
   "theme.light": "Clair", "theme.dark": "Sombre",
   "notice": "Actualités réelles de médias internationaux et régionaux, collectées toutes les heures. Le regroupement et le classement sont automatiques et pas encore vérifiés par un rédacteur.",
@@ -114,7 +114,7 @@ const fr: Record<Key, string> = {
 };
 
 const es: Record<Key, string> = {
-  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.notebook": "Cuaderno", "nav.search": "Buscar", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
+  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.notebook": "Cuaderno", "nav.search": "Buscar", "nav.council": "Consejo de Seguridad", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
   "head.start": "Empezar", "head.theme": "Tema", "head.language": "Idioma",
   "theme.light": "Claro", "theme.dark": "Oscuro",
   "notice": "Noticias reales de medios internacionales y regionales, recogidas cada hora. La agrupación y el orden son automáticos y aún no los revisa un editor.",
@@ -149,7 +149,7 @@ const es: Record<Key, string> = {
 };
 
 const ar: Record<Key, string> = {
-  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.notebook": "دفتر الملاحظات", "nav.search": "بحث", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
+  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.notebook": "دفتر الملاحظات", "nav.search": "بحث", "nav.council": "مجلس الأمن", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
   "head.start": "ابدأ", "head.theme": "المظهر", "head.language": "اللغة",
   "theme.light": "فاتح", "theme.dark": "داكن",
   "notice": "أخبار حقيقية من وسائل إعلام دولية وإقليمية تُجمع كل ساعة. التجميع والترتيب آليان ولم يراجعهما محرر بعد.",
@@ -184,7 +184,7 @@ const ar: Record<Key, string> = {
 };
 
 const zh: Record<Key, string> = {
-  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.notebook": "笔记本", "nav.search": "搜索", "nav.about": "工作原理", "nav.settings": "设置",
+  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.notebook": "笔记本", "nav.search": "搜索", "nav.council": "安理会", "nav.about": "工作原理", "nav.settings": "设置",
   "head.start": "开始使用", "head.theme": "主题", "head.language": "语言",
   "theme.light": "浅色", "theme.dark": "深色",
   "notice": "每小时从国际和地区媒体收集的真实新闻。分组和排序均为自动完成，尚未经编辑审核。",
@@ -219,7 +219,7 @@ const zh: Record<Key, string> = {
 };
 
 const ru: Record<Key, string> = {
-  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.notebook": "Блокнот", "nav.search": "Поиск", "nav.about": "Как это работает", "nav.settings": "Настройки",
+  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.notebook": "Блокнот", "nav.search": "Поиск", "nav.council": "Совбез ООН", "nav.about": "Как это работает", "nav.settings": "Настройки",
   "head.start": "Начать", "head.theme": "Тема", "head.language": "Язык",
   "theme.light": "Светлая", "theme.dark": "Тёмная",
   "notice": "Реальные новости международных и региональных СМИ, собираются каждый час. Группировка и ранжирование автоматические и пока не проверяются редактором.",

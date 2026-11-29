@@ -1,10 +1,11 @@
 import { KIND_LABEL } from "../components/ui";
 import { LANGS, useT, type Lang } from "../lib/i18n";
-import { useProfile, useStore, type Delivery, type Theme } from "../lib/store";
+import { EmailAlerts } from "../components/EmailAlerts";
+import { useProfile, useStore, type Theme } from "../lib/store";
 
 export function Settings() {
   const profile = useProfile();
-  const { theme, lang, delivery, setTheme, setLang, setDelivery } = useStore();
+  const { theme, lang, setTheme, setLang } = useStore();
   const t = useT();
   return (
     <div className="stack narrow">
@@ -33,22 +34,7 @@ export function Settings() {
         <p className="hint">Menus and headings are translated. Translations are drafts that still need review by native speakers, and alert text is in English for now.</p>
       </section>
 
-      <section className="form-section">
-        <h2 className="h2">{t("settings.delivery")}</h2>
-        <div className="fields">
-          <label className="field"><span>{t("settings.digest")}</span>
-            <input id="set-digest" type="time" value={delivery.digestTime} onChange={(e) => setDelivery({ ...delivery, digestTime: e.target.value })} />
-          </label>
-          <label className="field"><span>{t("settings.instant")}</span>
-            <select id="set-instant" value={delivery.instant} onChange={(e) => setDelivery({ ...delivery, instant: e.target.value as Delivery["instant"] })}>
-              <option value="priority">{t("settings.instant.priority")}</option>
-              <option value="all">{t("settings.instant.all")}</option>
-              <option value="off">{t("settings.instant.off")}</option>
-            </select>
-          </label>
-        </div>
-        <p className="hint">Saved for when email and push delivery exist. Nothing is sent in this prototype.</p>
-      </section>
+      <EmailAlerts codes={profile.watch} />
     </div>
   );
 }

@@ -10,7 +10,9 @@
     "gen:countries": "node scripts/gen-countries.mjs",
     "gen:map": "node --experimental-strip-types scripts/gen-map.mjs",
     "news": "node scripts/fetch-news.mjs",
-    "newsletter": "node scripts/send-newsletter.mjs"
+    "newsletter": "node scripts/send-newsletter.mjs",
+    "unsc": "node scripts/fetch-unsc.mjs",
+    "feeds": "node scripts/write-feeds.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

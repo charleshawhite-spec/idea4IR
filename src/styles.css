@@ -314,7 +314,7 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 
 /* mobile menu */
 .menu-btn { display: none; margin-inline-start: auto; background: transparent; border: 1px solid var(--ink); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; padding: 5px 12px; cursor: pointer }
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .menu-btn { display: inline-block }
   .site-header nav, .site-header .tools { display: none; flex-basis: 100% }
   .site-header.open nav { display: flex; flex-direction: column; gap: 0 }
@@ -438,3 +438,17 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 /* page heads inside the app */
 .page-head h1, .page > h1, .brief h1 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.01em }
 .search-form { display: flex; gap: 10px; flex-wrap: wrap } .search-form input { flex: 1 1 320px; font-size: 18px; padding: 10px 12px }
+.ideas { display: flex; flex-direction: column; gap: 8px }
+.idea { background: var(--subtle); border: 1px solid var(--line); border-radius: 3px; padding: 6px 10px; font-size: 15px; text-align: start; cursor: pointer; color: var(--ink) }
+.idea:hover { border-color: var(--accent); background: var(--accent-soft) }
+.council { display: flex; flex-direction: column; gap: 10px }
+.council h2 { font-family: var(--f-body); font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border-top: 3px solid var(--ink); padding-top: 10px }
+.meetings { list-style: none; margin: 0; padding: 0 }
+.meetings li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line) }
+.meetings .m-date { font-weight: 700; font-variant-numeric: tabular-nums }
+.meetings a { font-family: var(--f-head); font-size: 18px; font-weight: 600; color: var(--ink) }
+@media (max-width: 560px) { .meetings li { grid-template-columns: minmax(0, 1fr); gap: 2px } }
+.feedlist { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; border-top: 1px solid var(--line) }
+.feedlist li { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line) }
+.site-header nav { gap: 2px 16px }
+.site-header nav a { font-size: 15.5px; white-space: nowrap }

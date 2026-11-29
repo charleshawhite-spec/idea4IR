@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { nextStepsFor } from "../data/nextSteps";
 import { useStore, type Action } from "../lib/store";
 import type { Story } from "../types";
 
@@ -8,14 +9,21 @@ const overdue = (a: Action) => !a.done && a.due !== null && a.due < new Date().t
 
 /** Form on a story: plan what you will do about it, with an optional deadline. */
 export function AddAction({ story }: { story: Story }) {
-  const { actions, addAction } = useStore();
+  const { profile, actions, addAction } = useStore();
   const [text, setText] = useState("");
   const [due, setDue] = useState("");
   const lead = story.articles[0]!;
   const mine = actions.filter((a) => a.story.url === lead.url);
+  const ideas = profile ? nextStepsFor(story.topic, profile.kind, story.country.name).filter((i) => !mine.some((a) => a.text === i)) : [];
   return (
     <div className="stack">
       {mine.length > 0 && <ActionList actions={mine} showStory={false} />}
+      {ideas.length > 0 && (
+        <div className="ideas">
+          <span className="hint">Suggestions for {story.topic ? `a ${story.topic.toLowerCase()} story` : "this story"}. Click one to add it, then set a date if you like.</span>
+          <div className="chips">{ideas.map((i) => <button key={i} className="idea" onClick={() => addAction({ text: i, due: due || null, story: { title: lead.title, url: lead.url, country: story.country.name } })}>+ {i}</button>)}</div>
+        </div>
+      )}
       <form className="addact" onSubmit={(e) => { e.preventDefault(); const v = text.trim(); if (!v) return; addAction({ text: v, due: due || null, story: { title: lead.title, url: lead.url, country: story.country.name } }); setText(""); setDue(""); }}>
         <input id={`act-${story.id}`} aria-label="Next step" placeholder="For example: brief the ambassador, call our country office" value={text} onChange={(e) => setText(e.target.value)} />
         <input id={`due-${story.id}`} type="date" aria-label="Due date" value={due} onChange={(e) => setDue(e.target.value)} />
