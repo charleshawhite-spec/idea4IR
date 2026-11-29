@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "gen:countries": "node scripts/gen-countries.mjs"
+    "gen:countries": "node scripts/gen-countries.mjs",
+    "news": "node scripts/fetch-news.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

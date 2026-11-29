@@ -96,3 +96,19 @@ export interface Alert {
   impact: string;
   steps: string[];
 }
+
+/** A real headline written by scripts/fetch-news.mjs from the GDELT API. */
+export interface NewsItem {
+  title: string;
+  url: string;
+  domain: string;
+  image: string | null; // the outlet's own preview image
+  seen: string; // GDELT time, e.g. "20261129T101500Z"
+  sourceCountry: string;
+}
+
+export interface NewsMeta {
+  fetchedAt: string;
+  source: string;
+  total: number;
+}

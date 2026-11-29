@@ -4,6 +4,7 @@ import { useStore, type Theme } from "../lib/store";
 
 const NAV: { page: Page; key: Key }[] = [
   { page: "alerts", key: "nav.alerts" },
+  { page: "news", key: "nav.news" },
   { page: "focus", key: "nav.focus" },
   { page: "sources", key: "nav.sources" },
   { page: "note", key: "nav.note" },

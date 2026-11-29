@@ -8,6 +8,7 @@ export type Lang = keyof typeof LANGS;
 
 const en = {
   "nav.alerts": "Alerts",
+  "nav.news": "Headlines",
   "nav.focus": "Focus areas",
   "nav.sources": "Sources",
   "nav.note": "Daily note",
@@ -75,7 +76,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const fr: Record<Key, string> = {
-  "nav.alerts": "Alertes", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
+  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
   "head.start": "Commencer", "head.theme": "Thème", "head.language": "Langue",
   "theme.system": "Système", "theme.light": "Clair", "theme.dark": "Sombre",
   "notice": "Prototype. Les pays, organisations et sources sont réels. Les alertes sont des scénarios d'exemple, pas des événements réels.",
@@ -106,7 +107,7 @@ const fr: Record<Key, string> = {
 };
 
 const es: Record<Key, string> = {
-  "nav.alerts": "Alertas", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
+  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
   "head.start": "Empezar", "head.theme": "Tema", "head.language": "Idioma",
   "theme.system": "Sistema", "theme.light": "Claro", "theme.dark": "Oscuro",
   "notice": "Prototipo. Los países, organizaciones y fuentes son reales. Las alertas son escenarios de ejemplo, no hechos reales.",
@@ -137,7 +138,7 @@ const es: Record<Key, string> = {
 };
 
 const ar: Record<Key, string> = {
-  "nav.alerts": "التنبيهات", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
+  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
   "head.start": "ابدأ", "head.theme": "المظهر", "head.language": "اللغة",
   "theme.system": "النظام", "theme.light": "فاتح", "theme.dark": "داكن",
   "notice": "نموذج أولي. الدول والمنظمات والمصادر حقيقية. التنبيهات سيناريوهات توضيحية وليست أحداثًا حقيقية.",
@@ -168,7 +169,7 @@ const ar: Record<Key, string> = {
 };
 
 const zh: Record<Key, string> = {
-  "nav.alerts": "预警", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.about": "工作原理", "nav.settings": "设置",
+  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.about": "工作原理", "nav.settings": "设置",
   "head.start": "开始使用", "head.theme": "主题", "head.language": "语言",
   "theme.system": "跟随系统", "theme.light": "浅色", "theme.dark": "深色",
   "notice": "原型。国家、组织和信息来源均为真实；预警为示例情景，并非真实事件。",
@@ -199,7 +200,7 @@ const zh: Record<Key, string> = {
 };
 
 const ru: Record<Key, string> = {
-  "nav.alerts": "Оповещения", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.about": "Как это работает", "nav.settings": "Настройки",
+  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.about": "Как это работает", "nav.settings": "Настройки",
   "head.start": "Начать", "head.theme": "Тема", "head.language": "Язык",
   "theme.system": "Системная", "theme.light": "Светлая", "theme.dark": "Тёмная",
   "notice": "Прототип. Страны, организации и источники реальны. Оповещения — учебные сценарии, а не реальные события.",

@@ -11,6 +11,7 @@ Needs Node.js 20 or newer.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
+npm run news       # fetches today's headlines into public/news/ (needed for the Headlines page)
 npm run build      # type-checks, then writes the static site to dist/
 npm run preview    # serves dist/ locally
 ```
@@ -19,7 +20,7 @@ npm run preview    # serves dist/ locally
 
 ### Deploy to GitHub Pages
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`. Turn it on once under the repository's **Settings > Pages > Source: GitHub Actions**.
+`.github/workflows/deploy.yml` fetches headlines, builds and publishes the site on every push to `main`, every morning at 05:00 UTC, and on demand from the Actions tab. Turn it on once under the repository's **Settings > Pages > Source: GitHub Actions**.
 
 ## Pages
 
@@ -28,6 +29,7 @@ npm run preview    # serves dist/ locally
 | `#home` | Landing page |
 | `#setup` | Who are you: kind of organisation, details, countries to watch, starting focus areas |
 | `#alerts` | Plain-words box, watchlist filter, ranked alerts, alert detail with claims and citations |
+| `#news` | Real headlines from the last 24 hours naming your watched countries, with the outlets' own preview images and links |
 | `#focus` | Edit focus areas: name, your words, keywords, countries, priority, on/off, your own sources |
 | `#sources` | Recommended outlets for your watchlist with lean, ownership and reliability, your news-mix bar, records and data, and sources you added |
 | `#note` | Daily note of matching alerts, copyable as text |
@@ -68,6 +70,10 @@ scripts/gen-countries.mjs  regenerates src/data/countries.ts
 - **Outlet lean:** a rough estimate made for this prototype, not a verified rating and not taken from any rating service. Ownership is public information. A real version should license ratings or publish its own method.
 - **State:** profile and focus areas live in the browser's localStorage. No backend, no accounts.
 
+## Headlines
+
+`scripts/fetch-news.mjs` asks the free [GDELT DOC 2.0 API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) for English-language articles from the last 24 hours that name each country, keeps up to 12 per country, and writes them to `public/news/`. Each item keeps the outlet's title, link, domain and its own preview image, which is shown with a credit and links back to the article. Headlines are real but not checked; they are never attached to the sample alerts.
+
 ## Languages
 
 Menus, headings and the home page are translated into the six official UN languages, with right-to-left layout for Arabic. The translations were drafted by Claude and need review by native speakers. Alert text and sample data are English only.
@@ -83,6 +89,6 @@ Menus, headings and the home page are translated into the six official UN langua
 
 ## Next steps
 
-1. Ingest a real feed for the watchlist (for example GDELT or ReliefWeb APIs) behind a small backend, showing real headlines with real links.
+1. Turn real headlines into checked alerts: group articles about the same development and split them into claims.
 2. Replace `draft.ts` and alert writing with a language model, keeping claim-level citations.
 3. Accounts and shared focus areas for a team.

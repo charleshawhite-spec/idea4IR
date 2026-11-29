@@ -12,6 +12,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer">
           <a href="#alerts">{t("nav.alerts")}</a>
+          <a href="#news">{t("nav.news")}</a>
           <a href="#focus">{t("nav.focus")}</a>
           <a href="#sources">{t("nav.sources")}</a>
           <a href="#note">{t("nav.note")}</a>
