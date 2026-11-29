@@ -75,10 +75,20 @@ export interface Article {
   countries: string[]; // ISO codes named in the title or summary
 }
 
+/** A story as the hourly run writes it: article ids, grouped by shared headline words. */
+export interface StoryRecord {
+  id: string;
+  country: string; // ISO code
+  topic: string | null;
+  articles: string[]; // article ids, newest first
+}
+
+/** public/news/articles.json */
 export interface NewsFile {
   fetchedAt: string;
   feeds: number;
   articles: Article[];
+  stories: StoryRecord[];
 }
 
 /** Articles about one country that share enough headline words to be the same development. */

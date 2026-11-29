@@ -1,0 +1,29 @@
+# Emails the day's most-reported stories to newsletter subscribers once a day at 06:30 UTC.
+# Run it by hand from the Actions tab to preview the email in the log; tick "send" to really send it.
+name: Daily newsletter
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Really send the email to subscribers"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run news
+      - run: npm run newsletter
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          SEND: ${{ (github.event_name == 'schedule' || inputs.send) && 'yes' || 'no' }}

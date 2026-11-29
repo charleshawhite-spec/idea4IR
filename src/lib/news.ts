@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { NewsFile } from "../types";
 import { rank, type Ranked } from "./relevance";
-import { buildStories } from "./stories";
+import { hydrateStories } from "./stories";
 import { useStore } from "./store";
 
 export type NewsState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; news: NewsFile };
@@ -36,7 +36,7 @@ export function useBrief(): BriefState {
   const { profile, focus } = useStore();
   if (!profile) throw new Error("useBrief needs a profile");
   const watch = profile.watch;
-  const stories = useMemo(() => (news.status === "ready" ? buildStories(news.news.articles, watch) : []), [news, watch]);
+  const stories = useMemo(() => (news.status === "ready" ? hydrateStories(news.news, watch) : []), [news, watch]);
   const ranked = useMemo(() => rank(stories, focus), [stories, focus]);
   return news.status === "ready" ? { status: "ready", news: news.news, ranked } : news;
 }

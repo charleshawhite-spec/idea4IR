@@ -6,11 +6,11 @@ import { WorldMap } from "../components/WorldMap";
 import { COUNTRIES } from "../data/countries";
 import { useT, type Key } from "../lib/i18n";
 import { useNews } from "../lib/news";
-import { buildStories, latest } from "../lib/stories";
+import { hydrateStories, latest } from "../lib/stories";
 import { OBSERVER } from "../data/actors";
 import { go } from "../lib/route";
 import { useStore } from "../lib/store";
-import type { Article, Story } from "../types";
+import type { NewsFile, Story } from "../types";
 
 const AUDIENCES: [Key, Key][] = [
   ["home.for.gov", "home.for.gov.d"],
@@ -22,9 +22,9 @@ const STEPS: Key[] = ["home.step1", "home.step2", "home.step3", "home.step4"];
 const ALL_CODES = COUNTRIES.map((c) => c.code);
 
 /** The stories reported by the most outlets, across all countries, without repeats. */
-function topStories(articles: Article[], n: number): Story[] {
+function topStories(news: NewsFile, n: number): Story[] {
   const seen = new Set<string>();
-  return buildStories(articles, ALL_CODES)
+  return hydrateStories(news, ALL_CODES)
     .sort((a, b) => b.outlets.length - a.outlets.length || latest(b).localeCompare(latest(a)))
     .filter((s) => {
       const key = s.articles[0]!.id;
@@ -43,7 +43,7 @@ export function Home() {
   };
   const t = useT();
   const news = useNews();
-  const top = useMemo(() => (news.status === "ready" ? topStories(news.news.articles, 7) : []), [news]);
+  const top = useMemo(() => (news.status === "ready" ? topStories(news.news, 7) : []), [news]);
   const [lead, ...rest] = top;
   const counts = useMemo(() => {
     const c: Record<string, number> = Object.fromEntries(ALL_CODES.map((code) => [code, 0]));
