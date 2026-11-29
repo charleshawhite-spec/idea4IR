@@ -1,11 +1,13 @@
 # Reads every news feed and OSINT source every five minutes and publishes public/news/articles.json and
-# osint.json to the "live" branch,
-# which the site loads from raw.githubusercontent.com. The branch holds one commit, replaced on each run.
-# GitHub runs five-minute schedules late when it is busy, so the real gap is often 5 to 15 minutes.
+# osint.json to the "live" branch, which the site loads from raw.githubusercontent.com.
+# The branch holds one commit, replaced each round.
+# GitHub starts scheduled runs up to an hour late, so a five-minute schedule fired about once an hour.
+# Instead each run reads and publishes every five minutes for an hour, and a run is started every half hour:
+# the newer run cancels the older one, so a late start leaves no gap.
 name: Live news
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +18,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     steps:
       # The news must match the site's code (outlet and country lists), so use the commit the site is running,
       # not the newest one: a push can reach main minutes before its Pages deploy, or its deploy can fail.
@@ -40,19 +43,23 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run news
-      # The OSINT page is separate from the news: if its sources fail, the news is still published and the
-      # last OSINT file (with its own read time, shown on the page) stays in place.
-      - name: Keep the last OSINT file
-        run: curl -sf -o public/news/osint.json https://raw.githubusercontent.com/${{ github.repository }}/live/osint.json || true
-      - run: npm run osint
-        continue-on-error: true
-      - name: Publish to the live branch
-        working-directory: public/news
+      - name: Read and publish every five minutes for an hour
+        env:
+          LIVE_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          OSINT_URL: https://raw.githubusercontent.com/${{ github.repository }}/live/osint.json
         run: |
-          git init -q -b live
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -qm "News read at $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for round in $(seq 1 12); do
+            started=$(date +%s)
+            if npm run news; then
+              # The OSINT page is separate from the news: if its sources fail, the last OSINT file stays in place.
+              curl -sf -o public/news/osint.json "$OSINT_URL" || true
+              npm run osint || echo "::warning::OSINT sources failed in round $round; keeping the last file"
+              (cd public/news && rm -rf .git && git init -q -b live && git add -A && git commit -qm "News read at $(date -u +%FT%TZ)" && git push -qf "$LIVE_URL" live) || echo "::warning::Publishing failed in round $round"
+            else
+              echo "::warning::News could not be read in round $round; the last published file stays"
+            fi
+            wait=$(( 300 - ($(date +%s) - started) ))
+            if [ "$round" -lt 12 ] && [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          done
