@@ -39,7 +39,7 @@ async function summarise(batch) {
     body: JSON.stringify({ model: MODEL, temperature: 0.2, response_format: { type: "json_object" }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: JSON.stringify(input) }] }),
   });
   const body = await res.text();
-  if (!res.ok || !body.startsWith("{")) throw new Error(`GitHub Models returned ${res.status} ${res.url} ${res.headers.get("content-type")}: ${body.slice(0, 300)}`);
+  if (!res.ok || !body.startsWith("{")) throw new Error(`GitHub Models returned ${res.status} ${res.url} ${JSON.stringify([...res.headers])}: ${body.slice(0, 300)}`);
   const out = JSON.parse(JSON.parse(body).choices[0].message.content).stories;
   for (const s of batch) {
     const item = out.find((o) => o.id === s.articles[0]);
