@@ -3,7 +3,7 @@ import { Composer } from "../components/Composer";
 import { suggestionsFor } from "../data/focusSuggestions";
 import { country } from "../lib/countries";
 import { focusScore } from "../lib/relevance";
-import { useRankedAlerts } from "../lib/useAlerts";
+import { useBrief } from "../lib/news";
 import { useT } from "../lib/i18n";
 import { useProfile, useStore } from "../lib/store";
 import type { FocusArea, Priority, SourceType, UserSource } from "../types";
@@ -49,11 +49,11 @@ export function Focus() {
 function FocusCard({ f }: { f: FocusArea }) {
   const profile = useProfile();
   const { updateFocus, removeFocus } = useStore();
-  const ranked = useRankedAlerts();
+  const brief = useBrief();
   const [kw, setKw] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const set = (patch: Partial<FocusArea>) => updateFocus(f.id, patch);
-  const matches = ranked.filter((r) => focusScore(r.alert, { ...f, on: true }) > 0).length;
+  const matches = brief.status === "ready" ? brief.ranked.filter((r) => focusScore(r.story, { ...f, on: true }) > 0).length : null;
   const toggleCountry = (code: string) =>
     set({ countries: f.countries.includes(code) ? f.countries.filter((c) => c !== code) : [...f.countries, code] });
 
@@ -105,7 +105,7 @@ function FocusCard({ f }: { f: FocusArea }) {
         <AddSource id={f.id} onAdd={(s) => set({ sources: [...f.sources, s] })} />
       </div>
       <div className="fmeta">
-        <span>{matches} of today's sample alerts match</span>
+        <span>{matches === null ? "Counting today's matches…" : `${matches} of today's stories match`}</span>
         {confirmDelete ? (
           <span className="row"><span>Delete this focus area?</span><button className="btn danger small" onClick={() => removeFocus(f.id)}>Delete</button><button className="btn ghost small" onClick={() => setConfirmDelete(false)}>Keep</button></span>
         ) : (

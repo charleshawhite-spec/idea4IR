@@ -35,10 +35,17 @@ const MATCHERS = countries.map((c) => {
 });
 const countriesIn = (text) => MATCHERS.filter((m) => m.loose?.test(text) || m.exact?.test(text)).map((m) => m.code);
 
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", textNodeName: "#text", processEntities: true, htmlEntities: true });
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", textNodeName: "#text", processEntities: false });
 const asArray = (x) => (x === undefined ? [] : Array.isArray(x) ? x : [x]);
 const text = (x) => (x === undefined || x === null ? "" : typeof x === "object" ? String(x["#text"] ?? "") : String(x));
-const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+// Entities are decoded here rather than by the parser, whose entity limit some large feeds exceed.
+const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
+const decode = (s) => s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+  .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m);
+const plain = (html) => decode(decode(html).replace(/<[^>]+>/g, " ")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 function imageOf(item) {
   const candidates = [
@@ -47,9 +54,9 @@ function imageOf(item) {
     ...asArray(item["media:group"]).flatMap((g) => asArray(g["media:content"]).map((m) => m["@url"])),
     ...asArray(item.enclosure).filter((e) => String(e["@type"] ?? "").startsWith("image")).map((e) => e["@url"]),
   ].filter(Boolean);
-  if (candidates.length) return candidates[candidates.length - 1]; // feeds list sizes small to large
+  if (candidates.length) return decode(String(candidates[candidates.length - 1])); // feeds list sizes small to large
   const inline = text(item["content:encoded"] || item.description).match(/<img[^>]+src="([^"]+)"/);
-  return inline ? inline[1] : null;
+  return inline ? decode(inline[1]) : null;
 }
 
 function linkOf(item) {
@@ -69,7 +76,7 @@ async function readFeed({ outlet, url }) {
     const title = plain(text(item.title));
     const summary = plain(text(item.description ?? item.summary)).slice(0, 320);
     const published = new Date(text(item.pubDate || item["dc:date"] || item.published || item.updated));
-    const link = linkOf(item);
+    const link = decode(linkOf(item));
     return { id: createHash("sha1").update(link).digest("hex").slice(0, 12), title, summary, url: link, outlet, image: imageOf(item), published: isNaN(published) ? null : published.toISOString(), countries: countriesIn(`${title} ${summary}`) };
   });
 }

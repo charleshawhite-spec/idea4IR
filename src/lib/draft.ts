@@ -1,8 +1,8 @@
 import { COUNTRIES } from "../data/countries";
 import type { FocusDraft } from "../types";
 
-// SIMULATED: turns plain words into a focus area with keyword and country matching.
-// A production version would use a language model for this step.
+// Turns plain words into a focus area with keyword and country matching.
+// A language model would do this better; that needs an API key and a server.
 
 const STOP = new Set(
   "about above after again against also because been before being below between both could does doing down during each from further have having here into just like more most much need only other over same should some such than that their them then there these they this those through under until very want warn what when where which while will with would your know tell anything something whether keep watch track monitor changes change please news region country countries sign signs happen happens others".split(" "),

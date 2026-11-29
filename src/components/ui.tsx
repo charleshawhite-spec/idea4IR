@@ -1,24 +1,11 @@
-import type { ClaimStatus, Level } from "../types";
+export const KIND_LABEL = { country: "Government", ngo: "NGO", igo: "International organisation", mnc: "Company" } as const;
 
-const LEVEL: Record<Level, { cls: string; text: string }> = {
-  priority: { cls: "p-high", text: "Priority" },
-  watch: { cls: "p-med", text: "Watch" },
-};
-const STATUS: Record<ClaimStatus, { cls: string; text: string }> = {
-  confirmed: { cls: "p-pos", text: "Confirmed by 2+ sources" },
-  onrecord: { cls: "p-acc", text: "On the record" },
-  single: { cls: "p-med", text: "Single source" },
-  analysis: { cls: "p-unv", text: "Assistant's analysis" },
-};
-
-export const LevelPill = ({ level }: { level: Level }) => <span className={`pill ${LEVEL[level].cls}`}>{LEVEL[level].text}</span>;
-export const StatusPill = ({ status }: { status: ClaimStatus }) => <span className={`pill ${STATUS[status].cls}`}>{STATUS[status].text}</span>;
-export const SamplePill = () => <span className="tag-sample">Sample</span>;
-
-export function dateLabel(daysAgo: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() - daysAgo);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+/** "3 h ago", "2 days ago" */
+export function ago(iso: string): string {
+  const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (mins < 60) return `${Math.max(1, mins)} min ago`;
+  const h = Math.round(mins / 60);
+  return h < 24 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
 }
 
-export const KIND_LABEL = { country: "Government", ngo: "NGO", igo: "International organisation", mnc: "Company" } as const;
+export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");

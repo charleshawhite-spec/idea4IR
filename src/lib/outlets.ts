@@ -1,3 +1,4 @@
+import FEEDS from "../data/feeds.json";
 import { OUTLETS } from "../data/outlets";
 import type { Outlet } from "../types";
 import { country } from "./countries";
@@ -30,3 +31,7 @@ export function outlet(id: string): Outlet {
   if (!o) throw new Error(`Unknown outlet: ${id}`);
   return o;
 }
+
+/** Outlets whose feeds the brief reads every morning. */
+export const READ_DAILY = new Set(FEEDS.map((f) => f.outlet));
+for (const id of READ_DAILY) outlet(id); // fail at load if a feed names an unknown outlet

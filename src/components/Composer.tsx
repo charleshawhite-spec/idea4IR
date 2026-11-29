@@ -3,7 +3,7 @@ import { draftFromWords } from "../lib/draft";
 import { useT } from "../lib/i18n";
 import { useProfile, useStore } from "../lib/store";
 
-/** Plain-words entry for a new focus area. The drafting itself is simulated (see lib/draft.ts). */
+/** Plain-words entry for a new focus area. Drafting uses keyword matching (see lib/draft.ts). */
 export function Composer({ example }: { example: string }) {
   const profile = useProfile();
   const { addFocus } = useStore();

@@ -41,7 +41,7 @@ export interface FocusArea {
 export type FocusDraft = Omit<FocusArea, "id" | "on" | "sources">;
 
 export type Lean = "Left" | "Centre-left" | "Centre" | "Centre-right" | "Right" | "State-aligned";
-export type Ownership = "Public media" | "State-controlled" | "Private" | "Nonprofit" | "Cooperative";
+export type Ownership = "Public media" | "State-controlled" | "Private" | "Nonprofit" | "Cooperative" | "Intergovernmental";
 
 export interface Outlet {
   id: string;
@@ -63,52 +63,29 @@ export interface CatalogueSource {
   covers: string;
 }
 
-export type ClaimStatus = "confirmed" | "onrecord" | "single" | "analysis";
-export type Level = "priority" | "watch";
-
-export interface Claim {
-  text: string;
-  status: ClaimStatus;
-  refs: number[]; // 1-based indexes into Alert.evidence
-  note?: string;
-}
-
-export interface Evidence {
-  source: string; // kind of source, e.g. "Foreign ministry press briefing"
-  daysAgo: number;
-  text: string;
-}
-
-export interface Alert {
+/** A real article, written by scripts/fetch-news.mjs from an outlet's RSS feed. */
+export interface Article {
   id: string;
-  topic: string;
-  tags: string[]; // related terms, used only for matching focus areas
-  country: Country;
-  level: Level;
   title: string;
   summary: string;
-  before: string;
-  now: string;
-  claims: Claim[];
-  evidence: Evidence[];
-  confidence: 1 | 2 | 3;
-  confidenceNote: string;
-  impact: string;
-  steps: string[];
-}
-
-/** A real headline written by scripts/fetch-news.mjs from the GDELT API. */
-export interface NewsItem {
-  title: string;
   url: string;
-  domain: string;
-  image: string | null; // the outlet's own preview image
-  seen: string; // GDELT time, e.g. "20261129T101500Z"
-  sourceCountry: string;
+  outlet: string; // id in data/outlets.ts
+  image: string | null; // the outlet's own image for this article
+  published: string; // ISO date
+  countries: string[]; // ISO codes named in the title or summary
 }
 
-export interface NewsMeta {
+export interface NewsFile {
   fetchedAt: string;
-  source: string;
-  total: number;
+  feeds: number;
+  articles: Article[];
+}
+
+/** Articles about one country that share enough headline words to be the same development. */
+export interface Story {
+  id: string;
+  country: Country;
+  topic: string | null;
+  articles: Article[]; // newest first
+  outlets: Outlet[]; // distinct outlets that reported it
 }

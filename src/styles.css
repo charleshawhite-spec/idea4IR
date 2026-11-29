@@ -265,3 +265,41 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 .news-title:hover { text-decoration: underline }
 .news-lean { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
 @media (max-width: 560px) { .news-item { grid-template-columns: 96px minmax(0, 1fr) } .thumb img { width: 96px } }
+.read-daily { margin-inline-start: 8px; font-size: 13px; font-weight: 700; color: var(--pos) }
+.plain-para { max-width: 80ch; color: var(--muted) } .plain-link { color: inherit; text-decoration: none } .plain-link:hover { text-decoration: underline }
+/* stories and home front page */
+.story-img { margin: 0 }
+.story-img img { display: block; width: 100%; object-fit: cover; background: var(--subtle) }
+.story-img.large img { aspect-ratio: 16 / 9 }
+.story-img.small img { width: 112px; aspect-ratio: 4 / 3 }
+.story-img figcaption { font-size: 13px; color: var(--muted); margin-top: 4px }
+.today { padding-block: 8px 48px; border-bottom: 1px solid var(--line) }
+.today-head { display: flex; flex-direction: column; gap: 2px; border-top: 2px solid var(--strong-line); padding-top: 14px; margin-bottom: 18px }
+.today-head h2 { font-size: 28px }
+.front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: start }
+.lead { display: flex; flex-direction: column; gap: 10px }
+.lead h3 { font-size: 30px; line-height: 1.15 }
+.lead h3 a, .side-title { color: var(--ink); text-decoration: none }
+.lead h3 a:hover, .side-title:hover { text-decoration: underline }
+.lead .meta, .side .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 14.5px; color: var(--muted) }
+.side { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
+.side li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line) }
+.side li:first-child { padding-top: 0 }
+.side li:not(:has(.story-img)) { grid-template-columns: minmax(0, 1fr) }
+.side-title { font-family: var(--f-head); font-weight: 600; font-size: 18px; line-height: 1.25; display: block; margin-block: 2px }
+.side .hint { font-size: 14px }
+.articles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
+.article { display: flex; flex-direction: column; gap: 3px; padding-block: 10px; border-bottom: 1px solid var(--line) }
+.article:first-child { border-top: 1px solid var(--line) }
+.article-title { font-weight: 600; color: var(--ink); text-decoration: none }
+.article-title:hover { text-decoration: underline }
+.article-meta { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
+.article-sum { font-size: 15px; color: var(--muted) }
+.d-head h2 a { color: inherit }
+@media (max-width: 900px) { .front { grid-template-columns: minmax(0, 1fr) } }
+.hero { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 48px }
+.hero-copy { display: flex; flex-direction: column; gap: 20px; flex: 1 1 520px; min-width: 0 }
+.figures { margin: 0; display: flex; flex-direction: column; flex: 0 1 300px }
+.figures div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 10px; border-top: 1px solid var(--line) }
+.figures dt { font-family: var(--f-head); font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent) }
+.figures dd { margin: 0; font-size: 15px; color: var(--muted) }

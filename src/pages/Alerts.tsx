@@ -1,46 +1,64 @@
 import { useState } from "react";
 import { Composer } from "../components/Composer";
-import { LevelPill, SamplePill, StatusPill, dateLabel } from "../components/ui";
+import { LeanMix } from "../components/Lean";
+import { ArticleRow, Coverage, StoryImage } from "../components/StoryParts";
+import { ago } from "../components/ui";
 import { country } from "../lib/countries";
-import { focusScore, matchingFocus, type Ranked } from "../lib/relevance";
-import { useRankedAlerts } from "../lib/useAlerts";
 import { useT } from "../lib/i18n";
+import { useBrief } from "../lib/news";
+import { focusScore, keywordHits, matchingFocus, type Ranked } from "../lib/relevance";
+import { latest } from "../lib/stories";
 import { useProfile, useStore } from "../lib/store";
-import type { Alert } from "../types";
+import type { Story } from "../types";
+
+const OTHER_LIMIT = 25;
 
 export function Alerts() {
   const profile = useProfile();
-  const { focus, updateFocus, read, markRead } = useStore();
   const t = useT();
-  const ranked = useRankedAlerts();
+  const brief = useBrief();
+  const first = country(profile.watch[0]!).name;
+
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <h1>{t("alerts.title")}</h1>
+        {brief.status === "ready" && (
+          <p className="hint">Collected {new Date(brief.news.fetchedAt).toLocaleString(document.documentElement.lang, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} from {brief.news.feeds} news feeds · {t("alerts.count", { n: brief.ranked.filter((r) => r.score > 0).length, total: brief.ranked.length })}</p>
+        )}
+      </div>
+      <Composer example={`For example: warn me about protests or elections in ${first}`} />
+      {brief.status === "loading" && <p className="hint">Loading today's news…</p>}
+      {brief.status === "error" && <p className="error">Today's news could not be loaded ({brief.message}). When running locally, run <code>npm run news</code> first.</p>}
+      {brief.status === "ready" && <Brief ranked={brief.ranked} />}
+    </div>
+  );
+}
+
+function Brief({ ranked }: { ranked: Ranked[] }) {
+  const profile = useProfile();
+  const t = useT();
+  const { focus, updateFocus, read, markRead } = useStore();
   const [filter, setFilter] = useState<string | null>(null);
   const [unreadOnly, setUnreadOnly] = useState(false);
-  const shown = ranked.filter((r) => (!filter || r.alert.country.code === filter) && (!unreadOnly || !read.includes(r.alert.id)));
-  const [selectedId, setSelectedId] = useState(ranked[0]!.alert.id);
-  const selected = (shown.find((r) => r.alert.id === selectedId) ?? shown[0])?.alert;
+  const shown = ranked.filter((r) => (!filter || r.story.country.code === filter) && (!unreadOnly || !read.includes(r.story.id)));
+  const [selectedId, setSelectedId] = useState<string | null>(ranked[0]?.story.id ?? null);
+  const selected = (shown.find((r) => r.story.id === selectedId) ?? shown[0])?.story;
   const matching = shown.filter((r) => r.score > 0);
-  const other = shown.filter((r) => r.score === 0);
-  const first = country(profile.watch[0]!).name;
+  const other = shown.filter((r) => r.score === 0).slice(0, OTHER_LIMIT);
   const select = (id: string) => {
     setSelectedId(id);
     markRead(id);
   };
 
   return (
-    <div className="stack">
-      <div className="page-head">
-        <h1>{t("alerts.title")}</h1>
-        <p className="hint">{new Date().toLocaleDateString(document.documentElement.lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · {t("alerts.count", { n: matching.length, total: shown.length })}</p>
-      </div>
-      <Composer example={`For example: warn me about protests or strikes in ${first}`} />
-
+    <>
       <div>
         <div className="list-head"><span className="label">{t("alerts.focus")}</span><a href="#focus" className="hint">{t("alerts.edit")}</a></div>
         <div className="strip">
           {focus.map((f) => (
             <button key={f.id} className="cty" aria-pressed={f.on} onClick={() => updateFocus(f.id, { on: !f.on })} title={f.on ? "Switch off" : "Switch on"}>
-              <span>{f.name}</span>
-              <span className="mono">{ranked.filter((r) => focusScore(r.alert, f) > 0).length}</span>
+              <span>{f.name}</span><span className="mono">{ranked.filter((r) => focusScore(r.story, f) > 0).length}</span>
             </button>
           ))}
           {focus.length === 0 && <span className="hint">None yet. Add one above.</span>}
@@ -52,109 +70,74 @@ export function Alerts() {
           {filter && <button className="btn ghost small" onClick={() => setFilter(null)}>Show all countries</button>}
         </div>
         <div className="strip">
-          {profile.watch.map((code) => {
-            const n = ranked.filter((r) => r.alert.country.code === code && r.score > 0).length;
-            return (
-              <button key={code} className="cty" aria-pressed={filter === code} onClick={() => setFilter(filter === code ? null : code)}>
-                <span>{country(code).name}</span>
-                <span className="mono">{n}</span>
-              </button>
-            );
-          })}
+          {profile.watch.map((code) => (
+            <button key={code} className="cty" aria-pressed={filter === code} onClick={() => setFilter(filter === code ? null : code)}>
+              <span>{country(code).name}</span><span className="mono">{ranked.filter((r) => r.story.country.code === code).length}</span>
+            </button>
+          ))}
         </div>
       </div>
 
       <div className="grid">
         <div className="list">
           <div className="list-head"><span className="label">{t("alerts.ranked")}</span>
-            <label className="toggle"><input type="checkbox" id="unread" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} /> {t("alerts.unread")}</label></div>
-          {matching.map((r) => <AlertCard key={r.alert.id} r={r} selected={selected?.id === r.alert.id} onSelect={select} unread={!read.includes(r.alert.id)} />)}
-          {matching.length === 0 && <p className="hint">Nothing here matches your focus areas.</p>}
+            <label className="toggle"><input type="checkbox" id="unread" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} /> {t("alerts.unread")}</label>
+          </div>
+          {matching.map((r) => <StoryRow key={r.story.id} r={r} selected={selected?.id === r.story.id} onSelect={select} unread={!read.includes(r.story.id)} />)}
+          {matching.length === 0 && <p className="hint">Nothing in today's news matches your focus areas.</p>}
           {other.length > 0 && <div className="list-head sep"><span className="label">{t("alerts.other")}</span></div>}
-          {other.map((r) => <AlertCard key={r.alert.id} r={r} selected={selected?.id === r.alert.id} onSelect={select} unread={!read.includes(r.alert.id)} dim />)}
+          {other.map((r) => <StoryRow key={r.story.id} r={r} selected={selected?.id === r.story.id} onSelect={select} unread={!read.includes(r.story.id)} dim />)}
+          {shown.length === 0 && <p className="hint">No news today names {filter ? country(filter).name : "your watched countries"}.</p>}
         </div>
-        {selected ? <Detail alert={selected} focusNames={matchingFocus(selected, focus).map((f) => f.name)} /> : <p className="hint">No alerts for this country.</p>}
+        {selected && <Detail story={selected} />}
       </div>
-    </div>
+    </>
   );
 }
 
-function AlertCard({ r, selected, onSelect, unread, dim = false }: { r: Ranked; selected: boolean; onSelect: (id: string) => void; unread: boolean; dim?: boolean }) {
-  const a = r.alert;
+function StoryRow({ r, selected, onSelect, unread, dim = false }: { r: Ranked; selected: boolean; onSelect: (id: string) => void; unread: boolean; dim?: boolean }) {
+  const s = r.story;
   return (
-    <button className={`alert lv-${a.level}${dim ? " dim" : ""}${unread ? " unread" : ""}`} aria-current={selected} onClick={() => onSelect(a.id)}>
-      <span className="meta"><SamplePill /><LevelPill level={a.level} /><span>{a.country.name}</span><span>· {a.topic}</span>{r.score > 0 && <span className="rel">relevance {r.score}</span>}</span>
-      <span className="ttl">{a.title}</span>
-      <span className="srcline">{a.evidence.length} sources · {dateLabel(Math.min(...a.evidence.map((e) => e.daysAgo)))}</span>
+    <button className={`alert${s.outlets.length >= 2 ? " lv-priority" : ""}${dim ? " dim" : ""}${unread ? " unread" : ""}`} aria-current={selected} onClick={() => onSelect(s.id)}>
+      <span className="meta"><Coverage story={s} /><span>{s.country.name}</span>{s.topic && <span>· {s.topic}</span>}<span className="rel">{ago(latest(s))}</span></span>
+      <span className="ttl">{s.articles[0]!.title}</span>
+      <span className="srcline">{s.outlets.map((o) => o.name).join(", ")}</span>
     </button>
   );
 }
 
-function Detail({ alert: a, focusNames }: { alert: Alert; focusNames: string[] }) {
+function Detail({ story: s }: { story: Story }) {
   const t = useT();
-  const { saved, toggleSaved } = useStore();
-  const isSaved = saved.includes(a.id);
+  const { focus, saved, toggleSaved } = useStore();
+  const isSaved = saved.includes(s.id);
+  const matched = matchingFocus(s, focus);
   return (
     <article className="detail" aria-live="polite">
       <div className="d-head">
-        <div className="meta"><SamplePill /><LevelPill level={a.level} /><span>{a.country.name} · {a.topic}</span></div>
-        <h2>{a.title}</h2>
-        <p className="summary">{a.summary}</p>
-        <p className="hint">Sample scenario made up to show the format. It did not happen.</p>
-        <div className="row"><button className={`btn small${isSaved ? "" : " ghost"}`} aria-pressed={isSaved} onClick={() => toggleSaved(a.id)}>{isSaved ? t("detail.unsave") : t("detail.save")}</button></div>
+        <div className="meta"><Coverage story={s} /><span>{s.country.name}{s.topic ? ` · ${s.topic}` : ""} · {ago(latest(s))}</span></div>
+        <h2><a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="plain-link">{s.articles[0]!.title}</a></h2>
+        <StoryImage story={s} size="large" />
+        <div className="row"><button className={`btn small${isSaved ? "" : " ghost"}`} aria-pressed={isSaved} onClick={() => toggleSaved(s.id)}>{isSaved ? t("detail.unsave") : t("detail.save")}</button></div>
       </div>
 
       <section className="blk">
-        <h3>{t("detail.changed")}</h3>
-        <div className="pair">
-          <div><span className="lab">Before</span>{a.before}</div>
-          <div className="now"><span className="lab">Now</span>{a.now}</div>
-        </div>
+        <h3>Who reported it</h3>
+        <LeanMix outlets={s.outlets} context="story" />
+        <p className="hint">{s.outlets.length >= 2 ? `Reported by ${s.outlets.length} independent outlets.` : "Only one outlet in our list has reported this so far."} Lean labels are rough estimates, see Sources.</p>
       </section>
 
       <section className="blk">
-        <h3>{t("detail.claims")}</h3>
-        <ul className="claims">
-          {a.claims.map((c) => (
-            <li key={c.text}>
-              <span>{c.text}</span>
-              <StatusPill status={c.status} />
-              <span className="refs">
-                {c.refs.map((n) => <a key={n} className="cite" href={`#ev-${a.id}-${n}`} onClick={(e) => { e.preventDefault(); document.getElementById(`ev-${a.id}-${n}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>[{n}]</a>)}
-                {c.note && <span>{c.note}</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <h3>Why it is in your brief</h3>
+        {matched.length ? (
+          <ul className="plain">{matched.map((f) => <li key={f.id}><b>{f.name}</b>: mentions {keywordHits(s, f).map((k) => `“${k}”`).join(", ")}</li>)}</ul>
+        ) : (
+          <p className="hint">It names {s.country.name}, which you watch, but matches none of your focus areas.</p>
+        )}
       </section>
 
       <section className="blk">
-        <h3>{t("detail.evidence")}</h3>
-        {a.evidence.map((e, i) => (
-          <div key={i} id={`ev-${a.id}-${i + 1}`} className="ev">
-            <div className="top"><span className="num">[{i + 1}]</span><b>{e.source}</b><span className="hint">{dateLabel(e.daysAgo)} · sample item</span></div>
-            <p>{e.text}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="blk">
-        <h3>{t("detail.meaning")}</h3>
-        <p>{a.impact}</p>
-        <p className="hint">{focusNames.length ? `Matches your focus areas: ${focusNames.join("; ")}.` : "Matches none of your focus areas."}</p>
-      </section>
-
-      <section className="blk">
-        <h3>{t("detail.confidence")}</h3>
-        <div className="conf">
-          <span className="meter" aria-label={`Confidence ${a.confidence} of 3`}>{[1, 2, 3].map((n) => <i key={n} className={n <= a.confidence ? "on" : ""} />)}</span>
-          <span>{a.confidenceNote}</span>
-        </div>
-      </section>
-
-      <section className="blk">
-        <h3>{t("detail.next")}</h3>
-        <ol className="steps">{a.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+        <h3>{t("detail.evidence")} ({s.articles.length})</h3>
+        <ol className="articles">{s.articles.map((a) => <ArticleRow key={a.id} a={a} />)}</ol>
       </section>
     </article>
   );

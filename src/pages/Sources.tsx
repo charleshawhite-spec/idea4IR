@@ -1,6 +1,6 @@
 import { LeanMix, LeanScale } from "../components/Lean";
 import { CATALOGUE } from "../data/catalogue";
-import { outlet, recommendFor } from "../lib/outlets";
+import { READ_DAILY, outlet, recommendFor } from "../lib/outlets";
 import { useT } from "../lib/i18n";
 import { useProfile, useStore } from "../lib/store";
 
@@ -17,7 +17,7 @@ export function Sources() {
     <div className="stack">
       <div className="page-head">
         <h1>{t("sources.title")}</h1>
-        <p className="hint">Follow news outlets for your watchlist and see how your mix leans. In this prototype nothing is fetched yet.</p>
+        <p className="hint">Outlets marked “Read every morning” feed your brief. Follow outlets to see how your mix leans.</p>
       </div>
 
       <section className="panel">
@@ -38,7 +38,7 @@ export function Sources() {
             <tbody>
               {recs.map(({ outlet: o, why }) => (
                 <tr key={o.id}>
-                  <td><a href={o.url} target="_blank" rel="noreferrer">{o.name}</a><br /><span className="hint">{o.note}</span></td>
+                  <td><a href={o.url} target="_blank" rel="noreferrer">{o.name}</a>{READ_DAILY.has(o.id) && <span className="read-daily">Read every morning</span>}<br /><span className="hint">{o.note}</span></td>
                   <td>{why}</td>
                   <td><LeanScale lean={o.lean} /></td>
                   <td>{o.ownership}</td>
@@ -53,7 +53,7 @@ export function Sources() {
 
       <section>
         <h2 className="h2">Records and data</h2>
-        <p className="hint" style={{ marginBottom: 10 }}>Primary records and datasets. These are not rated for lean.</p>
+        <p className="hint" style={{ marginBottom: 10 }}>Primary records and datasets for checking stories. Not read automatically yet, and not rated for lean.</p>
         <div className="tbl">
           <table>
             <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Covers</th></tr></thead>
@@ -74,7 +74,7 @@ export function Sources() {
       <section>
         <h2 className="h2">Added by you</h2>
         {own.length === 0 ? (
-          <p className="hint">None yet. Add sources on the <a href="#focus">Focus areas</a> page.</p>
+          <p className="hint">None yet. Add sources on the <a href="#focus">Focus areas</a> page. They are listed here but not read automatically yet.</p>
         ) : (
           <div className="tbl">
             <table>

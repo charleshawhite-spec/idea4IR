@@ -1,8 +1,8 @@
 # Early Warning Brief
 
-A prototype website for a multilingual political early-warning brief. You choose who you are (a government, an NGO, an international organisation or a multinational company), pick the countries you watch and the focus areas you care about, and get ranked alerts with claim-level sourcing, a sources list and a one-page note.
+A website for a political early-warning brief built on real news. You choose who you are (a government, an NGO, an international organisation or a multinational company), pick the countries you watch and the focus areas you care about, and get ranked alerts with claim-level sourcing, a sources list and a one-page note.
 
-> **Prototype.** Countries, organisations and the source catalogue are real. **Every alert is a made-up sample scenario**, shown on your watchlist countries to demonstrate the format. Nothing is quoted from or attributed to any real government or organisation as fact. A banner on every page says so.
+> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every morning. Grouping and ranking are automatic word matching and are not checked by an editor. There are no AI summaries yet.
 
 ## Run it
 
@@ -26,10 +26,9 @@ npm run preview    # serves dist/ locally
 
 | Link | Page |
 |---|---|
-| `#home` | Landing page |
+| `#home` | Landing page with today's most-reported stories |
 | `#setup` | Who are you: kind of organisation, details, countries to watch, starting focus areas |
-| `#alerts` | Plain-words box, watchlist filter, ranked alerts, alert detail with claims and citations |
-| `#news` | Real headlines from the last 24 hours naming your watched countries, with the outlets' own preview images and links |
+| `#alerts` | Today's stories for your watchlist, ranked by your focus areas, with who reported each story, a lean bar, the articles and the outlets' images |
 | `#focus` | Edit focus areas: name, your words, keywords, countries, priority, on/off, your own sources |
 | `#sources` | Recommended outlets for your watchlist with lean, ownership and reliability, your news-mix bar, records and data, and sources you added |
 | `#note` | Daily note of matching alerts, copyable as text |
@@ -47,7 +46,8 @@ src/
     catalogue.ts         real public records and datasets
     outlets.ts           real news outlets with ownership and an estimated lean
     focusSuggestions.ts  suggested focus areas per kind of organisation
-    sampleAlerts.ts      sample alert templates (made-up scenarios)
+    feeds.json           RSS feeds read every morning (outlet id + URL)
+    topics.ts            keyword lists that label a story's topic
   lib/
     store.tsx            app state (React context), saved to localStorage
     relevance.ts         scores and ranks alerts against focus areas
@@ -56,7 +56,9 @@ src/
     route.ts             #hash routing
     i18n.ts              interface text in Arabic, Chinese, English, French, Russian and Spanish
     outlets.ts           outlet recommendations for a watchlist
-    useAlerts.ts         ranked alerts for the current profile
+    news.ts              loads news/articles.json and builds today's ranked brief
+    stories.ts           groups articles into stories
+    text.ts              stem matching
   components/            header, footer, badges, country picker, plain-words box
   pages/                 one file per page
 scripts/gen-countries.mjs  regenerates src/data/countries.ts
@@ -66,29 +68,30 @@ scripts/gen-countries.mjs  regenerates src/data/countries.ts
 
 - **Countries:** the 193 UN member states plus the two UN observer states (Holy See, State of Palestine), grouped by UN M49 sub-region. Names come from Unicode CLDR via Node's `Intl.DisplayNames`, with a few overrides. Regenerate with `npm run gen:countries`. Territories with disputed UN status are not listed; add them in `scripts/gen-countries.mjs` if needed.
 - **IGOs:** real organisations. The countries they preselect are a suggested starting watchlist, not an official membership list.
-- **Alerts:** nine templates in `src/data/sampleAlerts.ts`, spread over the watchlist. They are paraphrase only and labelled as samples everywhere they appear.
 - **Outlet lean:** a rough estimate made for this prototype, not a verified rating and not taken from any rating service. Ownership is public information. A real version should license ratings or publish its own method.
 - **State:** profile and focus areas live in the browser's localStorage. No backend, no accounts.
 
-## Headlines
+## News
 
-`scripts/fetch-news.mjs` asks the free [GDELT DOC 2.0 API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) for English-language articles from the last 24 hours that name each country, keeps up to 12 per country, and writes them to `public/news/`. Each item keeps the outlet's title, link, domain and its own preview image, which is shown with a credit and links back to the article. Headlines are real but not checked; they are never attached to the sample alerts.
+`scripts/fetch-news.mjs` reads every feed in `src/data/feeds.json`, keeps articles from the last three days, tags each with the countries its headline or summary names, and writes `public/news/articles.json`. It fails, listing every broken feed, if any feed cannot be read. Each article keeps its title, summary, link, outlet and the outlet's own image, which the site shows with a credit and a link back.
+
+To add an outlet: add it to `src/data/outlets.ts` (with ownership and an estimated lean), then add its feed URL to `feeds.json`.
 
 ## Languages
 
-Menus, headings and the home page are translated into the six official UN languages, with right-to-left layout for Arabic. The translations were drafted by Claude and need review by native speakers. Alert text and sample data are English only.
+Menus, headings and the home page are translated into the six official UN languages, with right-to-left layout for Arabic. The translations were drafted by Claude and need review by native speakers. Article text is shown in the language of the feed, English for now.
 
-## What is simulated
+## What is automatic and not yet checked
 
-- All alerts and their evidence items.
-- Turning your own words into a focus area (`src/lib/draft.ts`) uses keyword and country matching. A real version would use a language model.
-- Relevance ranking is keyword matching on alert text and related terms. When a focus area names countries, matching sample alerts are also placed on those countries.
-- Nothing is fetched, translated or analysed. Sources you add are stored but not read.
-- Delivery settings (digest time, instant alerts) are saved but nothing is sent.
-- The home page screenshot is of this app showing sample alerts.
+- Grouping articles into stories and ranking them use word matching. Some stories will be split or merged wrongly.
+- Countries are tagged by name matching, so a passing mention counts.
+- Feeds are English-language for now.
+- Turning your own words into a focus area (`src/lib/draft.ts`) uses keyword and country matching.
+- Delivery settings are saved but nothing is sent.
 
 ## Next steps
 
-1. Turn real headlines into checked alerts: group articles about the same development and split them into claims.
-2. Replace `draft.ts` and alert writing with a language model, keeping claim-level citations.
-3. Accounts and shared focus areas for a team.
+1. **AI summaries and "what it means for you"**, grounded only in the linked articles. Needs an AI API key and a small server to keep it secret (for example a Cloudflare Worker); a public static site cannot hold a key.
+2. Feeds in local languages (Arabic, French, Spanish, Russian, Chinese) with translation.
+3. Email digest and instant alerts using the saved delivery settings.
+4. Accounts and shared focus areas for a team.

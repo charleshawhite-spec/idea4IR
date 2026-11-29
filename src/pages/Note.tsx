@@ -1,29 +1,34 @@
 import { useState } from "react";
 import { KIND_LABEL } from "../components/ui";
-import { matchingFocus } from "../lib/relevance";
-import { useRankedAlerts } from "../lib/useAlerts";
 import { useT } from "../lib/i18n";
+import { useBrief } from "../lib/news";
+import { matchingFocus } from "../lib/relevance";
 import { useProfile, useStore } from "../lib/store";
+import type { Story } from "../types";
 
-const CONFIDENCE = ["", "low", "medium", "high"] as const;
+const MAX_ITEMS = 12;
 
 export function Note() {
   const profile = useProfile();
   const { focus, saved } = useStore();
   const t = useT();
-  const ranked = useRankedAlerts();
-  const pinned = ranked.filter((r) => saved.includes(r.alert.id)).map((r) => r.alert);
-  const items = [...pinned, ...ranked.filter((r) => r.score > 0 && !saved.includes(r.alert.id)).map((r) => r.alert)];
+  const brief = useBrief();
+  const [copied, setCopied] = useState("");
+  if (brief.status === "loading") return <p className="hint">Loading today's news…</p>;
+  if (brief.status === "error") return <p className="error">Today's news could not be loaded ({brief.message}).</p>;
+
+  const pinned = brief.ranked.filter((r) => saved.includes(r.story.id)).map((r) => r.story);
+  const items: Story[] = [...pinned, ...brief.ranked.filter((r) => r.score > 0 && !saved.includes(r.story.id)).map((r) => r.story)].slice(0, MAX_ITEMS);
   const active = focus.filter((f) => f.on).map((f) => f.name);
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const [copied, setCopied] = useState("");
+  const sources = (s: Story) => s.articles.map((a) => a.url);
 
   const asText = [
-    `MORNING BRIEF FOR ${profile.name.toUpperCase()}, ${today.toUpperCase()} (SAMPLE SCENARIOS, NOT REAL EVENTS)`,
+    `MORNING BRIEF FOR ${profile.name.toUpperCase()}, ${today.toUpperCase()}`,
     `Focus areas: ${active.join("; ")}`,
     "",
-    ...items.map((a, i) =>
-      [`${i + 1}. ${a.title} [${a.level}; confidence ${CONFIDENCE[a.confidence]}; ${a.evidence.length} sources]`, a.summary, `For us: ${a.impact}`, `Next: ${a.steps[0]}`, ""].join("\n"),
+    ...items.map((s, i) =>
+      [`${i + 1}. ${s.country.name}: ${s.articles[0]!.title}`, `Reported by: ${s.outlets.map((o) => o.name).join(", ")}`, `Matches: ${matchingFocus(s, focus).map((f) => f.name).join("; ") || "saved by you"}`, ...sources(s).map((u) => `  ${u}`), ""].join("\n"),
     ),
   ].join("\n");
 
@@ -35,18 +40,14 @@ export function Note() {
 
   return (
     <div className="brief">
-      <div className="classif"><span>SAMPLE SCENARIOS · NOT REAL EVENTS</span><span>{today}</span></div>
-      <div className="label">To: {profile.name} · {KIND_LABEL[profile.kind]}</div>
+      <div className="classif"><span>{profile.name} · {KIND_LABEL[profile.kind]}</span><span>{today}</span></div>
       <h1>{t("note.title")}</h1>
-      <p>{items.length} development{items.length === 1 ? "" : "s"}: {pinned.length} saved by you, the rest matching your focus areas ({active.join("; ") || "none switched on"}).</p>
+      <p>{items.length} {items.length === 1 ? "story" : "stories"}: {pinned.length} saved by you, the rest matching your focus areas ({active.join("; ") || "none switched on"}).</p>
       <ol>
-        {items.map((a) => (
-          <li key={a.id}>
-            <b>{a.title}</b>
-            <p>{a.summary}</p>
-            <p><b>For you:</b> {a.impact} <span className="hint">({matchingFocus(a, focus).map((f) => f.name).join("; ")})</span></p>
-            <p className="hint"><b>Sources ({a.evidence.length}):</b> {a.evidence.map((e) => e.source).join("; ")} · Confidence {CONFIDENCE[a.confidence]}</p>
-            <p className="hint"><b>Next:</b> {a.steps[0]}</p>
+        {items.map((s) => (
+          <li key={s.id}>
+            <b>{s.country.name}: <a href={s.articles[0]!.url} target="_blank" rel="noreferrer">{s.articles[0]!.title}</a></b>
+            <p className="hint">Reported by {s.outlets.map((o) => o.name).join(", ")}{matchingFocus(s, focus).length > 0 && <> · matches {matchingFocus(s, focus).map((f) => f.name).join("; ")}</>}</p>
           </li>
         ))}
       </ol>
