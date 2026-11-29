@@ -13,7 +13,7 @@ const STATUS: Record<ClaimStatus, { cls: string; text: string }> = {
 
 export const LevelPill = ({ level }: { level: Level }) => <span className={`pill ${LEVEL[level].cls}`}>{LEVEL[level].text}</span>;
 export const StatusPill = ({ status }: { status: ClaimStatus }) => <span className={`pill ${STATUS[status].cls}`}>{STATUS[status].text}</span>;
-export const SamplePill = () => <span className="pill p-sample">Sample</span>;
+export const SamplePill = () => <span className="tag-sample">Sample</span>;
 
 export function dateLabel(daysAgo: number): string {
   const d = new Date();

@@ -17,6 +17,10 @@ export function Focus() {
 
   return (
     <div className="stack">
+      <div className="page-head">
+        <h1>Focus areas</h1>
+        <p className="hint">What you want to hear about. Alerts are ranked against these.</p>
+      </div>
       <Composer example="For example: anything about port closures or customs delays" />
       <div className="fgrid">
         {[...focus].reverse().map((f) => <FocusCard key={f.id} f={f} />)}
@@ -24,7 +28,7 @@ export function Focus() {
       {focus.length === 0 && <p className="hint">No focus areas yet. Describe one above or add a suggestion below.</p>}
       {unused.length > 0 && (
         <section className="stack">
-          <span className="label">Suggested by the assistant · you decide</span>
+          <span className="label">Suggestions you can add</span>
           <div className="sugs">
             {unused.map((s) => (
               <div key={s.name} className="sugcard">

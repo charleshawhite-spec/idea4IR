@@ -33,7 +33,7 @@ export function Note() {
     <div className="brief">
       <div className="classif"><span>SAMPLE SCENARIOS · NOT REAL EVENTS</span><span>{today}</span></div>
       <div className="label">To: {profile.name} · {KIND_LABEL[profile.kind]}</div>
-      <h1>What changed overnight</h1>
+      <h1>Daily note: what changed overnight</h1>
       <p>{items.length} development{items.length === 1 ? "" : "s"} match your focus areas: {active.join("; ") || "none switched on"}.</p>
       <ol>
         {items.map((a) => (

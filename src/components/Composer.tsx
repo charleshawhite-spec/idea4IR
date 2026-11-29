@@ -19,7 +19,7 @@ export function Composer({ example }: { example: string }) {
         go("focus");
       }}
     >
-      <label className="label" htmlFor="need">Tell the assistant what to watch, in your own words</label>
+      <label className="label" htmlFor="need">Add a focus area in your own words</label>
       <div className="row">
         <input id="need" type="text" value={words} onChange={(e) => setWords(e.target.value)} placeholder={example} />
         <button className="btn" type="submit">Set up focus area</button>

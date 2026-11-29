@@ -15,7 +15,11 @@ npm run build      # type-checks, then writes the static site to dist/
 npm run preview    # serves dist/ locally
 ```
 
-`dist/` is a plain static site. It can go on any static host (GitHub Pages, Netlify, Vercel, S3) with no server config, because pages use `#name` links.
+`dist/` is a plain static site. It can go on any static host with no server config, because pages use `#name` links.
+
+### Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`. Turn it on once under the repository's **Settings > Pages > Source: GitHub Actions**.
 
 ## Pages
 
@@ -26,7 +30,7 @@ npm run preview    # serves dist/ locally
 | `#alerts` | Plain-words box, watchlist filter, ranked alerts, alert detail with claims and citations |
 | `#focus` | Edit focus areas: name, your words, keywords, countries, priority, on/off, your own sources |
 | `#sources` | Real public source catalogue plus sources you added |
-| `#note` | One-page note of matching alerts, copyable as text |
+| `#note` | Daily note of matching alerts, copyable as text |
 | `#about` | How it works, and what is real versus simulated |
 
 ## Project structure
@@ -47,7 +51,7 @@ src/
     countries.ts         country lookups
     route.ts             #hash routing
     useAlerts.ts         ranked alerts for the current profile
-  components/            header, pills, country picker, plain-words box
+  components/            header, footer, badges, country picker, plain-words box
   pages/                 one file per page
 scripts/gen-countries.mjs  regenerates src/data/countries.ts
 ```

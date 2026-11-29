@@ -21,10 +21,14 @@ export function Alerts() {
 
   return (
     <div className="stack">
+      <div className="page-head">
+        <h1>Today's brief</h1>
+        <p className="hint">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · {matching.length} of {shown.length} developments match your focus areas</p>
+      </div>
       <Composer example={`For example: warn me if ${first} changes rules for foreign companies`} />
 
       <div>
-        <div className="list-head"><span className="label">Watchlist · {profile.watch.length} countries · tap to filter</span>
+        <div className="list-head"><span className="label">Your watchlist ({profile.watch.length} countries)</span>
           {filter && <button className="btn ghost small" onClick={() => setFilter(null)}>Show all countries</button>}
         </div>
         <div className="strip">
@@ -42,10 +46,10 @@ export function Alerts() {
 
       <div className="grid">
         <div className="list">
-          <div className="list-head"><span className="label">Ranked by your focus areas</span><span className="hint">{matching.length} match</span></div>
+          <div className="list-head"><span className="label">Ranked for you</span><span className="hint">{matching.length} match</span></div>
           {matching.map((r) => <AlertCard key={r.alert.id} r={r} selected={selected?.id === r.alert.id} onSelect={setSelectedId} />)}
           {matching.length === 0 && <p className="hint">Nothing here matches your focus areas.</p>}
-          {other.length > 0 && <div className="list-head sep"><span className="label">Not matching your focus areas</span></div>}
+          {other.length > 0 && <div className="list-head sep"><span className="label">Other developments</span></div>}
           {other.map((r) => <AlertCard key={r.alert.id} r={r} selected={selected?.id === r.alert.id} onSelect={setSelectedId} dim />)}
         </div>
         {selected ? <Detail alert={selected} focusNames={matchingFocus(selected, focus).map((f) => f.name)} /> : <p className="hint">No alerts for this country.</p>}

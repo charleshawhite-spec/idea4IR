@@ -1,3 +1,4 @@
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { useRoute, type Page } from "./lib/route";
 import { useStore } from "./lib/store";
@@ -16,17 +17,21 @@ export function App() {
   const { profile } = useStore();
   const page: Page = !profile && NEEDS_PROFILE.includes(route) ? "setup" : route;
   return (
-    <div className="wrap">
+    <>
       <Header page={page} />
-      <main>
-        {page === "home" && <Home />}
-        {page === "setup" && <Setup />}
-        {page === "alerts" && <Alerts />}
-        {page === "focus" && <Focus />}
-        {page === "sources" && <Sources />}
-        {page === "note" && <Note />}
-        {page === "about" && <About />}
-      </main>
-    </div>
+      {page === "home" ? (
+        <Home />
+      ) : (
+        <main className="inner page">
+          {page === "setup" && <Setup />}
+          {page === "alerts" && <Alerts />}
+          {page === "focus" && <Focus />}
+          {page === "sources" && <Sources />}
+          {page === "note" && <Note />}
+          {page === "about" && <About />}
+        </main>
+      )}
+      <Footer />
+    </>
   );
 }
