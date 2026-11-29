@@ -29,7 +29,7 @@ export function Markets() {
     <div className="stack">
       <div className="page-head">
         <h1>Markets</h1>
-        <p className="hint">Delayed prices, collected every hour from Yahoo Finance's public charts. Green is up, red is down; the line is the last month. Bond yields are OECD monthly averages; other country figures are the World Bank's latest year. Not investment advice.</p>
+        <p className="hint">Delayed prices, collected every hour from Yahoo Finance's public charts. Green is up, red is down; the line is the last month. Bond yields are OECD monthly averages, via FRED; other country figures are the World Bank's latest year. Not investment advice.</p>
       </div>
       {markets.status === "loading" && <p className="hint">Loading market data…</p>}
       {markets.status === "error" && <p className="error">Market data could not be loaded ({markets.message}).</p>}
@@ -78,7 +78,7 @@ function CountryPanel({ file, name, setName }: { file: MarketsFile; name: string
       {!c ? <p className="hint">Pick a country from the list.</p> : (
         <>
           <dl className="kpis">
-            <div><dt>10-year bond yield</dt><dd>{y ? `${y.value.toFixed(2)}%` : "–"}</dd><span className="hint">{y ? y.period : "no OECD data"}</span></div>
+            <div><dt>10-year bond yield</dt><dd>{y ? `${y.value.toFixed(2)}%` : "–"}</dd><span className="hint">{y ? y.period : "no data"}</span></div>
             <div><dt>GDP growth</dt><dd className={tone(e?.growth?.value, true)}>{e?.growth ? `${e.growth.value.toFixed(1)}%` : "–"}</dd><span className="hint">{e?.growth?.year ?? "no data"}</span></div>
             <div><dt>Inflation</dt><dd>{e?.inflation ? `${e.inflation.value.toFixed(1)}%` : "–"}</dd><span className="hint">{e?.inflation?.year ?? "no data"}</span></div>
             <div><dt>Government debt</dt><dd>{e?.debt ? `${e.debt.value.toFixed(0)}%` : "–"}</dd><span className="hint">{e?.debt ? `of GDP, ${e.debt.year}` : "no data"}</span></div>
