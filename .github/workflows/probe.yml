@@ -8,10 +8,24 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: FRED series
+      - run: npm i playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Shoot
         run: |
-          for c in AU AT BE CA CL CO CR CZ DK EE FI FR DE GR HU IS IE IL IT JP KR LV LT LU MX NL NZ NO PL PT SK SI ES SE CH TR GB US ZA IN RU BR CN ID; do
-            out=$(curl -s --max-time 30 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01${c}M156N" | tail -1 || true)
-            echo "$c $out"
-          done
-          curl -s --max-time 30 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01DEM156N,IRLTLT01USM156N" | tail -2
+          cat > shot.cjs <<'JS'
+          const { chromium } = require("playwright");
+          (async () => {
+            const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 }, userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" });
+            await p.goto("https://www.arabnews.com/", { waitUntil: "domcontentloaded", timeout: 60000 }); await p.waitForTimeout(6000);
+            await p.screenshot({ path: "an1.png" });
+            await p.mouse.wheel(0, 1200); await p.waitForTimeout(1500); await p.screenshot({ path: "an2.png" });
+            await p.mouse.wheel(0, 1500); await p.waitForTimeout(1500); await p.screenshot({ path: "an3.png" });
+            const styles = await p.evaluate(() => [...document.querySelectorAll("h1,h2,h3,h4,.section-title,[class*=title]")].slice(0, 60).map((e) => { const c = getComputedStyle(e); return `${e.tagName}.${e.className} | ${c.fontFamily} ${c.fontWeight} ${c.fontSize}/${c.lineHeight} ${c.textTransform} ls=${c.letterSpacing} color=${c.color} border=${c.borderBottom} ${c.borderTop} ${c.borderLeft} | ${e.textContent.trim().slice(0, 50)}`; }));
+            console.log(styles.join("\n"));
+            await b.close();
+          })();
+          JS
+          node shot.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: an*.png
