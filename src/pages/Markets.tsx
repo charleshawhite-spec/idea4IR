@@ -35,13 +35,16 @@ export function Markets() {
       {markets.status === "error" && <p className="error">Market data could not be loaded ({markets.message}).</p>}
       {markets.status === "ready" && (
         <>
-          <CountryPanel file={markets.file} name={pick} setName={setPick} />
+          <div className="mk-find">
+            <CountryPanel file={markets.file} name={pick} setName={setPick} />
+            <FundSearch quotes={markets.file.quotes} />
+          </div>
           <section className="mkt">
             <h2>Markets by region</h2>
             <div className="tabs" role="tablist">
               {REGIONS.map((r) => <button key={r} role="tab" aria-selected={region === r} onClick={() => setRegion(r)}>{r}</button>)}
             </div>
-            {(["Stock indices", "Index funds", "Bonds", "Currencies", "Commodities"] as const).map((g) => {
+            {(["Stock indices", "Index funds", "Bonds", "Currencies", "Commodities", "Crypto"] as const).map((g) => {
               const list = markets.file.quotes.filter((q) => q.group === g && regionOf(q) === region);
               return list.length > 0 && (
                 <div key={g} className="qgroup">
@@ -84,6 +87,26 @@ function CountryPanel({ file, name, setName }: { file: MarketsFile; name: string
           {quotes.length > 0 ? <div className="qgrid">{quotes.map((q) => <QuoteCard key={q.symbol} q={q} />)}</div> : <p className="hint">No market prices for {c.name} in our list yet.</p>}
         </>
       )}
+    </section>
+  );
+}
+
+/** Find an index fund or a cryptocurrency by name or ticker. */
+function FundSearch({ quotes }: { quotes: Quote[] }) {
+  const [query, setQuery] = useState("");
+  const pool = quotes.filter((q) => q.group === "Index funds" || q.group === "Crypto");
+  const term = query.trim().toLowerCase();
+  const found = term === "" ? [] : pool.filter((q) => q.name.toLowerCase().includes(term) || q.symbol.toLowerCase().includes(term)).slice(0, 6);
+  return (
+    <section className="mkt">
+      <h2>Index funds and crypto</h2>
+      <div className="row">
+        <input id="mk-fund" list="mk-funds" type="search" aria-label="Index fund or cryptocurrency" placeholder="Search a fund or coin, e.g. Bitcoin, S&P 500, VWO" value={query} onChange={(ev) => setQuery(ev.target.value)} />
+        <datalist id="mk-funds">{pool.map((q) => <option key={q.symbol} value={q.name}>{q.symbol}</option>)}</datalist>
+      </div>
+      {term === "" ? <p className="hint">{pool.filter((q) => q.group === "Index funds").length} index funds and {pool.filter((q) => q.group === "Crypto").length} cryptocurrencies. All of them are also under World and each region below.</p>
+        : found.length === 0 ? <p className="hint">Nothing in our list matches "{query}".</p>
+        : <div className="qgrid">{found.map((q) => <QuoteCard key={q.symbol} q={q} />)}</div>}
     </section>
   );
 }

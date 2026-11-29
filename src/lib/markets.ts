@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 export interface Quote {
   symbol: string;
   name: string;
-  group: "Stock indices" | "Index funds" | "Bonds" | "Currencies" | "Commodities";
+  group: "Stock indices" | "Index funds" | "Bonds" | "Currencies" | "Commodities" | "Crypto";
   country: string | null;
   price: number;
   change: number; // % against the previous close

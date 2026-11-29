@@ -454,6 +454,9 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .site-header nav a { font-size: 15.5px; white-space: nowrap }
 
 /* markets */
+.mk-find { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start }
+@media (max-width: 900px) { .mk-find { grid-template-columns: 1fr } }
+.mk-find input { width: 100% }
 .mkt { display: flex; flex-direction: column; gap: 10px }
 .mkt h2 { font-family: var(--f-body); font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border-top: 3px solid var(--ink); padding-top: 10px }
 .quotes { min-width: 0 }
@@ -496,3 +499,27 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .kpis dt { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em }
 .kpis dd { margin: 0; font-family: var(--f-head); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums }
 .kpis .hint { font-size: 13px }
+
+/* UN votes */
+.v-filters { flex-wrap: wrap; gap: 12px; align-items: center }
+.v-filters input { flex: 1; min-width: 220px }
+.votes { list-style: none; margin: 0; padding: 0 }
+.votes > li { display: flex; flex-direction: column; gap: 6px; padding-block: 14px; border-bottom: 1px solid var(--line) }
+.votes > li.v-row { flex-direction: row; gap: 16px; align-items: flex-start }
+.v-cast { flex: 0 0 104px; font-size: 14px; padding-top: 2px }
+.v-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline }
+.v-failed { margin-left: 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--high) }
+.v-title { font-family: var(--f-head); font-size: 18px; font-weight: 600; line-height: 1.3; margin: 0 }
+.tally { display: flex; flex-direction: column; gap: 4px; max-width: 520px }
+.tally-bar { display: flex; height: 8px; background: var(--line); border-radius: 2px; overflow: hidden }
+.tally-bar .t-y { background: var(--pos) }
+.tally-bar .t-n { background: var(--high) }
+.tally-bar .t-a { background: var(--muted) }
+.tally-bar .t-x { background: var(--line) }
+.c-y { color: var(--pos) }
+.c-n { color: var(--high) }
+.c-a, .c-x { color: var(--muted) }
+.v-watch { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; margin: 0 }
+.votes details summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--muted) }
+.v-names { font-size: 14px; line-height: 1.5; margin: 6px 0 0 }
+@media (max-width: 560px) { .votes > li.v-row { flex-direction: column; gap: 2px } .v-cast { flex: none } }
