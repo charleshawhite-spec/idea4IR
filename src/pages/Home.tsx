@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { LeanMix } from "../components/Lean";
 import { Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
+import { WorldMap } from "../components/WorldMap";
 import { COUNTRIES } from "../data/countries";
 import { useT, type Key } from "../lib/i18n";
 import { useNews } from "../lib/news";
@@ -44,6 +45,11 @@ export function Home() {
   const news = useNews();
   const top = useMemo(() => (news.status === "ready" ? topStories(news.news.articles, 7) : []), [news]);
   const [lead, ...rest] = top;
+  const counts = useMemo(() => {
+    const c: Record<string, number> = Object.fromEntries(ALL_CODES.map((code) => [code, 0]));
+    if (news.status === "ready") for (const a of news.news.articles) for (const code of a.countries) c[code] = (c[code] ?? 0) + 1;
+    return c;
+  }, [news]);
 
   return (
     <main className="home">
@@ -96,6 +102,14 @@ export function Home() {
           </div>
         )}
       </section>
+
+      {news.status === "ready" && (
+        <section className="inner where">
+          <h2>Where the news is</h2>
+          <p className="hint">Articles naming each country in the last three days. Hover over a country for its count.</p>
+          <WorldMap counts={counts} unit={["article", "articles"]} />
+        </section>
+      )}
 
       <section className="inner split">
         <h2>{t("home.forTitle")}</h2>

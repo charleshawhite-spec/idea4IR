@@ -333,3 +333,22 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
   table tr { padding: 12px 0; border-bottom: 1px solid var(--line) }
   table td { border: 0 !important; padding: 2px 0 !important }
 }
+
+/* world map */
+.worldmap { margin: 0; display: flex; flex-direction: column; gap: 8px }
+.worldmap svg { width: 100%; height: auto; display: block }
+.worldmap path { stroke: var(--bg); stroke-width: .4 }
+.worldmap .lv-x { fill: var(--subtle) }
+.worldmap .lv-0, .worldmap i.lv-0 { fill: var(--line); background: var(--line) }
+.worldmap .lv-1, .worldmap i.lv-1 { fill: color-mix(in srgb, var(--accent) 30%, var(--bg)); background: color-mix(in srgb, var(--accent) 30%, var(--bg)) }
+.worldmap .lv-2, .worldmap i.lv-2 { fill: color-mix(in srgb, var(--accent) 60%, var(--bg)); background: color-mix(in srgb, var(--accent) 60%, var(--bg)) }
+.worldmap .lv-3, .worldmap i.lv-3 { fill: var(--accent); background: var(--accent) }
+.worldmap .click { cursor: pointer }
+.worldmap .click:hover { stroke: var(--ink); stroke-width: 1 }
+.worldmap .sel { fill: var(--mark); stroke: var(--ink); stroke-width: 1 }
+.worldmap figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); align-items: center }
+.worldmap .key { display: inline-flex; align-items: center; gap: 6px }
+.worldmap i { width: 14px; height: 10px; display: inline-block }
+.where { padding-block: 0 48px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px }
+.where h2 { font-size: 28px; border-top: 2px solid var(--strong-line); padding-top: 14px }
+.worldmap.compact { max-width: 640px }

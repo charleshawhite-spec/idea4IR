@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "gen:countries": "node scripts/gen-countries.mjs",
+    "gen:map": "node --experimental-strip-types scripts/gen-map.mjs",
     "news": "node scripts/fetch-news.mjs"
   },
   "dependencies": {
@@ -18,8 +19,12 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "d3-geo": "^3.1.2",
     "fast-xml-parser": "^4.5.7",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
     "typescript": "5.6",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "world-atlas": "^2.0.2"
   }
 }

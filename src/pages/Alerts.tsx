@@ -4,6 +4,7 @@ import { LeanMix } from "../components/Lean";
 import { AddAction } from "../components/Actions";
 import { ArticleRow, Coverage, StoryImage } from "../components/StoryParts";
 import { ago } from "../components/ui";
+import { WorldMap } from "../components/WorldMap";
 import { country } from "../lib/countries";
 import { useT } from "../lib/i18n";
 import { useBrief } from "../lib/news";
@@ -80,6 +81,7 @@ function Brief({ ranked }: { ranked: Ranked[] }) {
         <div className="list-head"><span className="label">{profile.kind === "observer" ? "Countries most in today's news" : t("alerts.watchlist", { n: profile.watch.length })}</span>
           {filter && <button className="btn ghost small" onClick={() => setFilter(null)}>Show all countries</button>}
         </div>
+        <WorldMap compact counts={Object.fromEntries(profile.watch.map((code) => [code, countOf(code)]))} unit={["story", "stories"]} selected={filter} onSelect={(code) => setFilter(filter === code ? null : code)} />
         <div className="strip">
           {stripCodes.map((code) => (
             <button key={code} className="cty" aria-pressed={filter === code} onClick={() => setFilter(filter === code ? null : code)}>
