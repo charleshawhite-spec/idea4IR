@@ -99,3 +99,27 @@ export interface Story {
   articles: Article[]; // newest first
   outlets: Outlet[]; // distinct outlets that reported it
 }
+
+export type SanctionsList = "ofac" | "un" | "eu" | "uk";
+
+/** One record on a sanctions list that a matched name belongs to. */
+export interface Listing {
+  list: SanctionsList;
+  ref: string; // the list's own id
+  program: string;
+  listed: string | null; // ISO date; OFAC does not publish one
+}
+
+/** public/news/sanctions.json, written hourly by scripts/fetch-sanctions.mjs. */
+export interface SanctionsFile {
+  fetchedAt: string;
+  lists: Record<SanctionsList, { name: string; page: string; records: number }>;
+  matches: {
+    name: string;
+    type: "person" | "entity" | "vessel";
+    confidence: "high" | "medium";
+    lists: Listing[];
+    articles: { id: string; title: string; url: string; outlet: string; published: string }[];
+  }[];
+  recent: (Listing & { name: string; type: "person" | "entity" | "vessel" })[];
+}

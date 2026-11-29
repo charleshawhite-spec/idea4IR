@@ -16,6 +16,7 @@ export function Footer() {
           <a href="#alerts">{t("nav.alerts")}</a>
           <a href="#live">{t("nav.live")}</a>
           <a href="#osint">{t("nav.osint")}</a>
+          <a href="#sanctions">{t("nav.sanctions")}</a>
           <a href="#focus">{t("nav.focus")}</a>
           <a href="#sources">{t("nav.sources")}</a>
           <a href="#balance">{t("nav.balance")}</a>

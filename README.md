@@ -91,6 +91,7 @@ Menus, headings and the home page are translated into the six official UN langua
 
 ## Next steps
 
+1. **Sanctions watch**: done. `scripts/fetch-sanctions.mjs` reads the OFAC, UN, EU and UK lists hourly and flags listed names that appear in the news, with a confidence level; see the Sanctions page for the matching rules.
 1. **AI summaries**: done. `scripts/summarize.mjs` runs in the hourly deploy with the repository secret `GEMINI_API_KEY` (never in the browser) and writes `public/news/summaries.json`. Stories whose articles have not changed keep their summary. Keep billing off on the key's Google project so the free tier cannot charge.
 2. Feeds in local languages (Arabic, French, Spanish, Russian, Chinese) with translation.
 3. Email digest and instant alerts using the saved delivery settings.

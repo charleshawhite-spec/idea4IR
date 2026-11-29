@@ -16,7 +16,8 @@
     "markets": "node scripts/fetch-markets.mjs",
     "unvotes": "node scripts/fetch-unvotes.mjs",
     "osint": "node scripts/fetch-osint.mjs",
-    "summaries": "node scripts/summarize.mjs"
+    "summaries": "node scripts/summarize.mjs",
+    "sanctions": "node scripts/fetch-sanctions.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

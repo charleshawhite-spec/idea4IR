@@ -667,3 +667,13 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
 .side-title { font-size: 18px; line-height: 1.2 }
 .compare-list .compare-title, .compact-list .compare-title { font-size: 17px }
 .kpis dd, .qprice, .figures dt { font-family: var(--f-display) }
+/* Sanctions page */
+.sx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px }
+.sx-head .pill { font-size: 12.5px }
+.sx-lists { display: inline-flex; gap: 4px }
+.sx-list { font-size: 11.5px; font-weight: 800; text-decoration: none; border: 1px solid var(--line); padding: 0 5px; color: var(--ink) }
+.sx-detail { margin: 6px 0 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px }
+.sx-table { min-width: 0 }
+.site-header nav { gap: 2px 14px }
+.site-header nav a { font-size: 15px }
+.council > .seg-toggle { align-self: flex-start }
