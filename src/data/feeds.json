@@ -518,5 +518,101 @@
   {
     "outlet": "ft",
     "url": "https://www.ft.com/world?format=rss"
+  },
+  {
+    "outlet": "nation",
+    "url": "https://nation.africa/kenya/rss.xml"
+  },
+  {
+    "outlet": "standardke",
+    "url": "https://www.standardmedia.co.ke/rss/headlines.php"
+  },
+  {
+    "outlet": "myjoyonline",
+    "url": "https://www.myjoyonline.com/feed/"
+  },
+  {
+    "outlet": "channelstv",
+    "url": "https://www.channelstv.com/feed/"
+  },
+  {
+    "outlet": "dailytrust",
+    "url": "https://dailytrust.com/feed/"
+  },
+  {
+    "outlet": "iol",
+    "url": "https://iol.co.za/rss/iol/news/"
+  },
+  {
+    "outlet": "newsday",
+    "url": "https://www.newsday.co.zw/feed/"
+  },
+  {
+    "outlet": "nyasatimes",
+    "url": "https://www.nyasatimes.com/feed/"
+  },
+  {
+    "outlet": "lusakatimes",
+    "url": "https://www.lusakatimes.com/feed/"
+  },
+  {
+    "outlet": "namibian",
+    "url": "https://www.namibian.com.na/feed/"
+  },
+  {
+    "outlet": "madamasr",
+    "url": "https://www.madamasr.com/en/feed/"
+  },
+  {
+    "outlet": "libyaherald",
+    "url": "https://libyaherald.com/feed/"
+  },
+  {
+    "outlet": "northafricapost",
+    "url": "https://northafricapost.com/feed"
+  },
+  {
+    "outlet": "cna",
+    "url": "https://cameroonnewsagency.com/feed/"
+  },
+  {
+    "outlet": "clubofmozambique",
+    "url": "https://clubofmozambique.com/feed/"
+  },
+  {
+    "outlet": "frontpageafrica",
+    "url": "https://frontpageafricaonline.com/feed/"
+  },
+  {
+    "outlet": "africanarguments",
+    "url": "https://africanarguments.org/feed/"
+  },
+  {
+    "outlet": "agenciabrasil",
+    "url": "https://agenciabrasil.ebc.com.br/en/rss/ultimasnoticias/feed.xml"
+  },
+  {
+    "outlet": "andina",
+    "url": "https://andina.pe/ingles/rss/rss.aspx"
+  },
+  {
+    "outlet": "venezuelanalysis",
+    "url": "https://venezuelanalysis.com/feed/"
+  },
+  {
+    "outlet": "latinamericareports",
+    "url": "https://latinamericareports.com/feed/"
+  },
+  {
+    "outlet": "kaieteur",
+    "url": "https://www.kaieteurnewsonline.com/feed/"
+  },
+  {
+    "outlet": "folha",
+    "url": "https://feeds.folha.uol.com.br/internacional/en/rss091.xml"
+  },
+  {
+    "outlet": "mercopress",
+    "url": "https://en.mercopress.com/rss/latin-america"
   }
 ]
