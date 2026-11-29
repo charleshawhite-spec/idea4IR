@@ -5,7 +5,7 @@ import { Tr } from "../components/Tr";
 import { Composer } from "../components/Composer";
 import { LeanMix } from "../components/Lean";
 import { AddAction } from "../components/Actions";
-import { ArticleRow, CompareHeadlines, Headline, Coverage, StoryBalance, StoryImage } from "../components/StoryParts";
+import { AiSummary, ArticleRow, CompareHeadlines, Headline, Coverage, StoryBalance, StoryImage } from "../components/StoryParts";
 import { blindspotOf } from "../lib/balance";
 import { ago } from "../components/ui";
 import { WorldMap } from "../components/WorldMap";
@@ -132,6 +132,7 @@ function Detail({ story: s }: { story: Story }) {
       <div className="d-head">
         <div className="meta"><Coverage story={s} /><span>{s.country.name}{s.topic ? ` · ${s.topic}` : ""} · {ago(latest(s))}</span></div>
         <h2><Headline a={s.articles[0]!} className="plain-link" /></h2>
+        <AiSummary story={s} />
         <StoryImage story={s} size="large" />
         <div className="row"><SaveClip clip={{ kind: "article", title: s.articles[0]!.title, url: s.articles[0]!.url, meta: `${s.country.name} · reported by ${s.outlets.map((o) => o.name).join(", ")}` }} /></div>
       </div>

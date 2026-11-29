@@ -28,6 +28,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run news
+      # AI summaries of the top stories. GEMINI_API_KEY is a repository secret, given only to this step; this workflow
+      # never runs on pull requests, so forks cannot read it. The published file is downloaded first so unchanged
+      # stories are not sent again, and stays in place if Gemini is down.
+      - name: Previous summaries
+        run: curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/summaries.json -o public/news/summaries.json || echo "No published summaries yet"
+      - name: Summaries
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run summaries
       - run: npm run unsc
       - run: npm run unvotes
       - run: npm run feeds

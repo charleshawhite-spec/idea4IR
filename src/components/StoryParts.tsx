@@ -5,6 +5,7 @@ import { Reader } from "./Reader";
 import { Tr } from "./Tr";
 import { SaveClip } from "./SaveClip";
 import { leadImage } from "../lib/stories";
+import { useSummary } from "../lib/summaries";
 import type { Article, Story } from "../types";
 import { LeanScale } from "./Lean";
 import { ago, hostOf } from "./ui";
@@ -84,5 +85,18 @@ export function StoryBalance({ story }: { story: Story }) {
       {b && <p className="blindspot-note"><b>Blindspot:</b> {BLINDSPOT_LABEL[b].toLowerCase()} reported this.</p>}
       <p className="hint">Ownership: {tally(story.outlets, "ownership")}. Reliability: {tally(story.outlets, "reliability")}.</p>
     </>
+  );
+}
+
+/** Gemini's summary of the story's linked articles, labelled as machine-written. */
+export function AiSummary({ story }: { story: Story }) {
+  const found = useSummary(story);
+  if (!found) return null;
+  return (
+    <div className="ai-sum">
+      <span className="label">AI summary</span>
+      <p>{found.item.summary}</p>
+      <span className="hint">Written by Google Gemini ({found.model}) from the headlines and feed summaries of {found.item.articles.length} linked articles only, {ago(found.item.generatedAt)}. It can be wrong: check the articles.</span>
+    </div>
   );
 }

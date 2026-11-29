@@ -649,3 +649,6 @@ h1 { font-size: clamp(28px, 3vw, 34px); line-height: 1.1 }
 .compact-list .narr-others[open] { border-left: 3px solid var(--line); padding-left: 10px; display: flex; flex-direction: column; gap: 6px }
 details.how summary { cursor: pointer; font-size: 13px; color: var(--muted) }
 details.how p { margin: 6px 0 0 }
+.ai-sum { border-left: 3px solid var(--mark); padding: 2px 0 2px 10px; display: flex; flex-direction: column; gap: 2px }
+.ai-sum p { margin: 0; font-size: 15px; line-height: 1.45 }
+.ai-sum .hint { font-size: 12px }
