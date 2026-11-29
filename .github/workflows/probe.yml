@@ -12,4 +12,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run unvotes && ls -la public/news && node -e "const f=require('./public/news/unvotes.json');console.log(JSON.stringify(f.votes.find(v=>v.body==='General Assembly'),null,0).slice(0,900))"
+      - run: npm run unvotes && npm run markets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data
+          path: public/news

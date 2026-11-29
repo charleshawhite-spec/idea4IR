@@ -168,6 +168,240 @@
     "country": "ZA"
   },
   {
+    "symbol": "VOO",
+    "name": "Vanguard S&P 500 ETF",
+    "group": "Index funds",
+    "country": "US"
+  },
+  {
+    "symbol": "VTI",
+    "name": "Vanguard Total US Stock Market ETF",
+    "group": "Index funds",
+    "country": "US"
+  },
+  {
+    "symbol": "QQQ",
+    "name": "Invesco QQQ (Nasdaq-100) ETF",
+    "group": "Index funds",
+    "country": "US"
+  },
+  {
+    "symbol": "DIA",
+    "name": "SPDR Dow Jones ETF",
+    "group": "Index funds",
+    "country": "US"
+  },
+  {
+    "symbol": "IWM",
+    "name": "iShares Russell 2000 ETF",
+    "group": "Index funds",
+    "country": "US"
+  },
+  {
+    "symbol": "ACWI",
+    "name": "iShares MSCI All Country World ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "VEA",
+    "name": "Vanguard Developed Markets ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "EFA",
+    "name": "iShares MSCI EAFE ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "VWO",
+    "name": "Vanguard Emerging Markets ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "IEMG",
+    "name": "iShares Core MSCI Emerging Markets ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "VGK",
+    "name": "Vanguard FTSE Europe ETF",
+    "group": "Index funds",
+    "country": null
+  },
+  {
+    "symbol": "EWU",
+    "name": "iShares MSCI United Kingdom ETF",
+    "group": "Index funds",
+    "country": "GB"
+  },
+  {
+    "symbol": "EWQ",
+    "name": "iShares MSCI France ETF",
+    "group": "Index funds",
+    "country": "FR"
+  },
+  {
+    "symbol": "EWI",
+    "name": "iShares MSCI Italy ETF",
+    "group": "Index funds",
+    "country": "IT"
+  },
+  {
+    "symbol": "EWP",
+    "name": "iShares MSCI Spain ETF",
+    "group": "Index funds",
+    "country": "ES"
+  },
+  {
+    "symbol": "EWN",
+    "name": "iShares MSCI Netherlands ETF",
+    "group": "Index funds",
+    "country": "NL"
+  },
+  {
+    "symbol": "EWL",
+    "name": "iShares MSCI Switzerland ETF",
+    "group": "Index funds",
+    "country": "CH"
+  },
+  {
+    "symbol": "EWD",
+    "name": "iShares MSCI Sweden ETF",
+    "group": "Index funds",
+    "country": "SE"
+  },
+  {
+    "symbol": "EPOL",
+    "name": "iShares MSCI Poland ETF",
+    "group": "Index funds",
+    "country": "PL"
+  },
+  {
+    "symbol": "TUR",
+    "name": "iShares MSCI Turkey ETF",
+    "group": "Index funds",
+    "country": "TR"
+  },
+  {
+    "symbol": "EWC",
+    "name": "iShares MSCI Canada ETF",
+    "group": "Index funds",
+    "country": "CA"
+  },
+  {
+    "symbol": "EWW",
+    "name": "iShares MSCI Mexico ETF",
+    "group": "Index funds",
+    "country": "MX"
+  },
+  {
+    "symbol": "ECH",
+    "name": "iShares MSCI Chile ETF",
+    "group": "Index funds",
+    "country": "CL"
+  },
+  {
+    "symbol": "EPU",
+    "name": "iShares MSCI Peru ETF",
+    "group": "Index funds",
+    "country": "PE"
+  },
+  {
+    "symbol": "ARGT",
+    "name": "Global X MSCI Argentina ETF",
+    "group": "Index funds",
+    "country": "AR"
+  },
+  {
+    "symbol": "EWA",
+    "name": "iShares MSCI Australia ETF",
+    "group": "Index funds",
+    "country": "AU"
+  },
+  {
+    "symbol": "EWY",
+    "name": "iShares MSCI South Korea ETF",
+    "group": "Index funds",
+    "country": "KR"
+  },
+  {
+    "symbol": "EWT",
+    "name": "iShares MSCI Taiwan ETF",
+    "group": "Index funds",
+    "country": "TW"
+  },
+  {
+    "symbol": "EWS",
+    "name": "iShares MSCI Singapore ETF",
+    "group": "Index funds",
+    "country": "SG"
+  },
+  {
+    "symbol": "EIDO",
+    "name": "iShares MSCI Indonesia ETF",
+    "group": "Index funds",
+    "country": "ID"
+  },
+  {
+    "symbol": "EPHE",
+    "name": "iShares MSCI Philippines ETF",
+    "group": "Index funds",
+    "country": "PH"
+  },
+  {
+    "symbol": "THD",
+    "name": "iShares MSCI Thailand ETF",
+    "group": "Index funds",
+    "country": "TH"
+  },
+  {
+    "symbol": "EWM",
+    "name": "iShares MSCI Malaysia ETF",
+    "group": "Index funds",
+    "country": "MY"
+  },
+  {
+    "symbol": "VNM",
+    "name": "VanEck Vietnam ETF",
+    "group": "Index funds",
+    "country": "VN"
+  },
+  {
+    "symbol": "KSA",
+    "name": "iShares MSCI Saudi Arabia ETF",
+    "group": "Index funds",
+    "country": "SA"
+  },
+  {
+    "symbol": "UAE",
+    "name": "iShares MSCI UAE ETF",
+    "group": "Index funds",
+    "country": "AE"
+  },
+  {
+    "symbol": "QAT",
+    "name": "iShares MSCI Qatar ETF",
+    "group": "Index funds",
+    "country": "QA"
+  },
+  {
+    "symbol": "EIS",
+    "name": "iShares MSCI Israel ETF",
+    "group": "Index funds",
+    "country": "IL"
+  },
+  {
+    "symbol": "NGE",
+    "name": "Global X MSCI Nigeria ETF",
+    "group": "Index funds",
+    "country": "NG"
+  },
+  {
     "symbol": "^TNX",
     "name": "US 10-year Treasury yield (%)",
     "group": "Bonds",
@@ -291,6 +525,102 @@
     "symbol": "ZW=F",
     "name": "Wheat (US cents/bushel)",
     "group": "Commodities",
+    "country": null
+  },
+  {
+    "symbol": "BTC-USD",
+    "name": "Bitcoin (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "ETH-USD",
+    "name": "Ether (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "USDT-USD",
+    "name": "Tether (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "XRP-USD",
+    "name": "XRP (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "BNB-USD",
+    "name": "BNB (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "SOL-USD",
+    "name": "Solana (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "USDC-USD",
+    "name": "USD Coin (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "DOGE-USD",
+    "name": "Dogecoin (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "TRX-USD",
+    "name": "Tron (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "ADA-USD",
+    "name": "Cardano (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "LINK-USD",
+    "name": "Chainlink (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "AVAX-USD",
+    "name": "Avalanche (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "XLM-USD",
+    "name": "Stellar (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "LTC-USD",
+    "name": "Litecoin (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "BCH-USD",
+    "name": "Bitcoin Cash (USD)",
+    "group": "Crypto",
+    "country": null
+  },
+  {
+    "symbol": "DOT-USD",
+    "name": "Polkadot (USD)",
+    "group": "Crypto",
     "country": null
   }
 ]
