@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run news
       - run: npm run unsc
+      - run: npm run unvotes
       - run: npm run feeds
       - run: npm run markets
       - run: npm run build

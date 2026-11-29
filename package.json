@@ -13,7 +13,8 @@
     "newsletter": "node scripts/send-newsletter.mjs",
     "unsc": "node scripts/fetch-unsc.mjs",
     "feeds": "node scripts/write-feeds.mjs",
-    "markets": "node scripts/fetch-markets.mjs"
+    "markets": "node scripts/fetch-markets.mjs",
+    "unvotes": "node scripts/fetch-unvotes.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

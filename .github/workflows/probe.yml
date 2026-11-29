@@ -1,0 +1,15 @@
+name: Probe UN votes
+on:
+  push:
+    branches: [probe2]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run unvotes && ls -la public/news && node -e "const f=require('./public/news/unvotes.json');console.log(JSON.stringify(f.votes.find(v=>v.body==='General Assembly'),null,0).slice(0,900))"
