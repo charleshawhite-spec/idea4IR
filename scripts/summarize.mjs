@@ -35,11 +35,11 @@ async function summarise(batch) {
   const input = batch.map((s) => ({ id: s.articles[0], country: s.country, articles: s.list.map((a) => ({ outlet: a.outlet, headline: a.title, summary: a.summary })) }));
   const res = await fetch(ENDPOINT, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
     body: JSON.stringify({ model: MODEL, temperature: 0.2, response_format: { type: "json_object" }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: JSON.stringify(input) }] }),
   });
   const body = await res.text();
-  if (!res.ok) throw new Error(`GitHub Models returned ${res.status}: ${body.slice(0, 300)}`);
+  if (!res.ok || !body.startsWith("{")) throw new Error(`GitHub Models returned ${res.status} ${res.url} ${res.headers.get("content-type")}: ${body.slice(0, 300)}`);
   const out = JSON.parse(JSON.parse(body).choices[0].message.content).stories;
   for (const s of batch) {
     const item = out.find((o) => o.id === s.articles[0]);
