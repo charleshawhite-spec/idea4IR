@@ -4,11 +4,12 @@ import type { FocusArea, FocusDraft, Profile } from "../types";
 interface AppState {
   profile: Profile | null;
   focus: FocusArea[];
+  followed: string[]; // ids of outlets from data/outlets.ts
   nextId: number;
 }
 
-const KEY = "ewb-state-v1";
-const EMPTY: AppState = { profile: null, focus: [], nextId: 1 };
+const KEY = "ewb-state-v2";
+const EMPTY: AppState = { profile: null, focus: [], followed: [], nextId: 1 };
 
 // Browser storage can be unavailable (private windows, sandboxed previews). Then the app simply starts empty.
 function load(): AppState {
@@ -44,6 +45,8 @@ function useAppState() {
     updateFocus: (id: string, patch: Partial<FocusArea>) =>
       setState((s) => ({ ...s, focus: s.focus.map((f) => (f.id === id ? { ...f, ...patch } : f)) })),
     removeFocus: (id: string) => setState((s) => ({ ...s, focus: s.focus.filter((f) => f.id !== id) })),
+    toggleFollow: (id: string) =>
+      setState((s) => ({ ...s, followed: s.followed.includes(id) ? s.followed.filter((x) => x !== id) : [...s.followed, id] })),
   };
 }
 

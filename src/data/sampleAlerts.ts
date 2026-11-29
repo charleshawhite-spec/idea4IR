@@ -13,6 +13,7 @@ type Template = Omit<Alert, "id" | "country" | "title" | "summary" | "impact"> &
 const TEMPLATES: Template[] = [
   {
     topic: "UN position", level: "priority",
+    tags: ["united nations", "general assembly", "diplomacy", "foreign policy", "multilateral"],
     title: (c) => `${c} signals it may abstain on a UN draft resolution it co-sponsored`,
     summary: (c) => `${c}'s foreign ministry says its position on a General Assembly draft resolution is under review, a month after co-sponsoring it. The vote is due in December.`,
     before: "Listed as a co-sponsor of the draft resolution.",
@@ -40,6 +41,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Civic space", level: "priority",
+    tags: ["human rights", "law", "parliament", "democracy", "freedom", "funding"],
     title: (c) => `Draft law on foreign-funded organisations tabled in ${c}`,
     summary: (c) => `A draft law in ${c} would require NGOs and other civil society groups receiving foreign funding to register as foreign-funded and report quarterly. A first reading is scheduled.`,
     before: "No specific registration rules for foreign funding.",
@@ -64,6 +66,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Trade and energy", level: "watch",
+    tags: ["customs", "border", "import", "shipping", "oil", "gas", "fuel", "economy", "investment", "port"],
     title: (c) => `${c} reviews transit fees and tariffs on energy shipments`,
     summary: (c) => `${c}'s transport ministry says transit fees and tariffs on foreign energy shipments will be re-evaluated, after earlier promising stable rates. A new trade tariff could start in January.`,
     before: "Rates promised to stay stable through next year.",
@@ -87,6 +90,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Elections", level: "watch",
+    tags: ["democracy", "opposition", "government", "politics", "election date"],
     title: (c) => `${c}'s election authority publishes a revised election timetable`,
     summary: (c) => `${c}'s election commission has published a revised timetable that moves the polling date by six weeks, citing logistics.`,
     before: "Polling date set for early next year.",
@@ -111,6 +115,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Unrest", level: "priority",
+    tags: ["security", "safety", "citizens", "airport", "logistics", "supply chain", "travel advice", "unrest"],
     title: (c) => `Nationwide transport strike announced in ${c}`,
     summary: (c) => `Unions in ${c} have announced a three-day transport strike next week, including ports and airports, with protests planned in the capital.`,
     before: "Wage talks ongoing.",
@@ -135,6 +140,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Humanitarian access", level: "watch",
+    tags: ["humanitarian", "refugees", "migration", "staff", "border", "aid workers"],
     title: (c) => `${c} tightens permits for international aid staff`,
     summary: (c) => `New rules in ${c} require international aid staff to hold a work permit before arrival, replacing the visa on arrival. Processing is expected to take four to six weeks.`,
     before: "Visa on arrival for aid staff.",
@@ -158,6 +164,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Regulation", level: "watch",
+    tags: ["technology", "digital", "privacy", "investment", "business", "compliance", "licence"],
     title: (c) => `${c} drafts data localisation rules for foreign companies`,
     summary: (c) => `${c} has published draft regulation requiring foreign companies to store customer data inside the country and to hold a new operating licence. Consultation is open for 30 days.`,
     before: "No data localisation requirement.",
@@ -182,6 +189,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Export controls", level: "watch",
+    tags: ["sanctions", "export", "technology", "customs", "defence", "compliance"],
     title: (c) => `${c} updates its export-control list for dual-use goods`,
     summary: (c) => `${c} has added new categories of dual-use goods to its export-control list, requiring a licence for exports to several destinations. Sanctions lawyers expect more changes.`,
     before: "Previous export-control list.",
@@ -205,6 +213,7 @@ const TEMPLATES: Template[] = [
   },
   {
     topic: "Aid budget", level: "watch",
+    tags: ["development", "donor", "aid", "funding", "budget", "grants"],
     title: (c) => `${c} announces cuts to its development aid budget`,
     summary: (c) => `${c}'s draft budget cuts development aid by 15 percent next year, with multilateral funding and civil society grants among the lines reduced. Parliament votes on the budget next month.`,
     before: "Aid budget stable for three years.",
@@ -229,18 +238,11 @@ const TEMPLATES: Template[] = [
   },
 ];
 
-/** Spreads the sample templates over the user's watchlist, in watchlist order. */
-export function sampleAlerts(watch: Country[], kind: ActorKind): Alert[] {
-  if (watch.length === 0) throw new Error("sampleAlerts needs at least one watched country");
-  return TEMPLATES.map((t, i) => {
-    const country = watch[i % watch.length]!;
-    return {
-      ...t,
-      id: `s${i + 1}`,
-      country,
-      title: t.title(country.name),
-      summary: t.summary(country.name),
-      impact: t.impact[kind](country.name),
-    };
-  });
+export const TEMPLATE_COUNT = TEMPLATES.length;
+
+/** Builds sample alert `index` for one country. The id is unique per template and country. */
+export function buildAlert(index: number, country: Country, kind: ActorKind): Alert {
+  const t = TEMPLATES[index];
+  if (!t) throw new Error(`No sample template ${index}`);
+  return { ...t, id: `s${index + 1}-${country.code}`, country, title: t.title(country.name), summary: t.summary(country.name), impact: t.impact[kind](country.name) };
 }

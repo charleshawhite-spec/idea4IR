@@ -238,3 +238,18 @@ tr:last-child td { border-bottom: 0 }
   .addsrc { grid-template-columns: minmax(0, 1fr) }
 }
 .page-head { display: flex; flex-direction: column; gap: 4px }
+.added { font-size: 14px; color: var(--pos) }
+/* sources: lean */
+.panel { border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px }
+.fine-print { font-size: 13px; color: var(--muted) }
+.lean { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13.5px }
+.lean-track { display: inline-flex; gap: 2px }
+.lean-track i { width: 12px; height: 8px; background: var(--line); border-radius: 1px }
+.lean-track i.on { background: var(--ink) }
+.mix { display: flex; flex-direction: column; gap: 10px }
+.mix-bar { display: flex; height: 28px; border-radius: var(--radius); overflow: hidden }
+.mix-bar .seg { display: grid; place-items: center; color: #FFFFFF; font-size: 13px; font-weight: 600; min-width: 28px }
+.mix-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted) }
+.mix-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.seg-0 { background: #1D4E89 } .seg-1 { background: #5B8BC9 } .seg-2 { background: #7B8794 }
+.seg-3 { background: #C9746B } .seg-4 { background: #9E2F25 } .seg-5 { background: #6B5BA3 }

@@ -1,32 +1,75 @@
+import { LeanMix, LeanScale } from "../components/Lean";
 import { CATALOGUE } from "../data/catalogue";
+import { outlet, recommendFor } from "../lib/outlets";
 import { useProfile, useStore } from "../lib/store";
+
+const REL_CLASS = { High: "p-pos", Mixed: "p-med", Low: "p-high" } as const;
 
 export function Sources() {
   const profile = useProfile();
-  const { focus } = useStore();
+  const { focus, followed, toggleFollow } = useStore();
+  const recs = recommendFor(profile.watch);
   const own = focus.flatMap((f) => f.sources.map((s) => ({ ...s, focus: f.name })));
+
   return (
     <div className="stack">
-      <div>
+      <div className="page-head">
         <h1>Sources</h1>
-        <p className="hint">Real public sources a full version would read, plus the official channels and local press of your {profile.watch.length} watched countries, plus anything you add. In this prototype nothing is fetched yet.</p>
+        <p className="hint">Follow news outlets for your watchlist and see how your mix leans. In this prototype nothing is fetched yet.</p>
       </div>
-      <div className="tbl">
-        <table>
-          <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Covers</th></tr></thead>
-          <tbody>
-            {CATALOGUE.map((s) => (
-              <tr key={s.name}>
-                <td><a href={s.url} target="_blank" rel="noreferrer">{s.name}</a><br /><span className="url">{s.url.replace("https://", "")}</span></td>
-                <td>{s.type}</td>
-                <td><span className={`pill ${s.reliability === "High" ? "p-pos" : "p-med"}`}>{s.reliability}</span><br /><span className="hint">{s.note}</span></td>
-                <td>{s.covers}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div>
+
+      <section className="panel">
+        <h2 className="h2">Your news mix</h2>
+        {followed.length === 0 ? (
+          <p className="hint">You don't follow any outlets yet. Pick some from the recommendations below to see how your mix leans.</p>
+        ) : (
+          <LeanMix outlets={followed.map(outlet)} />
+        )}
+        <p className="fine-print">Lean labels are rough estimates made for this prototype. They are not verified ratings and do not come from any rating service. Ownership is public information.</p>
+      </section>
+
+      <section>
+        <h2 className="h2">Recommended for your watchlist</h2>
+        <div className="tbl">
+          <table>
+            <thead><tr><th>Outlet</th><th>Covers</th><th>Lean (estimate)</th><th>Ownership</th><th>Reliability</th><th></th></tr></thead>
+            <tbody>
+              {recs.map(({ outlet: o, why }) => (
+                <tr key={o.id}>
+                  <td><a href={o.url} target="_blank" rel="noreferrer">{o.name}</a><br /><span className="hint">{o.note}</span></td>
+                  <td>{why}</td>
+                  <td><LeanScale lean={o.lean} /></td>
+                  <td>{o.ownership}</td>
+                  <td><span className={`pill ${REL_CLASS[o.reliability]}`}>{o.reliability}</span></td>
+                  <td><button className={`btn small${followed.includes(o.id) ? "" : " ghost"}`} aria-pressed={followed.includes(o.id)} onClick={() => toggleFollow(o.id)}>{followed.includes(o.id) ? "Following" : "Follow"}</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="h2">Records and data</h2>
+        <p className="hint" style={{ marginBottom: 10 }}>Primary records and datasets. These are not rated for lean.</p>
+        <div className="tbl">
+          <table>
+            <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Covers</th></tr></thead>
+            <tbody>
+              {CATALOGUE.map((s) => (
+                <tr key={s.name}>
+                  <td><a href={s.url} target="_blank" rel="noreferrer">{s.name}</a><br /><span className="hint">{s.note}</span></td>
+                  <td>{s.type}</td>
+                  <td><span className={`pill ${REL_CLASS[s.reliability]}`}>{s.reliability}</span></td>
+                  <td>{s.covers}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
         <h2 className="h2">Added by you</h2>
         {own.length === 0 ? (
           <p className="hint">None yet. Add sources on the <a href="#focus">Focus areas</a> page.</p>
@@ -42,7 +85,7 @@ export function Sources() {
             </table>
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

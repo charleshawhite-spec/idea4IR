@@ -29,7 +29,7 @@ npm run preview    # serves dist/ locally
 | `#setup` | Who are you: kind of organisation, details, countries to watch, starting focus areas |
 | `#alerts` | Plain-words box, watchlist filter, ranked alerts, alert detail with claims and citations |
 | `#focus` | Edit focus areas: name, your words, keywords, countries, priority, on/off, your own sources |
-| `#sources` | Real public source catalogue plus sources you added |
+| `#sources` | Recommended outlets for your watchlist with lean, ownership and reliability, your news-mix bar, records and data, and sources you added |
 | `#note` | Daily note of matching alerts, copyable as text |
 | `#about` | How it works, and what is real versus simulated |
 
@@ -41,7 +41,8 @@ src/
   data/
     countries.ts         195 countries (generated, see below)
     actors.ts            organisation kinds, sectors, real IGOs with a starting watchlist
-    catalogue.ts         real public sources
+    catalogue.ts         real public records and datasets
+    outlets.ts           real news outlets with ownership and an estimated lean
     focusSuggestions.ts  suggested focus areas per kind of organisation
     sampleAlerts.ts      sample alert templates (made-up scenarios)
   lib/
@@ -61,13 +62,14 @@ scripts/gen-countries.mjs  regenerates src/data/countries.ts
 - **Countries:** the 193 UN member states plus the two UN observer states (Holy See, State of Palestine), grouped by UN M49 sub-region. Names come from Unicode CLDR via Node's `Intl.DisplayNames`, with a few overrides. Regenerate with `npm run gen:countries`. Territories with disputed UN status are not listed; add them in `scripts/gen-countries.mjs` if needed.
 - **IGOs:** real organisations. The countries they preselect are a suggested starting watchlist, not an official membership list.
 - **Alerts:** nine templates in `src/data/sampleAlerts.ts`, spread over the watchlist. They are paraphrase only and labelled as samples everywhere they appear.
+- **Outlet lean:** a rough estimate made for this prototype, not a verified rating and not taken from any rating service. Ownership is public information. A real version should license ratings or publish its own method.
 - **State:** profile and focus areas live in the browser's localStorage. No backend, no accounts.
 
 ## What is simulated
 
 - All alerts and their evidence items.
 - Turning your own words into a focus area (`src/lib/draft.ts`) uses keyword and country matching. A real version would use a language model.
-- Relevance ranking is keyword matching on alert text.
+- Relevance ranking is keyword matching on alert text and related terms. When a focus area names countries, matching sample alerts are also placed on those countries.
 - Nothing is fetched, translated or analysed. Sources you add are stored but not read.
 
 ## Next steps

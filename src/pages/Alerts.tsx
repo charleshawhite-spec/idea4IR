@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Composer } from "../components/Composer";
 import { LevelPill, SamplePill, StatusPill, dateLabel } from "../components/ui";
 import { country } from "../lib/countries";
-import { matchingFocus, type Ranked } from "../lib/relevance";
+import { focusScore, matchingFocus, type Ranked } from "../lib/relevance";
 import { useRankedAlerts } from "../lib/useAlerts";
 import { useProfile, useStore } from "../lib/store";
 import type { Alert } from "../types";
 
 export function Alerts() {
   const profile = useProfile();
-  const { focus } = useStore();
+  const { focus, updateFocus } = useStore();
   const ranked = useRankedAlerts();
   const [filter, setFilter] = useState<string | null>(null);
   const shown = ranked.filter((r) => !filter || r.alert.country.code === filter);
@@ -25,7 +25,20 @@ export function Alerts() {
         <h1>Today's brief</h1>
         <p className="hint">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · {matching.length} of {shown.length} developments match your focus areas</p>
       </div>
-      <Composer example={`For example: warn me if ${first} changes rules for foreign companies`} />
+      <Composer example={`For example: warn me about protests or strikes in ${first}`} />
+
+      <div>
+        <div className="list-head"><span className="label">Your focus areas</span><a href="#focus" className="hint">Edit</a></div>
+        <div className="strip">
+          {focus.map((f) => (
+            <button key={f.id} className="cty" aria-pressed={f.on} onClick={() => updateFocus(f.id, { on: !f.on })} title={f.on ? "Switch off" : "Switch on"}>
+              <span>{f.name}</span>
+              <span className="mono">{ranked.filter((r) => focusScore(r.alert, f) > 0).length}</span>
+            </button>
+          ))}
+          {focus.length === 0 && <span className="hint">None yet. Add one above.</span>}
+        </div>
+      </div>
 
       <div>
         <div className="list-head"><span className="label">Your watchlist ({profile.watch.length} countries)</span>

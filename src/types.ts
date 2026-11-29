@@ -40,6 +40,20 @@ export interface FocusArea {
 
 export type FocusDraft = Omit<FocusArea, "id" | "on" | "sources">;
 
+export type Lean = "Left" | "Centre-left" | "Centre" | "Centre-right" | "Right" | "State-aligned";
+export type Ownership = "Public media" | "State-controlled" | "Private" | "Nonprofit" | "Cooperative";
+
+export interface Outlet {
+  id: string;
+  name: string;
+  url: string;
+  lean: Lean; // prototype estimate, not a verified rating
+  ownership: Ownership;
+  reliability: "High" | "Mixed" | "Low";
+  covers: "global" | Region | string[]; // string[] = ISO codes of home countries
+  note: string;
+}
+
 export interface CatalogueSource {
   name: string;
   url: string;
@@ -68,6 +82,7 @@ export interface Evidence {
 export interface Alert {
   id: string;
   topic: string;
+  tags: string[]; // related terms, used only for matching focus areas
   country: Country;
   level: Level;
   title: string;

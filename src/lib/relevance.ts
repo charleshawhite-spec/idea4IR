@@ -4,12 +4,19 @@ const PRIORITY_WEIGHT = { high: 1.5, normal: 1, low: 0.5 } as const;
 const LEVEL_WEIGHT = { priority: 2, watch: 1 } as const;
 
 function alertText(a: Alert): string {
-  return [a.title, a.summary, a.topic, ...a.claims.map((c) => c.text), ...a.evidence.map((e) => e.text)].join(" ").toLowerCase();
+  return [a.title, a.summary, a.topic, ...a.tags, ...a.claims.map((c) => c.text), ...a.evidence.map((e) => e.text)].join(" ").toLowerCase();
+}
+
+/** "protests" should match "protest": compare on a simple stem when the word is long enough. */
+function stem(word: string): string {
+  const w = word.toLowerCase();
+  const s = w.replace(/(ing|ed|es|s)$/, "");
+  return s.length >= 4 ? s : w;
 }
 
 export function keywordHits(a: Alert, f: FocusArea): string[] {
   const text = alertText(a);
-  return f.keywords.filter((k) => text.includes(k.toLowerCase()));
+  return f.keywords.filter((k) => text.includes(stem(k)));
 }
 
 export function focusScore(a: Alert, f: FocusArea): number {
