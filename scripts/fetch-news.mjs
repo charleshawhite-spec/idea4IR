@@ -1,62 +1,91 @@
-// Fetches real headlines for every country from the GDELT DOC 2.0 API (free, no key) and writes
-// public/news/<ISO>.json plus public/news/meta.json. Runs in the GitHub Pages workflow before the build.
-// Each article keeps the outlet's own preview image (GDELT's "socialimage"), its domain and its link.
+// Reads the RSS/Atom feeds in src/data/feeds.json and writes public/news/articles.json:
+// real headlines with their links, the outlet's own image, and the countries each one names.
+// Runs in the GitHub Pages workflow before the build. Fails if any feed fails, listing every failure.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { XMLParser } from "fast-xml-parser";
 
+const FEEDS = JSON.parse(readFileSync(new URL("../src/data/feeds.json", import.meta.url), "utf8"));
 const OUT = new URL("../public/news/", import.meta.url);
-const API = "https://api.gdeltproject.org/api/v2/doc/doc";
-const PER_QUERY = 10; // countries per request
-const PER_COUNTRY = 12; // articles kept per country
-const PAUSE_MS = 6000; // GDELT asks for at most one request every 5 seconds
+const MAX_AGE_DAYS = 3;
 
 // Extra spellings that appear in English headlines.
 const ALIASES = {
-  TR: ["Turkey"], CI: ["Ivory Coast"], CZ: ["Czech Republic"], CD: ["Congo"], CG: ["Congo-Brazzaville"],
-  GB: ["Britain", "UK"], US: ["U.S."], MM: ["Burma"], VA: ["Vatican"], PS: ["Palestine", "Gaza", "West Bank"],
-  CV: ["Cape Verde"], TL: ["East Timor"], SZ: ["Swaziland"], MK: ["Macedonia"], FM: ["Micronesia"],
+  TR: ["Turkey", "Turkish"], CI: ["Ivory Coast"], CZ: ["Czech"], CD: ["DRC", "Congo"], CG: ["Congo-Brazzaville"],
+  GB: ["Britain", "British", "UK"], US: ["US", "American", "Washington"], MM: ["Burma"], VA: ["Vatican"],
+  PS: ["Palestine", "Palestinian", "Gaza", "West Bank"], CV: ["Cape Verde"], TL: ["East Timor"], MK: ["Macedonia"],
+  RU: ["Russian", "Moscow", "Kremlin"], UA: ["Ukrainian", "Kyiv"], CN: ["Chinese", "Beijing"], IL: ["Israeli"],
+  IR: ["Iranian", "Tehran"], DE: ["German", "Berlin"], FR: ["French", "Paris"], IN: ["Indian", "Delhi"],
+  JP: ["Japanese", "Tokyo"], KP: ["Pyongyang"], KR: ["Seoul", "South Korean"], SY: ["Syrian", "Damascus"],
+  SD: ["Sudanese", "Khartoum"], AF: ["Afghan", "Taliban"], PK: ["Pakistani", "Islamabad"], VE: ["Venezuelan", "Caracas"],
+  MX: ["Mexican"], BR: ["Brazilian"], NG: ["Nigerian"], KE: ["Kenyan", "Nairobi"], ET: ["Ethiopian"], SA: ["Saudi"],
 };
 
 const countries = readFileSync(new URL("../src/data/countries.ts", import.meta.url), "utf8")
   .split("\n").filter((l) => l.trim().startsWith("{")).map((l) => JSON.parse(l.trim().replace(/,$/, "")));
 if (countries.length !== 195) throw new Error(`Expected 195 countries, read ${countries.length}`);
-
-const termsOf = (c) => [c.name, ...(ALIASES[c.code] ?? [])];
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const matcherOf = (c) => new RegExp(`(^|[^\\p{L}])(${termsOf(c).map(escape).join("|")})([^\\p{L}]|$)`, "iu");
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MATCHERS = countries.map((c) => {
+  const terms = [c.name, ...(ALIASES[c.code] ?? [])];
+  // Short all-caps aliases such as "US" and "UK" must match case-sensitively.
+  const exact = terms.filter((t) => /^[A-Z]{2,3}$/.test(t));
+  const loose = terms.filter((t) => !exact.includes(t));
+  const re = (list, flags) => list.length ? new RegExp(`(^|[^\\p{L}])(${list.map(escape).join("|")})('s)?([^\\p{L}]|$)`, flags) : null;
+  return { code: c.code, loose: re(loose, "iu"), exact: re(exact, "u") };
+});
+const countriesIn = (text) => MATCHERS.filter((m) => m.loose?.test(text) || m.exact?.test(text)).map((m) => m.code);
 
-async function query(group) {
-  const q = `(${group.flatMap(termsOf).map((t) => `"${t}"`).join(" OR ")}) sourcelang:english`;
-  const url = `${API}?query=${encodeURIComponent(q)}&mode=artlist&format=json&maxrecords=250&timespan=24h&sort=hybridrel`;
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url);
-    const text = await res.text();
-    if (res.ok && text.trimStart().startsWith("{")) return JSON.parse(text).articles ?? [];
-    if (attempt === 3) throw new Error(`GDELT failed (${res.status}): ${text.slice(0, 200)}`);
-    console.warn(`GDELT said "${text.slice(0, 80)}", waiting before retry ${attempt}`);
-    await sleep(PAUSE_MS * 2);
-  }
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", textNodeName: "#text", processEntities: true, htmlEntities: true });
+const asArray = (x) => (x === undefined ? [] : Array.isArray(x) ? x : [x]);
+const text = (x) => (x === undefined || x === null ? "" : typeof x === "object" ? String(x["#text"] ?? "") : String(x));
+const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+
+function imageOf(item) {
+  const candidates = [
+    ...asArray(item["media:thumbnail"]).map((m) => m["@url"]),
+    ...asArray(item["media:content"]).filter((m) => !m["@medium"] || m["@medium"] === "image").map((m) => m["@url"]),
+    ...asArray(item["media:group"]).flatMap((g) => asArray(g["media:content"]).map((m) => m["@url"])),
+    ...asArray(item.enclosure).filter((e) => String(e["@type"] ?? "").startsWith("image")).map((e) => e["@url"]),
+  ].filter(Boolean);
+  if (candidates.length) return candidates[candidates.length - 1]; // feeds list sizes small to large
+  const inline = text(item["content:encoded"] || item.description).match(/<img[^>]+src="([^"]+)"/);
+  return inline ? inline[1] : null;
 }
 
-const byCountry = Object.fromEntries(countries.map((c) => [c.code, []]));
-for (let i = 0; i < countries.length; i += PER_QUERY) {
-  const group = countries.slice(i, i + PER_QUERY);
-  const articles = await query(group);
-  for (const c of group) {
-    const re = matcherOf(c);
-    const seen = new Set(byCountry[c.code].map((a) => a.title));
-    for (const a of articles) {
-      if (byCountry[c.code].length >= PER_COUNTRY || !re.test(a.title) || seen.has(a.title)) continue;
-      seen.add(a.title);
-      byCountry[c.code].push({ title: a.title, url: a.url, domain: a.domain, image: a.socialimage || null, seen: a.seendate, sourceCountry: a.sourcecountry });
-    }
-  }
-  console.log(`${group.map((c) => c.code).join(" ")}: ${articles.length} articles`);
-  await sleep(PAUSE_MS);
+function linkOf(item) {
+  if (typeof item.link === "string") return item.link.trim();
+  const links = asArray(item.link);
+  const alt = links.find((l) => !l["@rel"] || l["@rel"] === "alternate");
+  return String(alt?.["@href"] ?? text(item.guid)).trim();
 }
 
+async function readFeed({ outlet, url }) {
+  const res = await fetch(url, { headers: { "User-Agent": "EarlyWarningBrief/0.1 (+https://github.com/charleshawhite-spec/idea4IR)" }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const doc = parser.parse(await res.text());
+  const items = asArray(doc.rss?.channel?.item ?? doc["rdf:RDF"]?.item ?? doc.feed?.entry);
+  if (items.length === 0) throw new Error("no items in feed");
+  return items.map((item) => {
+    const title = plain(text(item.title));
+    const summary = plain(text(item.description ?? item.summary)).slice(0, 320);
+    const published = new Date(text(item.pubDate || item["dc:date"] || item.published || item.updated));
+    const link = linkOf(item);
+    return { id: createHash("sha1").update(link).digest("hex").slice(0, 12), title, summary, url: link, outlet, image: imageOf(item), published: isNaN(published) ? null : published.toISOString(), countries: countriesIn(`${title} ${summary}`) };
+  });
+}
+
+const results = await Promise.allSettled(FEEDS.map(readFeed));
+const failures = results.map((r, i) => (r.status === "rejected" ? `${FEEDS[i].url}: ${r.reason.message ?? r.reason}` : null)).filter(Boolean);
+results.forEach((r, i) => console.log(`${r.status === "fulfilled" ? r.value.length + " items" : "FAILED"}  ${FEEDS[i].url}`));
+if (failures.length) throw new Error(`${failures.length} feed(s) failed:\n${failures.join("\n")}`);
+
+const cutoff = Date.now() - MAX_AGE_DAYS * 86400000;
+const byUrl = new Map();
+for (const a of results.flatMap((r) => r.value)) {
+  if (!a.title || !a.url || !a.published || Date.parse(a.published) < cutoff || a.countries.length === 0) continue;
+  if (!byUrl.has(a.url)) byUrl.set(a.url, a);
+}
+const articles = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
 mkdirSync(OUT, { recursive: true });
-for (const [code, list] of Object.entries(byCountry)) writeFileSync(new URL(`${code}.json`, OUT), JSON.stringify(list));
-const total = Object.values(byCountry).reduce((n, l) => n + l.length, 0);
-writeFileSync(new URL("meta.json", OUT), JSON.stringify({ fetchedAt: new Date().toISOString(), source: "GDELT DOC 2.0 API", total }));
-console.log(`Wrote ${total} headlines for ${countries.length} countries`);
+writeFileSync(new URL("articles.json", OUT), JSON.stringify({ fetchedAt: new Date().toISOString(), feeds: FEEDS.length, articles }));
+console.log(`Wrote ${articles.length} articles naming at least one country, from ${FEEDS.length} feeds`);
