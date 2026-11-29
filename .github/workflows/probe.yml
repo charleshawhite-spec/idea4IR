@@ -8,17 +8,10 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run news
-      - run: node scripts/summarize.mjs
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - name: Second run reuses cache
-        run: node scripts/summarize.mjs
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: FRED series
+        run: |
+          for c in AU AT BE CA CL CO CR CZ DK EE FI FR DE GR HU IS IE IL IT JP KR LV LT LU MX NL NZ NO PL PT SK SI ES SE CH TR GB US ZA IN RU BR CN ID; do
+            out=$(curl -s --max-time 30 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01${c}M156N" | tail -1 || true)
+            echo "$c $out"
+          done
+          curl -s --max-time 30 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01DEM156N,IRLTLT01USM156N" | tail -2
