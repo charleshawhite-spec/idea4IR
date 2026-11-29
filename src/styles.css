@@ -533,3 +533,23 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .article.fresh { border-left: 3px solid var(--mark); padding-left: 12px; animation: fresh-in .6s ease-out }
 @keyframes fresh-in { from { background: color-mix(in srgb, var(--mark) 18%, transparent) } }
 .new-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mark); margin-right: 6px }
+
+/* reading panel */
+.article-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.reader { width: min(720px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line); border-top: 4px solid var(--mark); background: var(--bg); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .3) }
+.reader::backdrop { background: rgb(10 20 15 / .55) }
+.reader-body { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 24px }
+.reader-top { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.reader-x { background: none; border: 0; font-size: 28px; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 4px }
+.reader-x:hover { color: var(--ink) }
+.reader-img { margin: 0 }
+.reader-img img { width: 100%; max-height: 360px; object-fit: cover; display: block }
+.reader-img figcaption { font-size: 12px; color: var(--muted); margin-top: 4px }
+.reader-title { font-family: var(--f-head); font-size: 26px; line-height: 1.2; margin: 0 }
+.reader-sum { font-size: 18px; line-height: 1.55; margin: 0 }
+.reader-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.reader-outlet { display: grid; gap: 6px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px }
+.reader-outlet div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px }
+.reader-outlet dt { font-weight: 700; color: var(--muted) }
+.reader-outlet dd { margin: 0 }
+@media (max-width: 560px) { .reader-body { padding: 16px } .reader-title { font-size: 22px } .reader-outlet div { grid-template-columns: 1fr; gap: 0 } }

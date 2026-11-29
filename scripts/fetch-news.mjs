@@ -75,7 +75,7 @@ async function readFeed({ outlet, url }) {
   if (items.length === 0) throw new Error("no items in feed");
   return items.map((item) => {
     const title = plain(text(item.title));
-    const summary = plain(text(item.description ?? item.summary)).slice(0, 320);
+    const summary = plain(text(item.description ?? item.summary)).slice(0, 700);
     const published = new Date(text(item.pubDate || item["dc:date"] || item.published || item.updated));
     const link = decode(linkOf(item));
     return { id: createHash("sha1").update(link).digest("hex").slice(0, 12), title, summary, url: link, outlet, image: imageOf(item), published: isNaN(published) ? null : published.toISOString(), countries: countriesIn(`${title} ${summary}`) };
