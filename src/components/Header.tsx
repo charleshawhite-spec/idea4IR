@@ -9,6 +9,7 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "focus", key: "nav.focus" },
   { page: "sources", key: "nav.sources" },
   { page: "note", key: "nav.note" },
+  { page: "notebook", key: "nav.notebook" },
   { page: "about", key: "nav.about" },
 ];
 const THEMES: Theme[] = ["system", "light", "dark"];

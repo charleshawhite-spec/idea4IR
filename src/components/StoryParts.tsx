@@ -1,5 +1,6 @@
 import { outlet } from "../lib/outlets";
 import { Tr } from "./Tr";
+import { SaveClip } from "./SaveClip";
 import { leadImage } from "../lib/stories";
 import type { Article, Story } from "../types";
 import { LeanScale } from "./Lean";
@@ -27,7 +28,7 @@ export function ArticleRow({ a }: { a: Article }) {
   return (
     <li className="article">
       <a href={a.url} target="_blank" rel="noreferrer" className="article-title"><Tr text={a.title} /></a>
-      <span className="article-meta"><b>{o.name}</b> · {ago(a.published)} · <LeanScale lean={o.lean} /> · {hostOf(a.url)}</span>
+      <span className="article-meta"><b>{o.name}</b> · {ago(a.published)} · <LeanScale lean={o.lean} /> · {hostOf(a.url)} · <SaveClip clip={{ kind: "article", title: a.title, url: a.url, meta: `${o.name}, ${new Date(a.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}` }} /></span>
       {a.summary && <p className="article-sum"><Tr text={a.summary} /></p>}
     </li>
   );

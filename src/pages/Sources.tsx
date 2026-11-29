@@ -1,4 +1,5 @@
 import { LeanMix, LeanScale } from "../components/Lean";
+import { SaveClip } from "../components/SaveClip";
 import { CATALOGUE } from "../data/catalogue";
 import { READ_HOURLY, outlet, recommendFor } from "../lib/outlets";
 import { useT } from "../lib/i18n";
@@ -43,7 +44,7 @@ export function Sources() {
                   <td><LeanScale lean={o.lean} /></td>
                   <td>{o.ownership}</td>
                   <td><span className={`pill ${REL_CLASS[o.reliability]}`}>{o.reliability}</span></td>
-                  <td><button className={`btn small${followed.includes(o.id) ? "" : " ghost"}`} aria-pressed={followed.includes(o.id)} onClick={() => toggleFollow(o.id)}>{followed.includes(o.id) ? "Following" : "Follow"}</button></td>
+                  <td><button className={`btn small${followed.includes(o.id) ? "" : " ghost"}`} aria-pressed={followed.includes(o.id)} onClick={() => toggleFollow(o.id)}>{followed.includes(o.id) ? "Following" : "Follow"}</button><br /><SaveClip clip={{ kind: "source", title: o.name, url: o.url, meta: o.note }} /></td>
                 </tr>
               ))}
             </tbody>

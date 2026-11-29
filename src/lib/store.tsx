@@ -11,6 +11,24 @@ export interface Action {
   story: { title: string; url: string; country: string };
 }
 
+/** A notebook folder. "inbox" always exists and receives new clips. */
+export interface Folder {
+  id: string;
+  name: string;
+}
+/** Something kept in the notebook: the user's own note, or a saved article or source with an optional note. */
+export interface Clip {
+  id: string;
+  folder: string;
+  kind: "note" | "article" | "source";
+  title: string;
+  url: string | null;
+  meta: string; // outlet and date, or what a source covers
+  text: string; // the user's own words
+  added: string; // ISO date
+}
+export const INBOX = "inbox";
+
 export type Theme = "system" | "light" | "dark";
 export interface Delivery {
   digestTime: string; // "07:00"
@@ -24,6 +42,8 @@ interface AppState {
   read: string[]; // alert ids
   saved: string[]; // alert ids pinned to the daily note
   actions: Action[];
+  folders: Folder[];
+  clips: Clip[];
   theme: Theme;
   lang: Lang;
   delivery: Delivery;
@@ -32,7 +52,7 @@ interface AppState {
 
 const KEY = "ewb-state-v3";
 const EMPTY: AppState = {
-  profile: null, focus: [], followed: [], read: [], saved: [], actions: [],
+  profile: null, focus: [], followed: [], read: [], saved: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [],
   theme: "system", lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
 };
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -76,7 +96,7 @@ function useAppState() {
   return {
     ...state,
     start: (profile: Profile, drafts: FocusDraft[]) =>
-      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery }, drafts)),
+      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery, folders: s.folders, clips: s.clips, nextId: s.nextId }, drafts)),
     addFocus: (draft: FocusDraft) => setState((s) => withNewFocus(s, [draft])),
     updateFocus: (id: string, patch: Partial<FocusArea>) =>
       setState((s) => ({ ...s, focus: s.focus.map((f) => (f.id === id ? { ...f, ...patch } : f)) })),
@@ -88,6 +108,17 @@ function useAppState() {
       setState((s) => ({ ...s, actions: [...s.actions, { ...action, id: `a${s.nextId}`, done: false }], nextId: s.nextId + 1 })),
     toggleAction: (id: string) => setState((s) => ({ ...s, actions: s.actions.map((a) => (a.id === id ? { ...a, done: !a.done } : a)) })),
     removeAction: (id: string) => setState((s) => ({ ...s, actions: s.actions.filter((a) => a.id !== id) })),
+    addFolder: (name: string) => setState((s) => ({ ...s, folders: [...s.folders, { id: `d${s.nextId}`, name }], nextId: s.nextId + 1 })),
+    renameFolder: (id: string, name: string) => setState((s) => ({ ...s, folders: s.folders.map((f) => (f.id === id ? { ...f, name } : f)) })),
+    removeFolder: (id: string) => {
+      if (id === INBOX) throw new Error("The inbox cannot be removed");
+      setState((s) => ({ ...s, folders: s.folders.filter((f) => f.id !== id), clips: s.clips.filter((c) => c.folder !== id) }));
+    },
+    addClip: (clip: Omit<Clip, "id" | "added">) =>
+      setState((s) => ({ ...s, clips: [{ ...clip, id: `c${s.nextId}`, added: new Date().toISOString() }, ...s.clips], nextId: s.nextId + 1 })),
+    updateClip: (id: string, patch: Partial<Pick<Clip, "folder" | "title" | "text">>) =>
+      setState((s) => ({ ...s, clips: s.clips.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
+    removeClip: (id: string) => setState((s) => ({ ...s, clips: s.clips.filter((c) => c.id !== id) })),
     setTheme: (theme: Theme) => setState((s) => ({ ...s, theme })),
     setLang: (lang: Lang) => setState((s) => ({ ...s, lang })),
     setDelivery: (delivery: Delivery) => setState((s) => ({ ...s, delivery })),
