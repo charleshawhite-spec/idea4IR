@@ -88,15 +88,8 @@ export function StoryBalance({ story }: { story: Story }) {
   );
 }
 
-/** Gemini's summary of the story's linked articles, labelled as machine-written. */
+/** Gemini's summary of the story's linked articles (see How it works). */
 export function AiSummary({ story }: { story: Story }) {
   const found = useSummary(story);
-  if (!found) return null;
-  return (
-    <div className="ai-sum">
-      <span className="label">AI summary</span>
-      <p>{found.item.summary}</p>
-      <span className="hint">Written by Google Gemini ({found.model}) from the headlines and feed summaries of {found.item.read} linked articles only, {ago(found.item.generatedAt)}. It can be wrong: check the articles.</span>
-    </div>
-  );
+  return found ? <p className="ai-sum">{found.item.summary}</p> : null;
 }
