@@ -23,7 +23,7 @@ export function App() {
       {page === "home" ? (
         <Home />
       ) : (
-        <main className="inner page">
+        <main key={page} className="inner page">
           {page === "setup" && <Setup />}
           {page === "alerts" && <Alerts />}
           {page === "focus" && <Focus />}

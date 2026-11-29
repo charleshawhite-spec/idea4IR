@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { LANGS, useT, type Key, type Lang } from "../lib/i18n";
 import type { Page } from "../lib/route";
 import { useStore, type Theme } from "../lib/store";
@@ -23,11 +24,14 @@ export function Wordmark() {
 export function Header({ page }: { page: Page }) {
   const { profile, theme, lang, setTheme, setLang } = useStore();
   const t = useT();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [page]);
   return (
-    <header className="site-header">
+    <header className={`site-header${open ? " open" : ""}`}>
       <div className="inner bar">
         <Wordmark />
-        <nav aria-label="Main">
+        <button className="menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Menu"}</button>
+        <nav id="site-menu" aria-label="Main">
           {(profile ? NAV : NAV.filter((n) => n.page === "about")).map((n) => (
             <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
           ))}

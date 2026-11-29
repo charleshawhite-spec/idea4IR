@@ -250,7 +250,7 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
   .addsrc { grid-template-columns: minmax(0, 1fr) }
   .hero { padding-block: 40px 28px }
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; animation: none !important } }
 .plain { margin: 8px 0 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 75ch }
 .home > .inner, .home > figure { width: 100% }
 /* headlines */
@@ -310,3 +310,26 @@ th { font-size: 14px; color: var(--muted); font-weight: 700 }
 .actions li.done .grow { text-decoration: line-through; color: var(--muted) }
 .actions .due { color: var(--muted) }
 .actions .due.late { color: var(--mark); font-weight: 600 }
+
+/* page change: a short fade so navigation does not flash */
+.page, .home { animation: page-in .18s ease-out }
+@keyframes page-in { from { opacity: 0; transform: translateY(4px) } }
+
+/* mobile menu */
+.menu-btn { display: none; margin-inline-start: auto; background: transparent; border: 1px solid var(--ink); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; padding: 5px 12px; cursor: pointer }
+@media (max-width: 900px) {
+  .menu-btn { display: inline-block }
+  .site-header nav, .site-header .tools { display: none; flex-basis: 100% }
+  .site-header.open nav { display: flex; flex-direction: column; gap: 0 }
+  .site-header.open nav a { padding: 10px 0; border-bottom: 1px solid var(--line) }
+  .site-header.open nav a[aria-current="page"] { border-bottom: 1px solid var(--line); box-shadow: inset 3px 0 var(--mark); padding-inline-start: 10px }
+  .site-header.open .tools { display: flex; padding-bottom: 6px }
+}
+
+/* tables become stacked rows on phones */
+@media (max-width: 700px) {
+  table thead { display: none }
+  table, table tbody, table tr, table td { display: block; width: 100%; min-width: 0 }
+  table tr { padding: 12px 0; border-bottom: 1px solid var(--line) }
+  table td { border: 0 !important; padding: 2px 0 !important }
+}

@@ -58,6 +58,8 @@ function Brief({ ranked }: { ranked: Ranked[] }) {
   const select = (id: string) => {
     setSelectedId(id);
     markRead(id);
+    // On narrow screens the story opens below the list, so bring it into view.
+    if (window.matchMedia("(max-width: 900px)").matches) requestAnimationFrame(() => document.querySelector(".detail")?.scrollIntoView({ behavior: "smooth" }));
   };
 
   return (
