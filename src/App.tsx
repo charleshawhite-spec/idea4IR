@@ -6,7 +6,6 @@ import { About } from "./pages/About";
 import { Alerts } from "./pages/Alerts";
 import { Focus } from "./pages/Focus";
 import { Home } from "./pages/Home";
-import { Note } from "./pages/Note";
 import { Notebook } from "./pages/Notebook";
 import { Search } from "./pages/Search";
 import { Council } from "./pages/Council";
@@ -15,7 +14,7 @@ import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
 import { Sources } from "./pages/Sources";
 
-const NEEDS_PROFILE: Page[] = ["alerts", "focus", "sources", "note", "notebook", "settings"];
+const NEEDS_PROFILE: Page[] = ["alerts", "focus", "sources", "notebook", "settings"];
 
 export function App() {
   const route = useRoute();
@@ -32,7 +31,6 @@ export function App() {
           {page === "alerts" && <Alerts />}
           {page === "focus" && <Focus />}
           {page === "sources" && <Sources />}
-          {page === "note" && <Note />}
           {page === "notebook" && <Notebook />}
           {page === "search" && <Search />}
           {page === "council" && <Council />}

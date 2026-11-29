@@ -26,6 +26,7 @@ export interface Clip {
   meta: string; // outlet and date, or what a source covers
   text: string; // the user's own words
   added: string; // ISO date
+  pinned?: boolean; // shown first in its folder
 }
 export const INBOX = "inbox";
 
@@ -43,7 +44,6 @@ interface AppState {
   focus: FocusArea[];
   followed: string[]; // ids of outlets from data/outlets.ts
   read: string[]; // alert ids
-  saved: string[]; // alert ids pinned to the daily note
   actions: Action[];
   folders: Folder[];
   clips: Clip[];
@@ -55,7 +55,7 @@ interface AppState {
 
 const KEY = "ewb-state-v3";
 const EMPTY: AppState = {
-  profile: null, focus: [], followed: [], read: [], saved: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [],
+  profile: null, focus: [], followed: [], read: [], actions: [], folders: [{ id: INBOX, name: "Inbox" }], clips: [],
   theme: firstTheme(), lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
 };
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -106,7 +106,6 @@ function useAppState() {
       setState((s) => ({ ...s, focus: s.focus.map((f) => (f.id === id ? { ...f, ...patch } : f)) })),
     removeFocus: (id: string) => setState((s) => ({ ...s, focus: s.focus.filter((f) => f.id !== id) })),
     toggleFollow: (id: string) => setState((s) => ({ ...s, followed: toggle(s.followed, id) })),
-    toggleSaved: (id: string) => setState((s) => ({ ...s, saved: toggle(s.saved, id) })),
     markRead: (id: string) => setState((s) => (s.read.includes(id) ? s : { ...s, read: [...s.read, id] })),
     addAction: (action: Omit<Action, "id" | "done">) =>
       setState((s) => ({ ...s, actions: [...s.actions, { ...action, id: `a${s.nextId}`, done: false }], nextId: s.nextId + 1 })),
@@ -120,7 +119,7 @@ function useAppState() {
     },
     addClip: (clip: Omit<Clip, "id" | "added">) =>
       setState((s) => ({ ...s, clips: [{ ...clip, id: `c${s.nextId}`, added: new Date().toISOString() }, ...s.clips], nextId: s.nextId + 1 })),
-    updateClip: (id: string, patch: Partial<Pick<Clip, "folder" | "title" | "text">>) =>
+    updateClip: (id: string, patch: Partial<Pick<Clip, "folder" | "title" | "text" | "pinned">>) =>
       setState((s) => ({ ...s, clips: s.clips.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
     removeClip: (id: string) => setState((s) => ({ ...s, clips: s.clips.filter((c) => c.id !== id) })),
     setTheme: (theme: Theme) => setState((s) => ({ ...s, theme })),

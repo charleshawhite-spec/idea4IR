@@ -1,28 +1,41 @@
 import { useState } from "react";
+import { ActionList } from "../components/Actions";
 import { downloadText, downloadWord } from "../lib/exportFolder";
 import { INBOX, useStore, type Clip, type Folder } from "../lib/store";
 
 const KIND_LABEL: Record<Clip["kind"], string> = { note: "Note", article: "Article", source: "Source" };
 const DRAG_TYPE = "text/x-clip-id";
+const TASKS = "tasks"; // the next-steps view in the folder column
 
 export function Notebook() {
-  const { folders, clips, addFolder, addClip } = useStore();
-  const [openId, setOpenId] = useState(INBOX);
+  const { folders, clips, actions, addFolder, addClip } = useStore();
+  const [openId, setOpenId] = useState<string>(INBOX);
   const [newName, setNewName] = useState("");
+  const [query, setQuery] = useState("");
   const folder = folders.find((f) => f.id === openId) ?? folders[0]!;
-  const inFolder = clips.filter((c) => c.folder === folder.id);
+  const byPin = (a: Clip, b: Clip) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+  const inFolder = clips.filter((c) => c.folder === folder.id).sort(byPin);
+  const q = query.trim().toLowerCase();
+  const found = q ? clips.filter((c) => `${c.title} ${c.text} ${c.meta}`.toLowerCase().includes(q)).sort(byPin) : [];
+  const openSteps = actions.filter((a) => !a.done).length;
 
   return (
     <div className="stack">
       <div className="page-head">
         <h1>Notebook</h1>
-        <p className="hint">Keep notes on what you want to follow up, and file the articles and sources you saved. Drag an item onto a folder to move it. Saved in this browser only.</p>
+        <p className="hint">Notes, saved articles and sources, and your next steps. Drag an item onto a folder to move it, pin what matters, and download a folder for Word. Saved in this browser only.</p>
       </div>
       <div className="notebook">
         <aside className="folders" aria-label="Folders">
+          <input id="nb-search" type="search" aria-label="Search the notebook" placeholder="Search the notebook" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <ul>
+            <li className={openId === TASKS && !q ? "open" : ""}>
+              <button aria-current={openId === TASKS && !q ? "true" : undefined} onClick={() => { setOpenId(TASKS); setQuery(""); }}><span>Next steps</span><span className="mono">{openSteps}</span></button>
+            </li>
+          </ul>
           <ul>
             {folders.map((f) => (
-              <FolderRow key={f.id} f={f} count={clips.filter((c) => c.folder === f.id).length} open={f.id === folder.id} onOpen={() => setOpenId(f.id)} />
+              <FolderRow key={f.id} f={f} count={clips.filter((c) => c.folder === f.id).length} open={!q && openId !== TASKS && f.id === folder.id} onOpen={() => { setOpenId(f.id); setQuery(""); }} />
             ))}
           </ul>
           <form className="row" onSubmit={(e) => { e.preventDefault(); const v = newName.trim(); if (v) { addFolder(v); setNewName(""); } }}>
@@ -30,7 +43,19 @@ export function Notebook() {
             <button className="btn ghost small" type="submit">Add</button>
           </form>
         </aside>
-        <section className="folder-view">
+        {q ? (
+          <section className="folder-view">
+            <h2>{found.length === 0 ? `Nothing matches “${query.trim()}”` : `${found.length} ${found.length === 1 ? "item matches" : "items match"} “${query.trim()}”`}</h2>
+            <ul className="clips">{found.map((c) => <ClipRow key={c.id} c={c} folders={folders} showFolder />)}</ul>
+          </section>
+        ) : openId === TASKS ? (
+          <section className="folder-view">
+            <h2>Next steps</h2>
+            <p className="hint">Steps you added on stories, soonest deadline first. Add new ones from “Your next steps” on any story.</p>
+            {actions.length === 0 ? <p className="hint">No next steps yet.</p> : <ActionList actions={actions} showStory />}
+          </section>
+        ) : (
+          <section className="folder-view">
           <FolderHead f={folder} onRemoved={() => setOpenId(INBOX)} />
           <div className="row">
             <button className="btn small" onClick={() => addClip({ folder: folder.id, kind: "note", title: "", url: null, meta: "", text: "" })}>New note</button>
@@ -42,6 +67,7 @@ export function Notebook() {
           {inFolder.length === 0 && <p className="hint">{folder.id === INBOX ? "Nothing here yet. Use “Save to notebook” on any article or source, or write a note." : "Empty. Drag items here from another folder, or write a note."}</p>}
           <ul className="clips">{inFolder.map((c) => <ClipRow key={c.id} c={c} folders={folders} />)}</ul>
         </section>
+        )}
       </div>
     </div>
   );
@@ -76,10 +102,10 @@ function FolderHead({ f, onRemoved }: { f: Folder; onRemoved: () => void }) {
   );
 }
 
-function ClipRow({ c, folders }: { c: Clip; folders: Folder[] }) {
+function ClipRow({ c, folders, showFolder = false }: { c: Clip; folders: Folder[]; showFolder?: boolean }) {
   const { updateClip, removeClip } = useStore();
   return (
-    <li className="clip" draggable onDragStart={(e) => { e.dataTransfer.setData(DRAG_TYPE, c.id); e.dataTransfer.effectAllowed = "move"; }}>
+    <li className={`clip${c.pinned ? " pinned" : ""}`} draggable onDragStart={(e) => { e.dataTransfer.setData(DRAG_TYPE, c.id); e.dataTransfer.effectAllowed = "move"; }}>
       <div className="clip-top">
         <span className="clip-kind">{KIND_LABEL[c.kind]}</span>
         {c.kind === "note"
@@ -88,10 +114,11 @@ function ClipRow({ c, folders }: { c: Clip; folders: Folder[] }) {
         <select aria-label="Move to folder" value={c.folder} onChange={(e) => updateClip(c.id, { folder: e.target.value })}>
           {folders.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
         </select>
+        <button className="linkbtn" aria-pressed={Boolean(c.pinned)} onClick={() => updateClip(c.id, { pinned: !c.pinned })}>{c.pinned ? "Unpin" : "Pin"}</button>
         <button className="linkbtn" onClick={() => removeClip(c.id)}>Remove</button>
       </div>
       <textarea aria-label="Your note" rows={c.kind === "note" ? 4 : 2} placeholder={c.kind === "note" ? "What do you want to read about or follow up?" : "Why you saved this (optional)"} value={c.text} onChange={(e) => updateClip(c.id, { text: e.target.value })} />
-      <span className="hint">Added {new Date(c.added).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short" })}</span>
+      <span className="hint">{c.pinned && "Pinned · "}{showFolder && `${folders.find((f) => f.id === c.folder)?.name ?? ""} · `}Added {new Date(c.added).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short" })}</span>
     </li>
   );
 }

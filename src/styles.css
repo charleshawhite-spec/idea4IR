@@ -474,3 +474,6 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .quotes th.num { text-align: end }
 .quotes th:nth-child(4), .quotes td.sparkcell { padding-inline-start: 24px }
 @media (max-width: 700px) { .quotes.fixed { table-layout: auto } .sparkcell { display: none !important } }
+.folders > input { width: 100% }
+.folders ul + ul { border-top: 2px solid var(--line) }
+.clip.pinned { box-shadow: inset 3px 0 var(--mark); padding-inline-start: 12px }

@@ -8,7 +8,6 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "alerts", key: "nav.alerts" },
   { page: "focus", key: "nav.focus" },
   { page: "sources", key: "nav.sources" },
-  { page: "note", key: "nav.note" },
   { page: "notebook", key: "nav.notebook" },
   { page: "markets", key: "nav.markets" },
   { page: "council", key: "nav.council" },

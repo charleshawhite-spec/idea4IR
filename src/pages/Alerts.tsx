@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SaveClip } from "../components/SaveClip";
 import { EconomyLine } from "../components/EconomyLine";
 import { Tr } from "../components/Tr";
 import { Composer } from "../components/Composer";
@@ -123,8 +124,7 @@ function StoryRow({ r, selected, onSelect, unread, dim = false }: { r: Ranked; s
 
 function Detail({ story: s }: { story: Story }) {
   const t = useT();
-  const { focus, saved, toggleSaved } = useStore();
-  const isSaved = saved.includes(s.id);
+  const { focus } = useStore();
   const matched = matchingFocus(s, focus);
   return (
     <article className="detail" aria-live="polite">
@@ -132,7 +132,7 @@ function Detail({ story: s }: { story: Story }) {
         <div className="meta"><Coverage story={s} /><span>{s.country.name}{s.topic ? ` · ${s.topic}` : ""} · {ago(latest(s))}</span></div>
         <h2><a href={s.articles[0]!.url} target="_blank" rel="noreferrer" className="plain-link"><Tr text={s.articles[0]!.title} /></a></h2>
         <StoryImage story={s} size="large" />
-        <div className="row"><button className={`btn small${isSaved ? "" : " ghost"}`} aria-pressed={isSaved} onClick={() => toggleSaved(s.id)}>{isSaved ? t("detail.unsave") : t("detail.save")}</button></div>
+        <div className="row"><SaveClip clip={{ kind: "article", title: s.articles[0]!.title, url: s.articles[0]!.url, meta: `${s.country.name} · reported by ${s.outlets.map((o) => o.name).join(", ")}` }} /></div>
       </div>
 
       <section className="blk">
