@@ -167,6 +167,10 @@ export const OUTLETS: Outlet[] = [
   { id: "venezuelanalysis", name: "Venezuelanalysis", url: "https://venezuelanalysis.com", lean: "Left", ownership: "Private", reliability: "Mixed", covers: c("VE"), note: "Sympathetic to Venezuela's government" },
   { id: "latinamericareports", name: "Latin America Reports", url: "https://latinamericareports.com", lean: "Centre", ownership: "Private", reliability: "Mixed", covers: "Americas", note: "English-language news on Latin America" },
   { id: "kaieteur", name: "Kaieteur News", url: "https://www.kaieteurnewsonline.com", lean: "Centre", ownership: "Private", reliability: "Mixed", covers: c("GY"), note: "Guyanese daily" },
+  // Added November 2026: state media, for the state-media comparison
+  { id: "sputnik", name: "Sputnik", url: "https://sputnikglobe.com", lean: "State-aligned", ownership: "State-controlled", reliability: "Low", covers: "global", note: "Russian state news agency; useful only for Moscow's position" },
+  { id: "irna", name: "IRNA", url: "https://en.irna.ir", lean: "State-aligned", ownership: "State-controlled", reliability: "Low", covers: c("IR"), note: "Iran's official news agency" },
+  { id: "mehr", name: "Mehr News", url: "https://en.mehrnews.com", lean: "State-aligned", ownership: "State-controlled", reliability: "Low", covers: c("IR"), note: "Iranian semi-official agency, owned by the Islamic Development Organization" },
 ];
 
 export const LEANS = ["Left", "Centre-left", "Centre", "Centre-right", "Right", "State-aligned"] as const;

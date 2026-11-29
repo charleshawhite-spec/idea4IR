@@ -614,5 +614,21 @@
   {
     "outlet": "mercopress",
     "url": "https://en.mercopress.com/rss/latin-america"
+  },
+  {
+    "outlet": "rt",
+    "url": "https://www.rt.com/rss/news/"
+  },
+  {
+    "outlet": "sputnik",
+    "url": "https://sputnikglobe.com/export/rss2/archive/index.xml"
+  },
+  {
+    "outlet": "irna",
+    "url": "https://en.irna.ir/rss"
+  },
+  {
+    "outlet": "mehr",
+    "url": "https://en.mehrnews.com/rss"
   }
 ]

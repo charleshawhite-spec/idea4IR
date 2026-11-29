@@ -630,3 +630,11 @@ h1 { font-size: clamp(28px, 3vw, 34px); line-height: 1.1 }
 .dateline { color: var(--mast-muted); border-bottom: 0 }
 .dateline .inner { padding-block: 0 8px }
 .site-header .bar { min-height: 60px }
+.narratives { list-style: none; margin: 0; padding: 0 }
+.narratives > li { display: flex; flex-direction: column; gap: 6px; padding-block: 14px; border-bottom: 1px solid var(--line) }
+.narr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px }
+@media (max-width: 760px) { .narr-grid { grid-template-columns: 1fr; gap: 10px } }
+.narr-state { border-left: 3px solid var(--unv); padding-left: 12px; display: flex; flex-direction: column; gap: 10px }
+.narr-others { border-left: 3px solid var(--line); padding-left: 12px; display: flex; flex-direction: column; gap: 10px }
+.narr-item { display: flex; flex-direction: column; gap: 2px }
+.own-word { font-weight: 800; background: color-mix(in srgb, var(--unv) 14%, transparent) }

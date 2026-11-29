@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { LeanMix } from "../components/Lean";
+import { StateMediaCompare } from "../components/StateMedia";
 import { Headline } from "../components/StoryParts";
 import { ago } from "../components/ui";
 import { COUNTRIES } from "../data/countries";
@@ -26,7 +27,7 @@ export function Balance() {
     <div className="stack">
       <div className="page-head">
         <h1>Balance</h1>
-        <p className="hint">Which stories only one side is covering, and how balanced your own reading is. Lean labels are this site's rough estimates for each outlet; see Sources.</p>
+        <p className="hint">Stories only one side is covering, how state media tell the news, and how balanced your own reading is. Lean labels are this site's rough estimates for each outlet; see Sources.</p>
       </div>
       <section className="council">
         <h2>Blindspots</h2>
@@ -54,6 +55,7 @@ export function Balance() {
           </div>
         )}
       </section>
+      {news.status === "ready" && <StateMediaCompare stories={stories} />}
       <MyReading />
     </div>
   );

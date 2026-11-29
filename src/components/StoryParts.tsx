@@ -29,7 +29,7 @@ export function Coverage({ story }: { story: Story }) {
 }
 
 /** An article's headline. A plain click opens the reading panel; ctrl/cmd-click or middle-click opens the outlet's page. */
-export function Headline({ a, className }: { a: Article; className: string }) {
+export function Headline({ a, className, children }: { a: Article; className: string; children?: React.ReactNode }) {
   const [reading, setReading] = useState(false);
   const open = (e: React.MouseEvent) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
@@ -38,7 +38,7 @@ export function Headline({ a, className }: { a: Article; className: string }) {
   };
   return (
     <>
-      <a href={a.url} target="_blank" rel="noreferrer" className={className} onClick={open}><Tr text={a.title} /></a>
+      <a href={a.url} target="_blank" rel="noreferrer" className={className} onClick={open}>{children ?? <Tr text={a.title} />}</a>
       {reading && <Reader a={a} onClose={() => setReading(false)} />}
     </>
   );
