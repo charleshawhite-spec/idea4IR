@@ -160,7 +160,7 @@ function Detail({ story: s }: { story: Story }) {
         )}
       </section>
 
-      <EconomyLine code={s.country.code} name={s.country.name} />
+      <EconomyLine story={s} />
 
       <section className="blk">
         <h3>Your next steps</h3>

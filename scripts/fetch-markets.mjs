@@ -31,7 +31,15 @@ async function quote(i) {
   if (points.length < 2) throw new Error(`too few prices for ${i.symbol}`);
   const [t, last] = points.at(-1);
   const prev = points.at(-2)[1];
-  return { ...i, price: last, change: ((last - prev) / prev) * 100, currency: r.meta.currency ?? null, time: new Date(t * 1000).toISOString(), closes: points.map(([, c]) => Number(c.toPrecision(6))) };
+  const base = { ...i, price: last, change: ((last - prev) / prev) * 100, currency: r.meta.currency ?? null, time: new Date(t * 1000).toISOString(), closes: points.map(([, c]) => Number(c.toPrecision(6))) };
+  return i.country ? { ...base, hourly: await hourly(i) } : base;
+}
+// Hourly prices of the last five trading days for country instruments, so a story page can show the move since it broke.
+async function hourly(i) {
+  const data = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(i.symbol)}?range=5d&interval=60m`);
+  const r = data.chart?.result?.[0];
+  if (!r?.timestamp) throw new Error(`no hourly chart for ${i.symbol}`);
+  return r.timestamp.map((t, k) => [t, r.indicators.quote[0].close[k]]).filter(([, c]) => c !== null).map(([t, c]) => [t, Number(c.toPrecision(6))]);
 }
 const settled = await Promise.allSettled(INSTRUMENTS.map(quote));
 const failed = settled.map((s, k) => (s.status === "rejected" ? `${INSTRUMENTS[k].symbol}: ${s.reason.message}` : null)).filter(Boolean);

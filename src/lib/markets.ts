@@ -10,6 +10,7 @@ export interface Quote {
   currency: string | null;
   time: string; // ISO, last price
   closes: number[]; // daily closes over the last month
+  hourly?: [number, number][]; // [unix seconds, close] over the last five trading days; country instruments only
 }
 export interface Figure {
   value: number;

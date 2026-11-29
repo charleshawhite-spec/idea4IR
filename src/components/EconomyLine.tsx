@@ -1,7 +1,10 @@
 import { fmtChange, fmtFigure, useMarkets } from "../lib/markets";
+import type { Story } from "../types";
+import { MarketMoves } from "./MarketMoves";
 
 /** The story country's economy at a glance: World Bank figures, OECD bond yield (via FRED) and its stock index. */
-export function EconomyLine({ code, name }: { code: string; name: string }) {
+export function EconomyLine({ story }: { story: Story }) {
+  const { code, name } = story.country;
   const markets = useMarkets();
   if (markets.status !== "ready") return null;
   const e = markets.file.economy[code];
@@ -18,6 +21,7 @@ export function EconomyLine({ code, name }: { code: string; name: string }) {
         {e?.debt && <span>Government debt <b>{fmtFigure(e.debt)}</b> of GDP</span>}
         {index && <span>{index.name} <b className={index.change >= 0 ? "up" : "down"}>{fmtChange(index.change)}</b></span>}
       </p>
+      <MarketMoves story={story} />
       <a href="#markets" className="hint">All markets and public finances</a>
     </section>
   );
