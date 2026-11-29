@@ -1,15 +1,31 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import type { Lang } from "./i18n";
 import type { FocusArea, FocusDraft, Profile } from "../types";
+
+export type Theme = "system" | "light" | "dark";
+export interface Delivery {
+  digestTime: string; // "07:00"
+  instant: "priority" | "all" | "off";
+}
 
 interface AppState {
   profile: Profile | null;
   focus: FocusArea[];
   followed: string[]; // ids of outlets from data/outlets.ts
+  read: string[]; // alert ids
+  saved: string[]; // alert ids pinned to the daily note
+  theme: Theme;
+  lang: Lang;
+  delivery: Delivery;
   nextId: number;
 }
 
-const KEY = "ewb-state-v2";
-const EMPTY: AppState = { profile: null, focus: [], followed: [], nextId: 1 };
+const KEY = "ewb-state-v3";
+const EMPTY: AppState = {
+  profile: null, focus: [], followed: [], read: [], saved: [],
+  theme: "system", lang: "en", delivery: { digestTime: "07:00", instant: "priority" }, nextId: 1,
+};
+const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
 // Browser storage can be unavailable (private windows, sandboxed previews). Then the app simply starts empty.
 function load(): AppState {
@@ -31,6 +47,15 @@ function save(state: AppState) {
 function useAppState() {
   const [state, setState] = useState<AppState>(load);
   useEffect(() => save(state), [state]);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (state.theme === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", state.theme);
+  }, [state.theme]);
+  useEffect(() => {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  }, [state.lang]);
 
   const withNewFocus = (s: AppState, drafts: FocusDraft[]): AppState => ({
     ...s,
@@ -40,13 +65,18 @@ function useAppState() {
 
   return {
     ...state,
-    start: (profile: Profile, drafts: FocusDraft[]) => setState(withNewFocus({ ...EMPTY, profile }, drafts)),
+    start: (profile: Profile, drafts: FocusDraft[]) =>
+      setState((s) => withNewFocus({ ...EMPTY, profile, theme: s.theme, lang: s.lang, delivery: s.delivery }, drafts)),
     addFocus: (draft: FocusDraft) => setState((s) => withNewFocus(s, [draft])),
     updateFocus: (id: string, patch: Partial<FocusArea>) =>
       setState((s) => ({ ...s, focus: s.focus.map((f) => (f.id === id ? { ...f, ...patch } : f)) })),
     removeFocus: (id: string) => setState((s) => ({ ...s, focus: s.focus.filter((f) => f.id !== id) })),
-    toggleFollow: (id: string) =>
-      setState((s) => ({ ...s, followed: s.followed.includes(id) ? s.followed.filter((x) => x !== id) : [...s.followed, id] })),
+    toggleFollow: (id: string) => setState((s) => ({ ...s, followed: toggle(s.followed, id) })),
+    toggleSaved: (id: string) => setState((s) => ({ ...s, saved: toggle(s.saved, id) })),
+    markRead: (id: string) => setState((s) => (s.read.includes(id) ? s : { ...s, read: [...s.read, id] })),
+    setTheme: (theme: Theme) => setState((s) => ({ ...s, theme })),
+    setLang: (lang: Lang) => setState((s) => ({ ...s, lang })),
+    setDelivery: (delivery: Delivery) => setState((s) => ({ ...s, delivery })),
   };
 }
 

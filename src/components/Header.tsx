@@ -1,52 +1,53 @@
+import { LANGS, useT, type Key, type Lang } from "../lib/i18n";
 import type { Page } from "../lib/route";
-import { useStore } from "../lib/store";
-import { KIND_LABEL } from "./ui";
+import { useStore, type Theme } from "../lib/store";
 
-const NAV: { page: Page; label: string }[] = [
-  { page: "alerts", label: "Alerts" },
-  { page: "focus", label: "Focus areas" },
-  { page: "sources", label: "Sources" },
-  { page: "note", label: "Daily note" },
-  { page: "about", label: "How it works" },
+const NAV: { page: Page; key: Key }[] = [
+  { page: "alerts", key: "nav.alerts" },
+  { page: "focus", key: "nav.focus" },
+  { page: "sources", key: "nav.sources" },
+  { page: "note", key: "nav.note" },
+  { page: "about", key: "nav.about" },
 ];
+const THEMES: Theme[] = ["system", "light", "dark"];
 
-export function Logo() {
+export function Wordmark() {
   return (
-    <svg className="logo" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" strokeWidth="2.5" opacity=".55" />
-      <circle cx="16" cy="16" r="2.6" fill="var(--signal)" />
-    </svg>
+    <a href="#home" className="brand">
+      <svg className="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17 L10 3 L18 17 Z" fill="none" stroke="currentColor" strokeWidth="2" /><rect x="9" y="8" width="2" height="5" fill="currentColor" /><rect x="9" y="14" width="2" height="2" fill="currentColor" /></svg>
+      Early Warning Brief
+    </a>
   );
 }
 
 export function Header({ page }: { page: Page }) {
-  const { profile } = useStore();
+  const { profile, theme, lang, setTheme, setLang } = useStore();
+  const t = useT();
   return (
-    <header>
-      <div className="topbar">
-        <div className="inner">
-          <a href="#home" className="brand"><Logo />Early Warning Brief</a>
-          <nav aria-label="Main">
-            {(profile ? NAV : NAV.filter((n) => n.page === "about")).map((n) => (
-              <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{n.label}</a>
-            ))}
-          </nav>
+    <header className="site-header">
+      <div className="inner bar">
+        <Wordmark />
+        <nav aria-label="Main">
+          {(profile ? NAV : NAV.filter((n) => n.page === "about")).map((n) => (
+            <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
+          ))}
+        </nav>
+        <div className="tools">
+          <label className="sr" htmlFor="lang">{t("head.language")}</label>
+          <select id="lang" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+            {Object.entries(LANGS).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+          </select>
+          <div className="seg-toggle" role="group" aria-label={t("head.theme")}>
+            {THEMES.map((th) => <button key={th} aria-pressed={theme === th} onClick={() => setTheme(th)}>{t(`theme.${th}`)}</button>)}
+          </div>
           {profile ? (
-            <a href="#setup" className="who" title="Change who you are">
-              <span className="avatar" aria-hidden="true">{profile.name.charAt(0)}</span>
-              <span>{profile.name}<small>{KIND_LABEL[profile.kind]}</small></span>
-            </a>
+            <a href="#settings" className="who" aria-current={page === "settings" ? "page" : undefined}>{profile.name}</a>
           ) : (
-            <a href="#setup" className="btn small">Get started</a>
+            <a href="#setup" className="btn small">{t("head.start")}</a>
           )}
         </div>
       </div>
-      <div className="notice">
-        <div className="inner">
-          <b>Prototype.</b> Countries, organisations and sources are real. Alerts are sample scenarios written to show the format, not real events.
-        </div>
-      </div>
+      <p className="notice"><span className="inner">{t("notice")}</span></p>
     </header>
   );
 }

@@ -31,7 +31,8 @@ npm run preview    # serves dist/ locally
 | `#focus` | Edit focus areas: name, your words, keywords, countries, priority, on/off, your own sources |
 | `#sources` | Recommended outlets for your watchlist with lean, ownership and reliability, your news-mix bar, records and data, and sources you added |
 | `#note` | Daily note of matching alerts, copyable as text |
-| `#about` | How it works, and what is real versus simulated |
+| `#about` | How it works, ideas taken from other tools, and what is real versus simulated |
+| `#settings` | Profile, theme (system, light, dark), language, delivery preferences |
 
 ## Project structure
 
@@ -51,6 +52,8 @@ src/
     draft.ts             plain words -> focus area (simulated, keyword matching)
     countries.ts         country lookups
     route.ts             #hash routing
+    i18n.ts              interface text in Arabic, Chinese, English, French, Russian and Spanish
+    outlets.ts           outlet recommendations for a watchlist
     useAlerts.ts         ranked alerts for the current profile
   components/            header, footer, badges, country picker, plain-words box
   pages/                 one file per page
@@ -65,12 +68,18 @@ scripts/gen-countries.mjs  regenerates src/data/countries.ts
 - **Outlet lean:** a rough estimate made for this prototype, not a verified rating and not taken from any rating service. Ownership is public information. A real version should license ratings or publish its own method.
 - **State:** profile and focus areas live in the browser's localStorage. No backend, no accounts.
 
+## Languages
+
+Menus, headings and the home page are translated into the six official UN languages, with right-to-left layout for Arabic. The translations were drafted by Claude and need review by native speakers. Alert text and sample data are English only.
+
 ## What is simulated
 
 - All alerts and their evidence items.
 - Turning your own words into a focus area (`src/lib/draft.ts`) uses keyword and country matching. A real version would use a language model.
 - Relevance ranking is keyword matching on alert text and related terms. When a focus area names countries, matching sample alerts are also placed on those countries.
 - Nothing is fetched, translated or analysed. Sources you add are stored but not read.
+- Delivery settings (digest time, instant alerts) are saved but nothing is sent.
+- The home page screenshot is of this app showing sample alerts.
 
 ## Next steps
 

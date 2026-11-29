@@ -15,6 +15,15 @@ export function About() {
           {STEPS.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
         </ol>
       </section>
+      <section>
+        <h2 className="h2">Ideas taken from other tools</h2>
+        <ul className="plain">
+          <li><b>Lean bar and blind spots</b>, as on news-comparison sites such as Ground News: see how the outlets you follow lean and what you are missing.</li>
+          <li><b>Digest time and instant-alert threshold</b>, as in alerting services such as Dataminr: choose what interrupts you and what waits for the morning.</li>
+          <li><b>Unread markers and saving items for the note</b>, as in newsroom alert desks: work through the brief like an inbox.</li>
+          <li><b>Claims checked against independent sources</b>, as in verified-incident services such as Factal.</li>
+        </ul>
+      </section>
       <section className="cols">
         <div>
           <h2 className="h2">Real in this prototype</h2>

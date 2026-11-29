@@ -4,6 +4,7 @@ import { suggestionsFor } from "../data/focusSuggestions";
 import { country } from "../lib/countries";
 import { focusScore } from "../lib/relevance";
 import { useRankedAlerts } from "../lib/useAlerts";
+import { useT } from "../lib/i18n";
 import { useProfile, useStore } from "../lib/store";
 import type { FocusArea, Priority, SourceType, UserSource } from "../types";
 
@@ -11,6 +12,7 @@ const SOURCE_TYPES: SourceType[] = ["Official", "Press", "UN record", "Research"
 
 export function Focus() {
   const profile = useProfile();
+  const t = useT();
   const { focus, addFocus } = useStore();
   const names = new Set(focus.map((f) => f.name));
   const unused = suggestionsFor(profile).filter((s) => !names.has(s.name));
@@ -18,7 +20,7 @@ export function Focus() {
   return (
     <div className="stack">
       <div className="page-head">
-        <h1>Focus areas</h1>
+        <h1>{t("focus.title")}</h1>
         <p className="hint">What you want to hear about. Alerts are ranked against these.</p>
       </div>
       <Composer example="For example: anything about port closures or customs delays" />

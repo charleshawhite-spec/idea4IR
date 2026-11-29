@@ -1,12 +1,14 @@
 import { LeanMix, LeanScale } from "../components/Lean";
 import { CATALOGUE } from "../data/catalogue";
 import { outlet, recommendFor } from "../lib/outlets";
+import { useT } from "../lib/i18n";
 import { useProfile, useStore } from "../lib/store";
 
 const REL_CLASS = { High: "p-pos", Mixed: "p-med", Low: "p-high" } as const;
 
 export function Sources() {
   const profile = useProfile();
+  const t = useT();
   const { focus, followed, toggleFollow } = useStore();
   const recs = recommendFor(profile.watch);
   const own = focus.flatMap((f) => f.sources.map((s) => ({ ...s, focus: f.name })));
@@ -14,7 +16,7 @@ export function Sources() {
   return (
     <div className="stack">
       <div className="page-head">
-        <h1>Sources</h1>
+        <h1>{t("sources.title")}</h1>
         <p className="hint">Follow news outlets for your watchlist and see how your mix leans. In this prototype nothing is fetched yet.</p>
       </div>
 
