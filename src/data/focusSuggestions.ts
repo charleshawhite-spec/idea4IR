@@ -24,6 +24,13 @@ const BY_KIND: Record<ActorKind, (sector: string) => Suggestion[]> = {
     { name: "Elections in member states", need: "Election timetable changes in member states.", keywords: ["election", "timetable"] },
     { name: "Sanctions and trade measures", need: "Export controls, sanctions or tariffs between member states and others.", keywords: ["sanctions", "export control", "tariff"] },
   ],
+  observer: () => [
+    { name: "Elections", need: "Elections, referendums and changes to election dates anywhere.", keywords: ["election", "vote", "referendum", "ballot"] },
+    { name: "Conflict and security", need: "Fighting, attacks, ceasefires and military moves.", keywords: ["attack", "ceasefire", "military", "troops", "missile"] },
+    { name: "Protests and unrest", need: "Protests, strikes and unrest.", keywords: ["protest", "strike", "unrest", "clashes"] },
+    { name: "Diplomacy and the UN", need: "Summits, talks, UN votes and resolutions.", keywords: ["summit", "talks", "united nations", "resolution", "security council"] },
+    { name: "Humanitarian crises", need: "Disasters, displacement, famine and aid access.", keywords: ["humanitarian", "refugee", "famine", "flood", "earthquake", "aid"] },
+  ],
   mnc: (sector) => [
     { name: "Regulation and licensing", need: `New rules for foreign companies in ${sector.toLowerCase()}: licences, data rules, local ownership.`, keywords: ["regulation", "licence", "data localisation", "foreign companies"], priority: "high" },
     { name: "Sanctions and export controls", need: "Export controls or sanctions affecting the countries we trade with.", keywords: ["sanctions", "export control", "dual-use"], priority: "high" },

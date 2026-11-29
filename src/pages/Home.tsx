@@ -6,6 +6,8 @@ import { COUNTRIES } from "../data/countries";
 import { useT, type Key } from "../lib/i18n";
 import { useNews } from "../lib/news";
 import { buildStories, latest } from "../lib/stories";
+import { OBSERVER } from "../data/actors";
+import { go } from "../lib/route";
 import { useStore } from "../lib/store";
 import type { Article, Story } from "../types";
 
@@ -33,7 +35,11 @@ function topStories(articles: Article[], n: number): Story[] {
 }
 
 export function Home() {
-  const { profile } = useStore();
+  const { profile, start } = useStore();
+  const observe = () => {
+    start(OBSERVER, []);
+    go("alerts");
+  };
   const t = useT();
   const news = useNews();
   const top = useMemo(() => (news.status === "ready" ? topStories(news.news.articles, 7) : []), [news]);
@@ -47,7 +53,7 @@ export function Home() {
           <p className="lede">{t("home.lede")}</p>
           <div className="row">
             <a className="btn large" href="#setup">{t("home.cta")}</a>
-            {profile && <a className="textlink" href="#alerts">{t("home.open")} →</a>}
+            {profile ? <a className="textlink" href="#alerts">{t("home.open")} →</a> : <button className="linkbtn" onClick={observe}>{t("home.observe")} →</button>}
           </div>
         </div>
         {news.status === "ready" && (

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CountrySelect } from "../components/CountrySelect";
-import { ACTOR_KINDS, IGOS, MNC_SECTORS, NGO_SECTORS } from "../data/actors";
+import { ACTOR_KINDS, IGOS, MNC_SECTORS, NGO_SECTORS, OBSERVER } from "../data/actors";
 import { COUNTRIES } from "../data/countries";
 import { suggestionsFor } from "../data/focusSuggestions";
 import { country, subregionOf } from "../lib/countries";
@@ -23,13 +23,14 @@ export function Setup() {
 
   const chooseKind = (k: ActorKind) => {
     setKind(k);
-    setName("");
-    setSector(k === "country" ? "Foreign ministry" : k === "igo" ? "Intergovernmental organisation" : "");
+    setName(k === "observer" ? OBSERVER.name : "");
+    setSector(k === "country" ? "Foreign ministry" : k === "igo" ? "Intergovernmental organisation" : k === "observer" ? OBSERVER.sector : "");
     setHomeCode("");
     setIgo("");
-    setWatch([]);
+    setWatch(k === "observer" ? OBSERVER.watch : []);
     setPicked(new Set());
   };
+  const observer = kind === "observer";
   const chooseHome = (code: string) => {
     setHomeCode(code);
     if (kind === "country") {
@@ -46,7 +47,8 @@ export function Setup() {
 
   const detailsDone = kind !== null && name.trim() !== "" && sector !== "" && (kind !== "mnc" || homeCode !== "");
   const suggestions = kind && detailsDone ? suggestionsFor({ kind, sector }) : [];
-  const ready = detailsDone && watch.length > 0 && picked.size > 0;
+  // Observers need no focus areas: their brief is ranked by how widely each story was reported.
+  const ready = detailsDone && watch.length > 0 && (observer || picked.size > 0);
 
   const finish = () => {
     if (!kind) throw new Error("finish called before a kind was chosen");
@@ -72,7 +74,7 @@ export function Setup() {
         </div>
       </section>
 
-      {kind && (
+      {kind && !observer && (
         <section className="step">
           <h2><span className="n">2</span> Details</h2>
           <div className="fields">
@@ -124,7 +126,7 @@ export function Setup() {
         </section>
       )}
 
-      {detailsDone && (
+      {detailsDone && !observer && (
         <section className="step">
           <h2><span className="n">3</span> Countries to watch</h2>
           <p className="hint">
@@ -160,8 +162,8 @@ export function Setup() {
 
       {detailsDone && watch.length > 0 && (
         <section className="step">
-          <h2><span className="n">4</span> Pick focus areas to start with</h2>
-          <p className="hint">Suggestions for {kind === "country" ? "a foreign ministry" : `a ${sector.toLowerCase()} ${kind === "ngo" ? "NGO" : kind === "mnc" ? "company" : "organisation"}`}. Pick the ones that fit. You can edit them or write your own later.</p>
+          <h2><span className="n">{observer ? 2 : 4}</span> {observer ? "Pick topics to follow (optional)" : "Pick focus areas to start with"}</h2>
+          <p className="hint">{observer ? "You follow every country. Pick topics to rank stories by, or none to see the most reported stories first." : `Suggestions for ${kind === "country" ? "a foreign ministry" : `a ${sector.toLowerCase()} ${kind === "ngo" ? "NGO" : kind === "mnc" ? "company" : "organisation"}`}. Pick the ones that fit. You can edit them or write your own later.`}</p>
           <div className="sugs">
             {suggestions.map((s, i) => (
               <label key={s.name} className="check">

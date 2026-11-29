@@ -8,7 +8,7 @@ export interface Country {
   observer?: true; // UN observer state
 }
 
-export type ActorKind = "country" | "ngo" | "igo" | "mnc";
+export type ActorKind = "country" | "ngo" | "igo" | "mnc" | "observer";
 
 export interface Profile {
   kind: ActorKind;

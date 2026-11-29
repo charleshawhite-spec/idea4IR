@@ -1,4 +1,4 @@
-export const KIND_LABEL = { country: "Government", ngo: "NGO", igo: "International organisation", mnc: "Company" } as const;
+export const KIND_LABEL = { country: "Government", ngo: "NGO", igo: "International organisation", mnc: "Company", observer: "Observer" } as const;
 
 /** "3 h ago", "2 days ago" */
 export function ago(iso: string): string {

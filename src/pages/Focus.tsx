@@ -80,10 +80,14 @@ function FocusCard({ f }: { f: FocusArea }) {
       </div>
       <div className="field">
         <span>Countries {f.countries.length === 0 && "(none picked = all watched countries)"}</span>
-        <div className="tog">
-          {profile.watch.map((code) => (
-            <button key={code} aria-pressed={f.countries.includes(code)} onClick={() => toggleCountry(code)}>{country(code).name}</button>
+        <div className="chips">
+          {f.countries.map((code) => (
+            <span key={code} className="kw">{country(code).name}<button aria-label={`Remove ${country(code).name}`} onClick={() => toggleCountry(code)}>×</button></span>
           ))}
+          <select id={`cty-${f.id}`} aria-label="Limit to a country" value="" onChange={(e) => e.target.value && toggleCountry(e.target.value)}>
+            <option value="">Limit to a country…</option>
+            {profile.watch.filter((code) => !f.countries.includes(code)).map(country).sort((a, b) => a.name.localeCompare(b.name)).map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+          </select>
         </div>
       </div>
       <label className="field">

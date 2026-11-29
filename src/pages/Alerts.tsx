@@ -12,6 +12,8 @@ import { useProfile, useStore } from "../lib/store";
 import type { Story } from "../types";
 
 const OTHER_LIMIT = 25;
+const MOST_REPORTED_LIMIT = 40;
+const STRIP_LIMIT = 24;
 
 export function Alerts() {
   const profile = useProfile();
@@ -44,8 +46,14 @@ function Brief({ ranked }: { ranked: Ranked[] }) {
   const shown = ranked.filter((r) => (!filter || r.story.country.code === filter) && (!unreadOnly || !read.includes(r.story.id)));
   const [selectedId, setSelectedId] = useState<string | null>(ranked[0]?.story.id ?? null);
   const selected = (shown.find((r) => r.story.id === selectedId) ?? shown[0])?.story;
-  const matching = shown.filter((r) => r.score > 0);
-  const other = shown.filter((r) => r.score === 0).slice(0, OTHER_LIMIT);
+  const noFocus = !focus.some((f) => f.on);
+  const matching = noFocus ? shown.slice(0, MOST_REPORTED_LIMIT) : shown.filter((r) => r.score > 0);
+  const other = noFocus ? [] : shown.filter((r) => r.score === 0).slice(0, OTHER_LIMIT);
+  const countOf = (code: string) => ranked.filter((r) => r.story.country.code === code).length;
+  // Observers watch all 195 countries: show only the ones most in today's news.
+  const stripCodes = profile.kind === "observer"
+    ? profile.watch.filter((code) => countOf(code) > 0).sort((a, b) => countOf(b) - countOf(a)).slice(0, STRIP_LIMIT)
+    : profile.watch;
   const select = (id: string) => {
     setSelectedId(id);
     markRead(id);
@@ -66,13 +74,13 @@ function Brief({ ranked }: { ranked: Ranked[] }) {
       </div>
 
       <div>
-        <div className="list-head"><span className="label">{t("alerts.watchlist", { n: profile.watch.length })}</span>
+        <div className="list-head"><span className="label">{profile.kind === "observer" ? "Countries most in today's news" : t("alerts.watchlist", { n: profile.watch.length })}</span>
           {filter && <button className="btn ghost small" onClick={() => setFilter(null)}>Show all countries</button>}
         </div>
         <div className="strip">
-          {profile.watch.map((code) => (
+          {stripCodes.map((code) => (
             <button key={code} className="cty" aria-pressed={filter === code} onClick={() => setFilter(filter === code ? null : code)}>
-              <span>{country(code).name}</span><span className="mono">{ranked.filter((r) => r.story.country.code === code).length}</span>
+              <span>{country(code).name}</span><span className="mono">{countOf(code)}</span>
             </button>
           ))}
         </div>
@@ -80,11 +88,11 @@ function Brief({ ranked }: { ranked: Ranked[] }) {
 
       <div className="grid">
         <div className="list">
-          <div className="list-head"><span className="label">{t("alerts.ranked")}</span>
+          <div className="list-head"><span className="label">{noFocus ? "Most reported" : t("alerts.ranked")}</span>
             <label className="toggle"><input type="checkbox" id="unread" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} /> {t("alerts.unread")}</label>
           </div>
           {matching.map((r) => <StoryRow key={r.story.id} r={r} selected={selected?.id === r.story.id} onSelect={select} unread={!read.includes(r.story.id)} />)}
-          {matching.length === 0 && <p className="hint">Nothing in today's news matches your focus areas.</p>}
+          {matching.length === 0 && !noFocus && <p className="hint">Nothing in today's news matches your focus areas.</p>}
           {other.length > 0 && <div className="list-head sep"><span className="label">{t("alerts.other")}</span></div>}
           {other.map((r) => <StoryRow key={r.story.id} r={r} selected={selected?.id === r.story.id} onSelect={select} unread={!read.includes(r.story.id)} dim />)}
           {shown.length === 0 && <p className="hint">No news today names {filter ? country(filter).name : "your watched countries"}.</p>}

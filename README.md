@@ -27,7 +27,7 @@ npm run preview    # serves dist/ locally
 | Link | Page |
 |---|---|
 | `#home` | Landing page with today's most-reported stories |
-| `#setup` | Who are you: kind of organisation, details, countries to watch, starting focus areas |
+| `#setup` | Who are you: a government, NGO, international organisation, company, or just observing (every country, focus areas optional) |
 | `#alerts` | Today's stories for your watchlist, ranked by your focus areas, with who reported each story, a lean bar, the articles and the outlets' images |
 | `#focus` | Edit focus areas: name, your words, keywords, countries, priority, on/off, your own sources |
 | `#sources` | Recommended outlets for your watchlist with lean, ownership and reliability, your news-mix bar, records and data, and sources you added |

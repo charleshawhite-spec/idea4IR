@@ -1,4 +1,4 @@
-import type { ActorKind } from "../types";
+import type { ActorKind, Profile } from "../types";
 import { COUNTRIES } from "./countries";
 
 export const ACTOR_KINDS: { kind: ActorKind; label: string; blurb: string }[] = [
@@ -6,7 +6,11 @@ export const ACTOR_KINDS: { kind: ActorKind; label: string; blurb: string }[] = 
   { kind: "ngo", label: "An NGO", blurb: "A non-governmental organisation working across borders." },
   { kind: "igo", label: "An international organisation", blurb: "An intergovernmental body such as the AU, ASEAN or a UN agency." },
   { kind: "mnc", label: "A multinational company", blurb: "A company with operations, staff or supply chains abroad." },
+  { kind: "observer", label: "No one in particular, just observing", blurb: "No country or organisation. Follow the news for every country." },
 ];
+
+/** The profile for observer mode: no organisation, every country watched. */
+export const OBSERVER: Profile = { kind: "observer", name: "Observer", sector: "Observer", homeCode: null, watch: COUNTRIES.map((c) => c.code) };
 
 export const NGO_SECTORS = ["Humanitarian aid", "Human rights", "Development", "Health", "Environment and climate", "Peacebuilding"];
 export const MNC_SECTORS = ["Energy", "Mining and metals", "Technology", "Finance", "Shipping and logistics", "Agriculture and food", "Pharmaceuticals", "Manufacturing"];

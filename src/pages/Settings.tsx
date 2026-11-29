@@ -12,7 +12,7 @@ export function Settings() {
 
       <section className="form-section">
         <h2 className="h2">Profile</h2>
-        <p>{profile.name} · {KIND_LABEL[profile.kind]} · {profile.sector} · {profile.watch.length} countries watched</p>
+        <p>{profile.kind === "observer" ? "Observer · following every country" : `${profile.name} · ${KIND_LABEL[profile.kind]} · ${profile.sector} · ${profile.watch.length} countries watched`}</p>
         <p><a href="#setup">Change who you are or which countries you watch</a></p>
       </section>
 

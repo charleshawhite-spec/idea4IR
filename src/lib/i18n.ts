@@ -72,6 +72,7 @@ const en = {
   "settings.instant.off": "Nothing, digest only",
   "home.top": "Most reported today",
   "home.topSub": "Stories covered by the most outlets in the last three days, for all countries.",
+  "home.observe": "Or just browse the global brief",
 };
 
 export type Key = keyof typeof en;
@@ -106,6 +107,7 @@ const fr: Record<Key, string> = {
   "settings.instant.priority": "Alertes prioritaires uniquement", "settings.instant.all": "Toutes les alertes pertinentes", "settings.instant.off": "Rien, point quotidien seulement",
   "home.top": "Les plus couverts aujourd'hui",
   "home.topSub": "Sujets couverts par le plus de médias ces trois derniers jours, tous pays confondus.",
+  "home.observe": "Ou consulter le point mondial sans profil",
 };
 
 const es: Record<Key, string> = {
@@ -138,6 +140,7 @@ const es: Record<Key, string> = {
   "settings.instant.priority": "Solo alertas prioritarias", "settings.instant.all": "Todas las alertas que coincidan", "settings.instant.off": "Nada, solo el resumen",
   "home.top": "Lo más cubierto hoy",
   "home.topSub": "Historias cubiertas por más medios en los últimos tres días, de todos los países.",
+  "home.observe": "O ver el resumen mundial sin perfil",
 };
 
 const ar: Record<Key, string> = {
@@ -170,6 +173,7 @@ const ar: Record<Key, string> = {
   "settings.instant.priority": "التنبيهات ذات الأولوية فقط", "settings.instant.all": "كل تنبيه مطابق", "settings.instant.off": "لا شيء، الموجز فقط",
   "home.top": "الأكثر تغطية اليوم",
   "home.topSub": "القصص التي غطّتها أكثر وسائل الإعلام خلال الأيام الثلاثة الماضية، لجميع الدول.",
+  "home.observe": "أو تصفّح الموجز العالمي دون ملف تعريف",
 };
 
 const zh: Record<Key, string> = {
@@ -202,6 +206,7 @@ const zh: Record<Key, string> = {
   "settings.instant.priority": "仅优先预警", "settings.instant.all": "所有相关预警", "settings.instant.off": "不推送，仅每日摘要",
   "home.top": "今日报道最多",
   "home.topSub": "过去三天被最多媒体报道的事件，涵盖所有国家。",
+  "home.observe": "或直接浏览全球简报",
 };
 
 const ru: Record<Key, string> = {
@@ -234,6 +239,7 @@ const ru: Record<Key, string> = {
   "settings.instant.priority": "Только приоритетных", "settings.instant.all": "Всех подходящих", "settings.instant.off": "Ничего, только сводка",
   "home.top": "Больше всего публикаций сегодня",
   "home.topSub": "Сюжеты, о которых за последние три дня написало больше всего СМИ, по всем странам.",
+  "home.observe": "Или просто смотреть общую сводку",
 };
 
 const DICTS: Record<Lang, Record<Key, string>> = { en, fr, es, ar, zh, ru };
