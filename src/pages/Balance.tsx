@@ -6,7 +6,7 @@ import { COUNTRIES } from "../data/countries";
 import { BLINDSPOT_LABEL, blindspotOf, type Blindspot } from "../lib/balance";
 import { useNews } from "../lib/news";
 import { outlet } from "../lib/outlets";
-import { hydrateStories, latest } from "../lib/stories";
+import { hydrateStories, latest, outletLine } from "../lib/stories";
 import { useStore } from "../lib/store";
 import type { Outlet } from "../types";
 
@@ -25,7 +25,7 @@ export function Balance() {
   return (
     <div className="stack">
       <div className="page-head">
-        <h1>Coverage balance</h1>
+        <h1>Balance</h1>
         <p className="hint">Which stories only one side is covering, and how balanced your own reading is. Lean labels are this site's rough estimates for each outlet; see Sources.</p>
       </div>
       <section className="council">
@@ -44,7 +44,7 @@ export function Balance() {
                       <li key={s.id}>
                         <span className="label">{s.country.name} · {ago(latest(s))}</span>
                         <Headline a={s.articles[0]!} className="compare-title" />
-                        <span className="hint">{s.outlets.map((o) => o.name).join(", ")}</span>
+                        <span className="hint">{outletLine(s)}</span>
                       </li>
                     ))}
                   </ol>

@@ -35,7 +35,7 @@ export function Live() {
   return (
     <div className="stack">
       <div className="page-head">
-        <h1>Live feed</h1>
+        <h1>Latest news</h1>
         <p className="hint">Every new headline from {state.status === "ready" ? state.file.feeds : "our"} outlet feeds, newest first. The feeds are read every five minutes (GitHub sometimes runs late, so allow up to fifteen) and this page checks for new articles every minute on its own.</p>
       </div>
       <form className="search-form live-filters" role="search" onSubmit={(e) => e.preventDefault()}>

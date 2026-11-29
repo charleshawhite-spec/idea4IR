@@ -21,3 +21,9 @@ export function hydrateStories(news: NewsFile, codes: string[]): Story[] {
 
 export const latest = (s: Story) => s.articles[0]!.published;
 export const leadImage = (s: Story) => s.articles.find((a) => a.image !== null) ?? null;
+
+/** "BBC News, Reuters, Le Monde and 12 more": outlet names, cut short for lists. */
+export function outletLine(s: Story, max = 4): string {
+  const names = s.outlets.map((o) => o.name);
+  return names.length <= max ? names.join(", ") : `${names.slice(0, max).join(", ")} and ${names.length - max} more`;
+}

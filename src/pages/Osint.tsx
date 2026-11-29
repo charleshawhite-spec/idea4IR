@@ -59,7 +59,7 @@ export function Osint() {
   return (
     <div className="stack">
       <div className="page-head">
-        <h1>OSINT feed</h1>
+        <h1>OSINT</h1>
         <p className="hint">The latest posts from {SOURCES.length} open-source intelligence channels, official military accounts, bloggers and analysis sites, on Telegram, Bluesky and the web. Read every five minutes; this page checks for new posts every minute.</p>
       </div>
       <p className="osint-warning"><b>Nothing here is verified.</b> Posts come straight from their authors, with no editor, and early claims are often wrong. Several sources are official or partisan and some spread propaganda, so each post names its source and that source's side. Photos and videos are not shown on this page because some are graphic. Open the post at its source to see them.</p>

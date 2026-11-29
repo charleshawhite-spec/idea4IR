@@ -59,7 +59,7 @@ export function Setup() {
 
   return (
     <div className="setup">
-      <h1>Who are you?</h1>
+      <h1>Set up your brief</h1>
       <p className="hint">The brief, the suggested focus areas and the note adapt to your choice. You can change it any time.</p>
 
       <section className="step">

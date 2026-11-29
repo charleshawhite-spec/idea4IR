@@ -6,7 +6,7 @@
   --notice: #F6EFD9; --notice-ink: #4F3B05;
   --mast: #10261F; --mast-ink: #F2EFE6; --mast-muted: #A9B8B0; --mast-line: #2A4238; --paper: #FAF8F3;
   --f-head: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-body: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 :root[data-theme="dark"] {
@@ -589,3 +589,44 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .blind-state-only h3 { border-color: var(--unv) }
 .blind-list { list-style: none; margin: 0; padding: 0 }
 .blind-list li { display: flex; flex-direction: column; gap: 2px; padding-block: 8px; border-bottom: 1px solid var(--line) }
+
+/* Type pass (2026-11-29): Franklin for the masthead, page and section headings and the interface;
+   Source Serif only for news headlines. Plain sentence-case section headings with a thin rule. */
+:root { --f-display: "Libre Franklin", system-ui, sans-serif }
+body { font-size: 16px }
+h1, h2 { font-family: var(--f-display); font-weight: 800; letter-spacing: -.02em }
+h1 { font-size: clamp(28px, 3vw, 34px); line-height: 1.1 }
+.brand { font-family: var(--f-display); gap: 0; font-size: 19px; letter-spacing: -.01em; line-height: 1 }
+.wm-a { font-weight: 800; text-transform: uppercase; letter-spacing: .01em }
+.wm-b { font-weight: 400; margin-left: 9px; padding-left: 9px; border-left: 1px solid currentColor }
+.today-head h2, .where h2, .split h2, .council h2, .mkt h2, .own h2 {
+  font-family: var(--f-display); font-size: 20px; font-weight: 800; letter-spacing: -.01em; text-transform: none;
+  border-top: 1px solid var(--ink); padding-top: 12px; color: var(--ink) }
+.blk h3, .compare-col h4, .blind-col h3 { font-family: var(--f-display); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 15px }
+.kpis dt { text-transform: none; letter-spacing: 0; font-size: 13.5px }
+.d-head h2, .lead h3, .side-title, .reader-title, .v-title, .compare-title, .meetings a { font-family: var(--f-head); letter-spacing: 0; font-weight: 600 }
+.d-head h2 { font-size: 28px }
+.front-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding-block: 28px 14px; margin-bottom: 18px; border-bottom: 2px solid var(--ink) }
+.front-head h1 { font-size: clamp(30px, 3.4vw, 40px) }
+.today { padding-block: 0 48px }
+.own { display: flex; flex-direction: column; gap: 10px; padding-block: 0 48px; max-width: 760px; margin-inline: auto 0 }
+.own p { color: var(--muted) }
+.dateline { margin: 0; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line) }
+.dateline .inner { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-block: 6px }
+/* Front page: tight, newspaper-like */
+.front { gap: 28px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) }
+.lead { gap: 6px }
+.lead .story-img.large img { max-height: 300px; width: 100%; object-fit: cover }
+.lead .story-img figcaption { font-size: 12px }
+.lead h3 { font-size: 26px; line-height: 1.18 }
+.lead .hint { font-size: 14.5px }
+.side li { padding-block: 9px; gap: 12px }
+.side .story-img.small img { width: 96px; height: 64px; object-fit: cover }
+.side-title { font-size: 17px; line-height: 1.22 }
+.side .meta { font-size: 13.5px }
+.side .hint { font-size: 13.5px }
+.today { padding-block: 0 36px }
+.own { padding-block: 0 36px }
+.dateline { color: var(--mast-muted); border-bottom: 0 }
+.dateline .inner { padding-block: 0 8px }
+.site-header .bar { min-height: 60px }

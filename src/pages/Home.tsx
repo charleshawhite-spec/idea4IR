@@ -6,7 +6,7 @@ import { WorldMap } from "../components/WorldMap";
 import { COUNTRIES } from "../data/countries";
 import { useT, type Key } from "../lib/i18n";
 import { useNews } from "../lib/news";
-import { hydrateStories, latest } from "../lib/stories";
+import { hydrateStories, latest, outletLine } from "../lib/stories";
 import { OBSERVER } from "../data/actors";
 import { go } from "../lib/route";
 import { useStore } from "../lib/store";
@@ -43,7 +43,7 @@ export function Home() {
   };
   const t = useT();
   const news = useNews();
-  const top = useMemo(() => (news.status === "ready" ? topStories(news.news, 7) : []), [news]);
+  const top = useMemo(() => (news.status === "ready" ? topStories(news.news, 6) : []), [news]);
   const [lead, ...rest] = top;
   const counts = useMemo(() => {
     const c: Record<string, number> = Object.fromEntries(ALL_CODES.map((code) => [code, 0]));
@@ -53,28 +53,14 @@ export function Home() {
 
   return (
     <main className="home">
-      <section className="inner hero">
-        <div className="hero-copy">
-          <h1>{t("home.h1")}</h1>
-          <p className="lede">{t("home.lede")}</p>
-          <div className="row">
-            <a className="btn large" href="#setup">{t("home.cta")}</a>
-            {profile ? <a className="textlink" href="#alerts">{t("home.open")} →</a> : <button className="linkbtn" onClick={observe}>{t("home.observe")} →</button>}
-          </div>
-        </div>
-        {news.status === "ready" && (
-          <dl className="figures">
-            <div><dt>{news.news.articles.length}</dt><dd>articles read in the last three days</dd></div>
-            <div><dt>{news.news.feeds}</dt><dd>news feeds from international and regional outlets</dd></div>
-            <div><dt>{new Set(news.news.articles.flatMap((a) => a.countries)).size}</dt><dd>countries named in the news</dd></div>
-          </dl>
-        )}
-      </section>
-
       <section className="inner today">
-        <div className="today-head">
-          <h2>{t("home.top")}</h2>
-          <p className="hint">{t("home.topSub")}{news.status === "ready" && ` · ${new Date(news.news.fetchedAt).toLocaleString(document.documentElement.lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}`}</p>
+        <div className="front-head">
+          <h1>{t("home.h1")}</h1>
+          {news.status === "ready" && (
+            <p className="hint">
+              Most-reported stories of the last three days · {news.news.articles.length.toLocaleString()} articles from {news.news.feeds} feeds · updated {new Date(news.news.fetchedAt).toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" })}
+            </p>
+          )}
         </div>
         {news.status === "loading" && <p className="hint">Loading today's news…</p>}
         {news.status === "error" && <p className="error">Today's news could not be loaded ({news.message}).</p>}
@@ -85,7 +71,7 @@ export function Home() {
               <div className="meta"><Coverage story={lead} /><span>{lead.country.name}{lead.topic ? ` · ${lead.topic}` : ""} · {ago(latest(lead))}</span></div>
               <h3><Headline a={lead.articles[0]!} className="plain-link" /></h3>
               {lead.articles[0]!.summary && <p className="hint"><Tr text={lead.articles[0]!.summary} /></p>}
-              <p className="hint">Reported by {lead.outlets.map((o) => o.name).join(", ")}</p>
+              <p className="hint">Reported by {outletLine(lead, 6)}</p>
             </article>
             <ol className="side">
               {rest.map((s) => (
@@ -94,7 +80,7 @@ export function Home() {
                   <div>
                     <div className="meta"><Coverage story={s} /><span>{s.country.name}</span></div>
                     <Headline a={s.articles[0]!} className="side-title" />
-                    <p className="hint">{s.outlets.map((o) => o.name).join(", ")}</p>
+                    <p className="hint">{outletLine(s)}</p>
                   </div>
                 </li>
               ))}
@@ -103,9 +89,18 @@ export function Home() {
         )}
       </section>
 
+      <section className="inner own">
+        <h2>{t("home.own")}</h2>
+        <p>{t("home.lede")}</p>
+        <div className="row">
+          <a className="btn" href="#setup">{t("home.cta")}</a>
+          {profile ? <a className="textlink" href="#alerts">{t("home.open")} →</a> : <button className="linkbtn" onClick={observe}>{t("home.observe")} →</button>}
+        </div>
+      </section>
+
       {news.status === "ready" && (
         <section className="inner where">
-          <h2>Where the news is</h2>
+          <h2>Countries in the news</h2>
           <p className="hint">Articles naming each country in the last three days. Hover over a country for its count.</p>
           <WorldMap counts={counts} unit={["article", "articles"]} />
         </section>
@@ -123,10 +118,6 @@ export function Home() {
         <ol className="numbered">{STEPS.map((k) => <li key={k}>{t(k)}</li>)}</ol>
       </section>
 
-      <section className="inner closing row">
-        <a className="btn large" href="#setup">{t("home.cta")}</a>
-        <a className="textlink" href="#about">{t("nav.about")}</a>
-      </section>
     </main>
   );
 }

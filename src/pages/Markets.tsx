@@ -28,7 +28,7 @@ export function Markets() {
   return (
     <div className="stack">
       <div className="page-head">
-        <h1>Markets and public finances</h1>
+        <h1>Markets</h1>
         <p className="hint">Delayed prices, collected every hour from Yahoo Finance's public charts. Green is up, red is down; the line is the last month. Bond yields are OECD monthly averages; other country figures are the World Bank's latest year. Not investment advice.</p>
       </div>
       {markets.status === "loading" && <p className="hint">Loading market data…</p>}

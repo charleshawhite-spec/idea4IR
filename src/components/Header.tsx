@@ -20,8 +20,7 @@ const NAV: { page: Page; key: Key }[] = [
 export function Wordmark() {
   return (
     <a href="#home" className="brand">
-      <svg className="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17 L10 3 L18 17 Z" fill="none" stroke="currentColor" strokeWidth="2" /><rect x="9" y="8" width="2" height="5" fill="currentColor" /><rect x="9" y="14" width="2" height="2" fill="currentColor" /></svg>
-      Early Warning Brief
+      <span className="wm-a">Early Warning</span><span className="wm-b">Brief</span>
     </a>
   );
 }
@@ -57,7 +56,7 @@ export function Header({ page }: { page: Page }) {
           )}
         </div>
       </div>
-      <p className="notice"><span className="inner">{t("notice")}{(support === "browser" || support === "none") && ` ${t(support === "browser" ? "notice.translated" : "notice.untranslated")}`}</span></p>
+      <p className="dateline"><span className="inner"><span>{new Date().toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>{(support === "browser" || support === "none") && <span>{t(support === "browser" ? "notice.translated" : "notice.untranslated")}</span>}</span></p>
     </header>
   );
 }

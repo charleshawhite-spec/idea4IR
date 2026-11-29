@@ -13,7 +13,7 @@ import { country } from "../lib/countries";
 import { useT } from "../lib/i18n";
 import { useBrief } from "../lib/news";
 import { focusScore, keywordHits, matchingFocus, type Ranked } from "../lib/relevance";
-import { latest } from "../lib/stories";
+import { latest, outletLine } from "../lib/stories";
 import { useProfile, useStore } from "../lib/store";
 import type { Story } from "../types";
 
@@ -118,7 +118,7 @@ function StoryRow({ r, selected, onSelect, unread, dim = false }: { r: Ranked; s
     <button className={`alert${s.outlets.length >= 2 ? " lv-priority" : ""}${dim ? " dim" : ""}${unread ? " unread" : ""}`} aria-current={selected} onClick={() => onSelect(s.id)}>
       <span className="meta"><Coverage story={s} />{blindspotOf(s) && <span className="pill p-blind">Blindspot</span>}<span>{s.country.name}</span>{s.topic && <span>· {s.topic}</span>}<span className="rel">{ago(latest(s))}</span></span>
       <span className="ttl"><Tr text={s.articles[0]!.title} /></span>
-      <span className="srcline">{s.outlets.map((o) => o.name).join(", ")}</span>
+      <span className="srcline">{outletLine(s)}</span>
     </button>
   );
 }

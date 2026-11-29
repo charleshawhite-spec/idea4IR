@@ -43,10 +43,9 @@ for (const c of countries) {
   for (const a of articles.filter((x) => x.countries.includes(c.code))) {
     const words = wordsOf(a.title, nameWords);
     const g = groups.find((x) => overlap(x.words, words) >= 2);
-    if (g) {
-      g.list.push(a);
-      words.forEach((w) => g.words.add(w));
-    } else groups.push({ words, list: [a] });
+    // Compare with the group's first headline only: adding every member's words let unrelated stories chain together.
+    if (g) g.list.push(a);
+    else groups.push({ words, list: [a] });
   }
   for (const g of groups) stories.push({ id: `${c.code}-${g.list[0].id}`, country: c.code, topic: topicOf(g.list), articles: g.list.map((a) => a.id) });
 }
