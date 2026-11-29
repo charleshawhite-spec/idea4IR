@@ -1,15 +1,12 @@
-name: Probe feeds
+name: Probe OECD
 on:
   push:
     branches: [probe2]
-permissions:
-  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node scripts/probe-feeds.mjs scripts/candidates.json
+      - run: |
+          for i in 1 2 3; do curl -s -m 60 -w ' HTTP %{http_code}\n' 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.IRLT.PA.....?lastNObservations=1&format=csvfilewithlabels' | tail -c 400; sleep 5; done
+          curl -s -m 60 -w ' HTTP %{http_code}\n' 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/USA.M.IRLT.PA.....?lastNObservations=1&format=csvfilewithlabels' | tail -c 400
+          curl -s -m 60 -w ' HTTP %{http_code}\n' 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.IRLT.PA.....?startPeriod=2026-06&format=csvfilewithlabels' | tail -c 400
