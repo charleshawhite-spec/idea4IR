@@ -677,3 +677,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
 .site-header nav { gap: 2px 14px }
 .site-header nav a { font-size: 15px }
 .council > .seg-toggle { align-self: flex-start }
+.wv-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px }
+@media (max-width: 760px) { .wv-row { grid-template-columns: 1fr; gap: 6px } }
+.wv-vote, .wv-news { display: flex; flex-direction: column; gap: 4px }
+.wv-news { border-left: 3px solid var(--line); padding-left: 12px }

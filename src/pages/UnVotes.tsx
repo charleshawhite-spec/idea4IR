@@ -3,7 +3,7 @@ import { COUNTRIES } from "../data/countries";
 import { country } from "../lib/countries";
 import { useStore } from "../lib/store";
 
-type Cast = "Y" | "N" | "A" | "X"; // yes, no, abstained, did not vote
+export type Cast = "Y" | "N" | "A" | "X"; // yes, no, abstained, did not vote
 export interface UnVote {
   id: string;
   symbol: string;
@@ -38,7 +38,7 @@ export function useUnVotes(): State {
   return state;
 }
 
-const CAST_LABEL: Record<Cast, string> = { Y: "Yes", N: "No", A: "Abstained", X: "Did not vote" };
+export const CAST_LABEL: Record<Cast, string> = { Y: "Yes", N: "No", A: "Abstained", X: "Did not vote" };
 const shortDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short", year: "numeric" });
 /** Only adopted texts get a resolution symbol (A/RES/…, S/RES/…); a recorded vote under a draft symbol failed. */
 const adopted = (v: UnVote) => /^[AS]\/RES\//.test(v.symbol);
@@ -111,7 +111,7 @@ export function VoteList({ file }: { file: UnVotesFile }) {
 
 const votesWord = (n: number) => `${n} ${n === 1 ? "vote" : "votes"}`;
 const P5 = ["US", "CN", "RU", "GB", "FR"];
-const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
+export const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
 
 /** One country's record: how often it voted yes, no or abstained, who it voted with, and each vote. */
 export function CountryVotes({ file }: { file: UnVotesFile }) {
