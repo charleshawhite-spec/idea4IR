@@ -2,85 +2,12 @@
 // real headlines with their links, the outlet's own image, and the countries each one names.
 // Runs every five minutes in the live workflow, and in the hourly Pages workflow for the per-country feeds.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
-import { XMLParser } from "fast-xml-parser";
+import { countries, escape, readFeed } from "./lib/feeds.mjs";
 
 const FEEDS = JSON.parse(readFileSync(new URL("../src/data/feeds.json", import.meta.url), "utf8"));
 const TOPICS = JSON.parse(readFileSync(new URL("../src/data/topics.json", import.meta.url), "utf8"));
 const OUT = new URL("../public/news/", import.meta.url);
 const MAX_AGE_DAYS = 3;
-
-// Extra spellings that appear in English headlines.
-const ALIASES = {
-  TR: ["Turkey", "Turkish"], CI: ["Ivory Coast"], CZ: ["Czech"], CD: ["DRC", "Congo"], CG: ["Congo-Brazzaville"],
-  GB: ["Britain", "British", "UK"], US: ["US", "American", "Washington"], MM: ["Burma"], VA: ["Vatican"],
-  PS: ["Palestine", "Palestinian", "Gaza", "West Bank"], CV: ["Cape Verde"], TL: ["East Timor"], MK: ["Macedonia"],
-  RU: ["Russian", "Moscow", "Kremlin"], UA: ["Ukrainian", "Kyiv"], CN: ["Chinese", "Beijing"], IL: ["Israeli"],
-  IR: ["Iranian", "Tehran"], DE: ["German", "Berlin"], FR: ["French", "Paris"], IN: ["Indian", "Delhi"],
-  JP: ["Japanese", "Tokyo"], KP: ["Pyongyang"], KR: ["Seoul", "South Korean"], SY: ["Syrian", "Damascus"],
-  SD: ["Sudanese", "Khartoum"], AF: ["Afghan", "Taliban"], PK: ["Pakistani", "Islamabad"], VE: ["Venezuelan", "Caracas"],
-  MX: ["Mexican"], BR: ["Brazilian"], NG: ["Nigerian"], KE: ["Kenyan", "Nairobi"], ET: ["Ethiopian"], SA: ["Saudi"],
-};
-
-const countries = readFileSync(new URL("../src/data/countries.ts", import.meta.url), "utf8")
-  .split("\n").filter((l) => l.trim().startsWith("{")).map((l) => JSON.parse(l.trim().replace(/,$/, "")));
-if (countries.length !== 195) throw new Error(`Expected 195 countries, read ${countries.length}`);
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const MATCHERS = countries.map((c) => {
-  const terms = [c.name, ...(ALIASES[c.code] ?? [])];
-  // Short all-caps aliases such as "US" and "UK" must match case-sensitively.
-  const exact = terms.filter((t) => /^[A-Z]{2,3}$/.test(t));
-  const loose = terms.filter((t) => !exact.includes(t));
-  const re = (list, flags) => list.length ? new RegExp(`(^|[^\\p{L}])(${list.map(escape).join("|")})('s)?([^\\p{L}]|$)`, flags) : null;
-  return { code: c.code, loose: re(loose, "iu"), exact: re(exact, "u") };
-});
-const countriesIn = (text) => MATCHERS.filter((m) => m.loose?.test(text) || m.exact?.test(text)).map((m) => m.code);
-
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", textNodeName: "#text", processEntities: false });
-const asArray = (x) => (x === undefined ? [] : Array.isArray(x) ? x : [x]);
-const text = (x) => (x === undefined || x === null ? "" : typeof x === "object" ? String(x["#text"] ?? "") : String(x));
-// Entities are decoded here rather than by the parser, whose entity limit some large feeds exceed.
-const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
-const decode = (s) => s
-  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-  .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m);
-const plain = (html) => decode(decode(html).replace(/<[^>]+>/g, " ")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-
-function imageOf(item) {
-  const candidates = [
-    ...asArray(item["media:thumbnail"]).map((m) => m["@url"]),
-    ...asArray(item["media:content"]).filter((m) => !m["@medium"] || m["@medium"] === "image").map((m) => m["@url"]),
-    ...asArray(item["media:group"]).flatMap((g) => asArray(g["media:content"]).map((m) => m["@url"])),
-    ...asArray(item.enclosure).filter((e) => String(e["@type"] ?? "").startsWith("image")).map((e) => e["@url"]),
-  ].filter(Boolean);
-  if (candidates.length) return decode(String(candidates[candidates.length - 1])); // feeds list sizes small to large
-  const inline = text(item["content:encoded"] || item.description).match(/<img[^>]+src="([^"]+)"/);
-  return inline ? decode(inline[1]) : null;
-}
-
-function linkOf(item) {
-  if (typeof item.link === "string") return item.link.trim();
-  const links = asArray(item.link);
-  const alt = links.find((l) => !l["@rel"] || l["@rel"] === "alternate");
-  return String(alt?.["@href"] ?? text(item.guid)).trim();
-}
-
-async function readFeed({ outlet, url }) {
-  const res = await fetch(url, { headers: { "User-Agent": "EarlyWarningBrief/0.1 (+https://github.com/charleshawhite-spec/idea4IR)" }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const doc = parser.parse(await res.text());
-  const items = asArray(doc.rss?.channel?.item ?? doc["rdf:RDF"]?.item ?? doc.feed?.entry);
-  if (items.length === 0) throw new Error("no items in feed");
-  return items.map((item) => {
-    const title = plain(text(item.title));
-    const summary = plain(text(item.description ?? item.summary)).slice(0, 700);
-    const published = new Date(text(item.pubDate || item["dc:date"] || item.published || item.updated));
-    const link = decode(linkOf(item));
-    return { id: createHash("sha1").update(link).digest("hex").slice(0, 12), title, summary, url: link, outlet, image: imageOf(item), published: isNaN(published) ? null : published.toISOString(), countries: countriesIn(`${title} ${summary}`) };
-  });
-}
 
 const results = await Promise.allSettled(FEEDS.map(readFeed));
 const failures = results.map((r, i) => (r.status === "rejected" ? `${FEEDS[i].url}: ${r.reason.message ?? r.reason}` : null)).filter(Boolean);

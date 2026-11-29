@@ -14,12 +14,14 @@ export function Footer() {
         </div>
         <nav aria-label="Footer">
           <a href="#alerts">{t("nav.alerts")}</a>
+          <a href="#live">{t("nav.live")}</a>
+          <a href="#osint">{t("nav.osint")}</a>
           <a href="#focus">{t("nav.focus")}</a>
           <a href="#sources">{t("nav.sources")}</a>
+          <a href="#balance">{t("nav.balance")}</a>
           <a href="#notebook">{t("nav.notebook")}</a>
           <a href="#markets">{t("nav.markets")}</a>
           <a href="#council">{t("nav.council")}</a>
-          <a href="#search">{t("nav.search")}</a>
           <a href="#about">{t("nav.about")}</a>
           <a href="#settings">{t("nav.settings")}</a>
           <a href="https://github.com/charleshawhite-spec/idea4IR">GitHub</a>

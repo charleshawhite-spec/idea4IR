@@ -565,3 +565,27 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em }
 .compare-col li { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px }
 .compare-title { font-weight: 600; color: var(--ink); text-decoration: none; line-height: 1.35 }
 .compare-title:hover { text-decoration: underline }
+
+/* OSINT */
+.osint-warning { margin: 0; padding: 12px 14px; border-left: 4px solid var(--high); background: color-mix(in srgb, var(--high) 8%, transparent); font-size: 15px; line-height: 1.5 }
+.posts { list-style: none; margin: 0; padding: 0 }
+.post { display: flex; flex-direction: column; gap: 6px; padding-block: 12px; border-bottom: 1px solid var(--line) }
+.post:first-child { border-top: 1px solid var(--line) }
+.post.fresh { border-left: 3px solid var(--mark); padding-left: 12px; animation: fresh-in .6s ease-out }
+.post-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; color: var(--muted) }
+.post-meta b { color: var(--ink) }
+.stance { font-weight: 700 }
+.unverified { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--high); border: 1px solid currentColor; padding: 0 5px }
+.post-text { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere }
+.post-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px }
+.osint-sources { width: 100%; border-collapse: collapse; font-size: 14px }
+.osint-sources th, .osint-sources td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+@media (max-width: 700px) { .osint-sources thead { display: none } .osint-sources tr { display: grid; padding-block: 6px; border-bottom: 1px solid var(--line) } .osint-sources td { border: 0; padding: 1px 0 } }
+.blind-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+@media (max-width: 900px) { .blind-grid { grid-template-columns: 1fr } }
+.blind-col h3 { margin: 0 0 8px; font-size: 15px; padding-bottom: 4px; border-bottom: 3px solid var(--line) }
+.blind-left-only h3 { border-color: #3b6ea8 }
+.blind-right-only h3 { border-color: #a8443b }
+.blind-state-only h3 { border-color: var(--unv) }
+.blind-list { list-style: none; margin: 0; padding: 0 }
+.blind-list li { display: flex; flex-direction: column; gap: 2px; padding-block: 8px; border-bottom: 1px solid var(--line) }

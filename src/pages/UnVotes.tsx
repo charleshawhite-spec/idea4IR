@@ -131,7 +131,7 @@ export function CountryVotes({ file }: { file: UnVotesFile }) {
         <input list="un-countries" aria-label="Country" placeholder="Type or pick a country" value={name} onChange={(e) => setName(e.target.value)} onFocus={(e) => e.target.select()} />
         <datalist id="un-countries">{SORTED.map((x) => <option key={x.code} value={x.name} />)}</datalist>
       </div>
-      {!c ? <p className="hint">Pick a country from the list.</p> : mine.length === 0 ? <p className="hint">{c.name} took part in none of these recorded votes (not a UN member, or not on the Security Council).</p> : (
+      {!c ? <p className="hint">Pick a country from the list.</p> : mine.length === 0 ? <p className="hint">{c.observer ? `${c.name} is a UN observer state: it takes part in General Assembly debates but cannot vote, so it has no recorded votes. Resolutions about it are listed under Votes.` : `${c.name} took part in none of these recorded votes.`}</p> : (
         <>
           <dl className="kpis">
             <div><dt>Recorded votes</dt><dd>{mine.length}</dd><span className="hint">{mine.filter((v) => v.body === "Security Council").length} in the Security Council</span></div>

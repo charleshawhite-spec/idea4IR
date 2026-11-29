@@ -7,9 +7,10 @@ import { Alerts } from "./pages/Alerts";
 import { Focus } from "./pages/Focus";
 import { Home } from "./pages/Home";
 import { Notebook } from "./pages/Notebook";
-import { Search } from "./pages/Search";
 import { Council } from "./pages/Council";
+import { Balance } from "./pages/Balance";
 import { Live } from "./pages/Live";
+import { Osint } from "./pages/Osint";
 import { Markets } from "./pages/Markets";
 import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
@@ -34,7 +35,8 @@ export function App() {
           {page === "sources" && <Sources />}
           {page === "notebook" && <Notebook />}
           {page === "live" && <Live />}
-          {page === "search" && <Search />}
+          {page === "osint" && <Osint />}
+          {page === "balance" && <Balance />}
           {page === "council" && <Council />}
           {page === "markets" && <Markets />}
           {page === "about" && <About />}

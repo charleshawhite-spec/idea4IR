@@ -1,0 +1,274 @@
+[
+  {
+    "id": "liveuamap",
+    "name": "Liveuamap",
+    "kind": "telegram",
+    "source": "liveuamap",
+    "note": "Live conflict-map service; short reports from many sources",
+    "stance": "Mixed"
+  },
+  {
+    "id": "clashreport",
+    "name": "Clash Report",
+    "kind": "telegram",
+    "source": "clashreport",
+    "note": "Breaking-news aggregator on conflicts",
+    "stance": "Mixed"
+  },
+  {
+    "id": "osintdefender",
+    "name": "OSINTdefender",
+    "kind": "telegram",
+    "source": "osintdefender",
+    "note": "Breaking-news aggregator; often fast, sometimes wrong",
+    "stance": "Mixed"
+  },
+  {
+    "id": "rnintel",
+    "name": "Rerum Novarum",
+    "kind": "telegram",
+    "source": "rnintel",
+    "note": "Conflict and politics news aggregator",
+    "stance": "Mixed"
+  },
+  {
+    "id": "warmonitors",
+    "name": "War Monitor",
+    "kind": "telegram",
+    "source": "warmonitors",
+    "note": "Breaking-news aggregator",
+    "stance": "Mixed"
+  },
+  {
+    "id": "mes",
+    "name": "Middle East Spectator",
+    "kind": "telegram",
+    "source": "Middle_East_Spectator",
+    "note": "Middle East aggregator; often relays Iran-aligned sources",
+    "stance": "Mixed"
+  },
+  {
+    "id": "wartranslated",
+    "name": "WarTranslated",
+    "kind": "telegram",
+    "source": "wartranslated",
+    "note": "Translates Russian and Ukrainian footage and statements; pro-Ukrainian",
+    "stance": "Pro-Ukrainian"
+  },
+  {
+    "id": "ukrainenow",
+    "name": "Ukraine NOW",
+    "kind": "telegram",
+    "source": "UkraineNow",
+    "note": "Ukrainian news in English",
+    "stance": "Pro-Ukrainian"
+  },
+  {
+    "id": "deepstate",
+    "name": "DeepState",
+    "kind": "telegram",
+    "source": "DeepStateUA",
+    "note": "Ukrainian front-line mapping project; posts in Ukrainian",
+    "stance": "Pro-Ukrainian"
+  },
+  {
+    "id": "kpszsu",
+    "name": "Ukrainian Air Force",
+    "kind": "telegram",
+    "source": "kpszsu",
+    "note": "Official channel; air-raid and strike reports in Ukrainian",
+    "stance": "Official"
+  },
+  {
+    "id": "genstaffua",
+    "name": "General Staff of Ukraine",
+    "kind": "telegram",
+    "source": "GeneralStaffZSU",
+    "note": "Official channel; posts in Ukrainian",
+    "stance": "Official"
+  },
+  {
+    "id": "modrussia",
+    "name": "Russian Ministry of Defence",
+    "kind": "telegram",
+    "source": "mod_russia_en",
+    "note": "Official channel in English",
+    "stance": "Official"
+  },
+  {
+    "id": "rybar",
+    "name": "Rybar (English)",
+    "kind": "telegram",
+    "source": "rybar_in_english",
+    "note": "Pro-Kremlin military blog with maps",
+    "stance": "Pro-Russian"
+  },
+  {
+    "id": "militarysummary",
+    "name": "Military Summary",
+    "kind": "telegram",
+    "source": "militarysummary",
+    "note": "Pro-Russian military channel",
+    "stance": "Pro-Russian"
+  },
+  {
+    "id": "intelslava",
+    "name": "Intel Slava Z",
+    "kind": "telegram",
+    "source": "intelslava",
+    "note": "Pro-Kremlin news channel",
+    "stance": "Pro-Russian"
+  },
+  {
+    "id": "idf",
+    "name": "Israel Defense Forces",
+    "kind": "telegram",
+    "source": "IDFofficial",
+    "note": "Official channel in English",
+    "stance": "Official"
+  },
+  {
+    "id": "qudsnen",
+    "name": "Quds News Network",
+    "kind": "telegram",
+    "source": "QudsNen",
+    "note": "Palestinian news network in English",
+    "stance": "Pro-Palestinian"
+  },
+  {
+    "id": "nexta",
+    "name": "NEXTA Live",
+    "kind": "telegram",
+    "source": "nexta_live",
+    "note": "Belarusian opposition media; posts in Russian",
+    "stance": "Opposition"
+  },
+  {
+    "id": "bsky-bellingcat",
+    "name": "Bellingcat",
+    "kind": "bluesky",
+    "source": "bellingcat.com",
+    "note": "Open-source investigations collective",
+    "stance": "Investigative"
+  },
+  {
+    "id": "bsky-kyivindependent",
+    "name": "The Kyiv Independent",
+    "kind": "bluesky",
+    "source": "kyivindependent.com",
+    "note": "Ukrainian English-language outlet",
+    "stance": "Pro-Ukrainian"
+  },
+  {
+    "id": "bsky-meduza",
+    "name": "Meduza in English",
+    "kind": "bluesky",
+    "source": "meduza.io",
+    "note": "Independent Russian outlet working from abroad",
+    "stance": "Opposition"
+  },
+  {
+    "id": "bsky-kastehelmi",
+    "name": "Emil Kastehelmi",
+    "kind": "bluesky",
+    "source": "emilkastehelmi.bsky.social",
+    "note": "Analyst at Black Bird Group, front-line mapping",
+    "stance": "Analyst"
+  },
+  {
+    "id": "bsky-kofman",
+    "name": "Michael Kofman",
+    "kind": "bluesky",
+    "source": "michaelkofman.bsky.social",
+    "note": "Military analyst, Carnegie Endowment",
+    "stance": "Analyst"
+  },
+  {
+    "id": "bsky-acled",
+    "name": "ACLED",
+    "kind": "bluesky",
+    "source": "acleddata.bsky.social",
+    "note": "Armed Conflict Location & Event Data project",
+    "stance": "Research"
+  },
+  {
+    "id": "bellingcat",
+    "name": "Bellingcat",
+    "kind": "rss",
+    "source": "https://www.bellingcat.com/feed/",
+    "note": "Open-source investigations collective",
+    "stance": "Investigative"
+  },
+  {
+    "id": "oryx",
+    "name": "Oryx",
+    "kind": "rss",
+    "source": "https://www.oryxspioenkop.com/feeds/posts/default",
+    "note": "Counts equipment losses from photo and video evidence",
+    "stance": "Research"
+  },
+  {
+    "id": "militaryland",
+    "name": "Militaryland",
+    "kind": "rss",
+    "source": "https://militaryland.net/feed/",
+    "note": "Front-line maps and unit tracking for the war in Ukraine",
+    "stance": "Research"
+  },
+  {
+    "id": "twz",
+    "name": "The War Zone",
+    "kind": "rss",
+    "source": "https://www.twz.com/feed",
+    "note": "Defence news site",
+    "stance": "Press"
+  },
+  {
+    "id": "sudanwarmonitor",
+    "name": "Sudan War Monitor",
+    "kind": "rss",
+    "source": "https://sudanwarmonitor.com/feed",
+    "note": "Open-source reporting on the war in Sudan",
+    "stance": "Research"
+  },
+  {
+    "id": "longwar",
+    "name": "FDD's Long War Journal",
+    "kind": "rss",
+    "source": "https://www.longwarjournal.org/feed",
+    "note": "Jihadist groups and counter-terrorism; published by a hawkish US think tank",
+    "stance": "Research"
+  },
+  {
+    "id": "airwars",
+    "name": "Airwars",
+    "kind": "rss",
+    "source": "https://airwars.org/feed/",
+    "note": "Tracks civilian harm from military action",
+    "stance": "Research"
+  },
+  {
+    "id": "38north",
+    "name": "38 North",
+    "kind": "rss",
+    "source": "https://www.38north.org/feed/",
+    "note": "North Korea analysis, including satellite imagery",
+    "stance": "Research"
+  },
+  {
+    "id": "armscontrolwonk",
+    "name": "Arms Control Wonk",
+    "kind": "rss",
+    "source": "https://www.armscontrolwonk.com/feed/",
+    "note": "Nuclear and arms-control analysis",
+    "stance": "Research"
+  },
+  {
+    "id": "intelnews",
+    "name": "intelNews",
+    "kind": "rss",
+    "source": "https://intelnews.org/feed/",
+    "note": "Intelligence and espionage news",
+    "stance": "Research"
+  }
+]

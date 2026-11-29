@@ -16,7 +16,7 @@ export function LeanScale({ lean }: { lean: LeanT }) {
 }
 
 /** Ground-News-style bar: how the followed outlets spread across the lean scale. */
-export function LeanMix({ outlets, context = "followed" }: { outlets: Outlet[]; context?: "followed" | "story" }) {
+export function LeanMix({ outlets, context = "followed" }: { outlets: Outlet[]; context?: "followed" | "story" | "read" }) {
   const counts = LEANS.map((l) => ({ lean: l, n: outlets.filter((o) => o.lean === l).length }));
   const gaps = counts.filter((c) => c.n === 0 && c.lean !== "State-aligned").map((c) => c.lean.toLowerCase());
   return (
@@ -29,7 +29,7 @@ export function LeanMix({ outlets, context = "followed" }: { outlets: Outlet[]; 
       <div className="mix-legend">
         {counts.map((c) => <span key={c.lean}><i className={`seg-${LEANS.indexOf(c.lean)}`} />{c.lean} {c.n}</span>)}
       </div>
-      {gaps.length > 0 && <p className="hint">{context === "followed" ? `Blind spot: you follow no ${gaps.join(", ")} outlets.` : `Not reported by any ${gaps.join(", ")} outlet in our list.`}</p>}
+      {gaps.length > 0 && <p className="hint">{context === "followed" ? `Blind spot: you follow no ${gaps.join(", ")} outlets.` : context === "read" ? `You opened nothing from ${gaps.join(", ")} outlets.` : `Not reported by any ${gaps.join(", ")} outlet in our list.`}</p>}
     </div>
   );
 }

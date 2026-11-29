@@ -1,4 +1,5 @@
-# Reads every news feed every five minutes and publishes public/news/articles.json to the "live" branch,
+# Reads every news feed and OSINT source every five minutes and publishes public/news/articles.json and
+# osint.json to the "live" branch,
 # which the site loads from raw.githubusercontent.com. The branch holds one commit, replaced on each run.
 # GitHub runs five-minute schedules late when it is busy, so the real gap is often 5 to 15 minutes.
 name: Live news
@@ -22,12 +23,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run news
+      - run: npm run osint
       - name: Publish to the live branch
         working-directory: public/news
         run: |
           git init -q -b live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles.json
+          git add articles.json osint.json
           git commit -qm "News read at $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
