@@ -1,6 +1,6 @@
 import { fmtChange, fmtFigure, useMarkets } from "../lib/markets";
 
-/** The story country's economy at a glance: World Bank figures, OECD bond yield and its stock index. */
+/** The story country's economy at a glance: World Bank figures, OECD bond yield (via FRED) and its stock index. */
 export function EconomyLine({ code, name }: { code: string; name: string }) {
   const markets = useMarkets();
   if (markets.status !== "ready") return null;

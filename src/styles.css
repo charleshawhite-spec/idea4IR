@@ -638,3 +638,32 @@ h1 { font-size: clamp(28px, 3vw, 34px); line-height: 1.1 }
 .narr-others { border-left: 3px solid var(--line); padding-left: 12px; display: flex; flex-direction: column; gap: 10px }
 .narr-item { display: flex; flex-direction: column; gap: 2px }
 .own-word { font-weight: 800; background: color-mix(in srgb, var(--unv) 14%, transparent) }
+
+/* Balance page: compact rows */
+.compact-list { list-style: none; margin: 0; padding: 0 }
+.compact-list > li { display: flex; flex-direction: column; gap: 2px; padding-block: 7px; border-bottom: 1px solid var(--line) }
+.compact-list .compare-title { font-size: 16px }
+.compact-list .hint { font-size: 13px }
+.compact-list .narr-others { border-left: 0; padding-left: 0; gap: 0 }
+.compact-list .narr-others summary { cursor: pointer; font-size: 13px; color: var(--muted) }
+.compact-list .narr-others[open] { border-left: 3px solid var(--line); padding-left: 10px; display: flex; flex-direction: column; gap: 6px }
+details.how summary { cursor: pointer; font-size: 13px; color: var(--muted) }
+details.how p { margin: 6px 0 0 }
+.ai-sum { margin: 0; font-size: 15px; line-height: 1.45 }
+
+/* Heading pass (2026-11-29), after Arab News: a high-contrast serif everywhere a heading is read.
+   Headlines in regular weight; page and section titles bold, with the first letter in the accent colour. */
+:root { --f-head: "Playfair Display", Georgia, "Times New Roman", serif }
+h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
+.today-head h2, .where h2, .split h2, .council h2, .mkt h2, .own h2 {
+  font-family: var(--f-head); font-size: 22px; font-weight: 700; letter-spacing: 0; color: var(--ink);
+  border-top: 0; border-bottom: 1px solid var(--line); padding: 0 0 6px }
+.today-head h2::first-letter, .where h2::first-letter, .split h2::first-letter, .council h2::first-letter,
+.mkt h2::first-letter, .own h2::first-letter, .page-head h1::first-letter, .front-head h1::first-letter { color: var(--mark) }
+.blk h3, .compare-col h4, .blind-col h3 { font-family: var(--f-head); font-weight: 700; font-size: 17px }
+.d-head h2, .lead h3, .side-title, .reader-title, .v-title, .compare-title, .meetings a, .news-title { font-family: var(--f-head); font-weight: 400; letter-spacing: 0 }
+.lead h3 { font-size: 32px; line-height: 1.12 }
+.d-head h2 { font-size: 32px; line-height: 1.12 }
+.side-title { font-size: 18px; line-height: 1.2 }
+.compare-list .compare-title, .compact-list .compare-title { font-size: 17px }
+.kpis dd, .qprice, .figures dt { font-family: var(--f-display) }

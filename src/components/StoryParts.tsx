@@ -5,6 +5,7 @@ import { Reader } from "./Reader";
 import { Tr } from "./Tr";
 import { SaveClip } from "./SaveClip";
 import { leadImage } from "../lib/stories";
+import { useSummary } from "../lib/summaries";
 import type { Article, Story } from "../types";
 import { LeanScale } from "./Lean";
 import { ago, hostOf } from "./ui";
@@ -85,4 +86,10 @@ export function StoryBalance({ story }: { story: Story }) {
       <p className="hint">Ownership: {tally(story.outlets, "ownership")}. Reliability: {tally(story.outlets, "reliability")}.</p>
     </>
   );
+}
+
+/** Gemini's summary of the story's linked articles (see How it works). */
+export function AiSummary({ story }: { story: Story }) {
+  const found = useSummary(story);
+  return found ? <p className="ai-sum">{found.item.summary}</p> : null;
 }

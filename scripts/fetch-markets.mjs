@@ -1,10 +1,9 @@
 // Writes public/news/markets.json: market prices, 10-year government bond yields and public-finance
 // figures. All sources are free and need no key:
 // - prices: Yahoo Finance's public chart endpoint (unofficial; delayed, last trade or close)
-// - 10-year bond yields: OECD, monthly averages
+// - 10-year bond yields: OECD monthly averages, read from FRED (St. Louis Fed)
 // - growth, inflation, debt, budget and current account: World Bank, latest year available
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import isoCountries from "i18n-iso-countries";
 
 const INSTRUMENTS = JSON.parse(readFileSync(new URL("../src/data/instruments.json", import.meta.url), "utf8"));
 const MAX_FAILED_SHARE = 0.25;
@@ -12,7 +11,7 @@ const MAX_FAILED_SHARE = 0.25;
 const KNOWN = new Set([...readFileSync(new URL("../src/data/countries.ts", import.meta.url), "utf8").matchAll(/"code":"([A-Z]{2})"/g)].map((m) => m[1]));
 const unknown = INSTRUMENTS.filter((i) => i.country !== null && !KNOWN.has(i.country));
 if (unknown.length) throw new Error(`Instruments with a country the site does not know: ${unknown.map((i) => `${i.symbol} ${i.country}`).join(", ")}`);
-// The OECD server answers the same query with 200 or 500 from one minute to the next, so server errors get two more tries.
+// Server errors get two more tries.
 const get = async (url, as, tries = 3) => {
   const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(30000) });
   if (res.status >= 500 && tries > 1) {
@@ -40,20 +39,15 @@ if (failed.length > INSTRUMENTS.length * MAX_FAILED_SHARE) throw new Error(`${fa
 if (failed.length) console.warn(`::warning::${failed.length} price(s) skipped:\n${failed.join("\n")}`);
 const quotes = settled.filter((s) => s.status === "fulfilled").map((s) => s.value);
 
-// ---- 10-year government bond yields (OECD, monthly)
-const oecd = await get("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.IRLT.PA.....?lastNObservations=1&format=csvfilewithlabels", "text");
-const rows = oecd.trim().split("\n").map((l) => l.match(/("[^"]*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, "").replace(/^"|"$/g, "")));
-const head = rows[0];
-const col = (name) => {
-  const k = head.indexOf(name);
-  if (k < 0) throw new Error(`OECD file has no ${name} column`);
-  return k;
-};
-const [cArea, cTime, cValue] = [col("REF_AREA"), col("TIME_PERIOD"), col("OBS_VALUE")];
+// ---- 10-year government bond yields (OECD figures as republished by FRED, monthly; FRED answers reliably, the OECD API did not)
+// Countries whose FRED series is current; Iceland and Russia stopped, others have no series.
+const YIELD_COUNTRIES = "AU AT BE CA CL CZ DK FI FR DE GR HU IE IL IT JP KR LU MX NL NZ NO PL PT SK SI ES SE CH GB US ZA".split(" ");
 const yields = {};
-for (const r of rows.slice(1)) {
-  const code = isoCountries.alpha3ToAlpha2(r[cArea]);
-  if (code && r[cValue]) yields[code] = { value: Number(r[cValue]), period: r[cTime] };
+for (const code of YIELD_COUNTRIES) {
+  const csv = await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01${code}M156N`, "text");
+  const [date, value] = csv.trim().split("\n").at(-1).split(",");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Number(value))) throw new Error(`FRED yield for ${code} is not a date and number: ${date},${value}`);
+  yields[code] = { value: Number(value), period: date.slice(0, 7) };
 }
 
 // ---- public finances (World Bank, latest non-empty year per country)

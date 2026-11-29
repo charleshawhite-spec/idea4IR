@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Tr } from "../components/Tr";
-import { Coverage, Headline, StoryImage } from "../components/StoryParts";
+import { AiSummary, Coverage, Headline, StoryImage } from "../components/StoryParts";
+import { useSummary } from "../lib/summaries";
 import { ago } from "../components/ui";
 import { WorldMap } from "../components/WorldMap";
 import { COUNTRIES } from "../data/countries";
@@ -70,7 +71,7 @@ export function Home() {
               <StoryImage story={lead} size="large" />
               <div className="meta"><Coverage story={lead} /><span>{lead.country.name}{lead.topic ? ` · ${lead.topic}` : ""} · {ago(latest(lead))}</span></div>
               <h3><Headline a={lead.articles[0]!} className="plain-link" /></h3>
-              {lead.articles[0]!.summary && <p className="hint"><Tr text={lead.articles[0]!.summary} /></p>}
+              <LeadSummary story={lead} />
               <p className="hint">Reported by {outletLine(lead, 6)}</p>
             </article>
             <ol className="side">
@@ -120,4 +121,11 @@ export function Home() {
 
     </main>
   );
+}
+
+/** Gemini's summary when the hourly run wrote one for this story, otherwise the outlet's own feed summary. */
+function LeadSummary({ story }: { story: Story }) {
+  const ai = useSummary(story);
+  if (ai) return <AiSummary story={story} />;
+  return story.articles[0]!.summary ? <p className="hint"><Tr text={story.articles[0]!.summary} /></p> : null;
 }

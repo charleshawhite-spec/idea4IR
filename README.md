@@ -2,7 +2,7 @@
 
 A website for a political early-warning brief built on real news. You choose who you are (a government, an NGO, an international organisation or a multinational company), pick the countries you watch and the focus areas you care about, and get ranked alerts with claim-level sourcing, a sources list and a one-page note.
 
-> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every hour. Grouping and ranking are automatic word matching and are not checked by an editor. There are no AI summaries yet.
+> **Prototype running on real news.** Every story, headline, image and link comes from a real article in an outlet's own RSS feed, collected every hour. Grouping and ranking are automatic word matching and are not checked by an editor. The top stories carry a short AI summary (Google Gemini, free tier), written only from the headlines and feed summaries of their linked articles and labelled as AI-written.
 
 ## Run it
 
@@ -91,7 +91,7 @@ Menus, headings and the home page are translated into the six official UN langua
 
 ## Next steps
 
-1. **AI summaries and "what it means for you"**, grounded only in the linked articles. Needs an AI API key and a small server to keep it secret (for example a Cloudflare Worker); a public static site cannot hold a key.
+1. **AI summaries**: done. `scripts/summarize.mjs` runs in the hourly deploy with the repository secret `GEMINI_API_KEY` (never in the browser) and writes `public/news/summaries.json`. Stories whose articles have not changed keep their summary. Keep billing off on the key's Google project so the free tier cannot charge.
 2. Feeds in local languages (Arabic, French, Spanish, Russian, Chinese) with translation.
 3. Email digest and instant alerts using the saved delivery settings.
 4. Accounts and shared focus areas for a team.

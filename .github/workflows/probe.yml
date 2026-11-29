@@ -8,11 +8,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Headers
-        run: |
-          curl -sL --max-time 120 "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV" -o sdn.csv; head -c 600 sdn.csv; echo; grep -m3 vessel sdn.csv; echo ---
-          curl -sL --max-time 120 "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV" -o alt.csv; head -3 alt.csv; ls -la alt.csv; echo ---
-          curl -sL --max-time 120 "https://scsanctions.un.org/resources/xml/en/consolidated.xml" -o un.xml; head -c 300 un.xml; echo; python3 -c "
-          import re;s=open('un.xml').read();i=s.index('<INDIVIDUAL>');print(s[i:i+2500]);j=s.index('<ENTITY>');print(s[j:j+1500])"; echo ---
-          curl -sL --max-time 180 "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw" -o eu.csv; head -3 eu.csv | cut -c1-3000; ls -la eu.csv; echo ---
-          curl -sL --max-time 180 "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv" -o uk.csv; head -4 uk.csv | cut -c1-3000; ls -la uk.csv
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run news
+      - run: /usr/bin/time -v node scripts/fetch-sanctions.mjs 2>&1 | grep -v "^\s" ; node -e 'const s=require("./public/news/sanctions.json"); console.log(JSON.stringify(s.recent.slice(0,8))); console.log(JSON.stringify(s.matches.filter(m=>m.confidence==="medium").slice(0,40).map(m=>m.name+" / "+m.articles[0].title)))'
