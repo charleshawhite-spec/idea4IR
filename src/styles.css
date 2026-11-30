@@ -731,3 +731,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
   .pdb { max-width: none }
   body { background: #fff; color: #000 }
 }
+/* Type-ahead country box */
+.cs { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.cs input { width: 230px; max-width: 100% }
+.cs-hint { font-size: 13px; color: var(--muted) }

@@ -1,3 +1,4 @@
+import { CountrySelect } from "../components/CountrySelect";
 import { useMemo, useState } from "react";
 import { Headline } from "../components/StoryParts";
 import { ago } from "../components/ui";
@@ -21,8 +22,8 @@ const countriesIn = (text: string) => COUNTRIES.filter((x) => text.includes(x.na
 export function WordsVotes({ file }: { file: UnVotesFile }) {
   const { profile } = useStore();
   const news = useNews();
-  const [name, setName] = useState(profile && profile.watch[0] ? country(profile.watch[0]).name : "United States");
-  const c = SORTED.find((x) => x.name.toLowerCase() === name.trim().toLowerCase());
+  const [code, setCode] = useState(profile && profile.watch[0] ? profile.watch[0] : "US");
+  const c = SORTED.find((x) => x.code === code);
   const rows = useMemo(() => {
     if (!c || news.status !== "ready") return [];
     // Only words that few headlines use count as a shared subject ("embargo", "Houthi"), not "attack" or "American".
@@ -54,8 +55,7 @@ export function WordsVotes({ file }: { file: UnVotesFile }) {
   return (
     <section className="council">
       <div className="row">
-        <input list="wv-countries" aria-label="Country" placeholder="Type or pick a country" value={name} onChange={(e) => setName(e.target.value)} onFocus={(e) => e.target.select()} />
-        <datalist id="wv-countries">{SORTED.map((x) => <option key={x.code} value={x.name} />)}</datalist>
+        <CountrySelect id="wv-country" value={code} onChange={setCode} placeholder="Type a country" />
         <span className="hint">How it voted, next to what the news says now on the same subject.</span>
       </div>
       {news.status === "loading" && <p className="hint">Loading the news…</p>}

@@ -1,3 +1,4 @@
+import { CountrySelect } from "../components/CountrySelect";
 import { useState } from "react";
 import { QuoteCard } from "../components/MarketParts";
 import { COUNTRIES } from "../data/countries";
@@ -23,7 +24,7 @@ export function Markets() {
   const markets = useMarkets();
   const { profile } = useStore();
   const [region, setRegion] = useState<MarketRegion>("World");
-  const [pick, setPick] = useState(profile && profile.kind !== "observer" ? country(profile.watch[0]!).name : "United States");
+  const [pick, setPick] = useState(profile && profile.kind !== "observer" ? profile.watch[0]! : "US");
 
   return (
     <div className="stack">
@@ -36,7 +37,7 @@ export function Markets() {
       {markets.status === "ready" && (
         <>
           <div className="mk-find">
-            <CountryPanel file={markets.file} name={pick} setName={setPick} />
+            <CountryPanel file={markets.file} code={pick} setCode={setPick} />
             <FundSearch quotes={markets.file.quotes} />
           </div>
           <section className="mkt">
@@ -62,8 +63,8 @@ export function Markets() {
 }
 
 /** One country at a glance: pick it from the list or type to search. */
-function CountryPanel({ file, name, setName }: { file: MarketsFile; name: string; setName: (n: string) => void }) {
-  const c = SORTED.find((x) => x.name.toLowerCase() === name.trim().toLowerCase());
+function CountryPanel({ file, code, setCode }: { file: MarketsFile; code: string; setCode: (c: string) => void }) {
+  const c = SORTED.find((x) => x.code === code);
   const e = c ? file.economy[c.code] : undefined;
   const y = c ? file.yields[c.code] : undefined;
   const quotes = c ? file.quotes.filter((q) => q.country === c.code) : [];
@@ -72,8 +73,7 @@ function CountryPanel({ file, name, setName }: { file: MarketsFile; name: string
     <section className="mkt">
       <h2>Country</h2>
       <div className="row">
-        <input id="mk-country" list="mk-countries" aria-label="Country" placeholder="Type or pick a country" value={name} onChange={(ev) => setName(ev.target.value)} onFocus={(ev) => ev.target.select()} />
-        <datalist id="mk-countries">{SORTED.map((x) => <option key={x.code} value={x.name} />)}</datalist>
+        <CountrySelect id="mk-country" value={code} onChange={setCode} placeholder="Type a country" />
       </div>
       {!c ? <p className="hint">Pick a country from the list.</p> : (
         <>
