@@ -1,9 +1,9 @@
 # Reads every news feed and OSINT source every five minutes and publishes public/news/articles.json and
 # osint.json to the "live" branch, which the site loads from raw.githubusercontent.com.
 # The branch holds one commit, replaced each round.
-# GitHub starts scheduled runs up to an hour late, so a five-minute schedule fired about once an hour.
-# Instead each run reads and publishes every five minutes for an hour, and a run is started every half hour:
-# the newer run cancels the older one, so a late start leaves no gap.
+# GitHub starts scheduled runs late and skips many: in practice one every one to two and a half hours.
+# So each run reads and publishes every five minutes for almost six hours (the job limit), and a run is
+# requested every half hour: whichever starts next cancels the older one, so there is no gap.
 name: Live news
 on:
   schedule:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 355
     steps:
       # The news must match the site's code (outlet and country lists), so use the commit the site is running,
       # not the newest one: a push can reach main minutes before its Pages deploy, or its deploy can fail.
@@ -43,17 +43,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Read and publish every five minutes for an hour
+      - name: Read and publish every five minutes for almost six hours
         env:
           LIVE_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
           OSINT_URL: https://raw.githubusercontent.com/${{ github.repository }}/live/osint.json
+          ROUNDS: 68
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Google News is read for a third of the countries each round; the others come from the last published file.
           mkdir -p public/news
           curl -sf -o public/news/articles.json "${OSINT_URL%osint.json}articles.json" || echo "No published news file yet"
-          for round in $(seq 1 12); do
+          for round in $(seq 1 $ROUNDS); do
             started=$(date +%s)
             if npm run news; then
               # The OSINT page is separate from the news: if its sources fail, the last OSINT file stays in place.
@@ -64,5 +65,5 @@ jobs:
               echo "::warning::News could not be read in round $round; the last published file stays"
             fi
             wait=$(( 300 - ($(date +%s) - started) ))
-            if [ "$round" -lt 12 ] && [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+            if [ "$round" -lt "$ROUNDS" ] && [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           done
