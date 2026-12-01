@@ -8,11 +8,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run news
-      - run: /usr/bin/time -v node scripts/fetch-sanctions.mjs 2>&1 | grep -v "^\s" ; node -e 'const s=require("./public/news/sanctions.json"); console.log(JSON.stringify(s.recent.slice(0,8))); console.log(JSON.stringify(s.matches.filter(m=>m.confidence==="medium").slice(0,40).map(m=>m.name+" / "+m.articles[0].title)))'
+      - name: Aggregators
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for q in Kenya Peru Mongolia Ukraine; do
+            curl -s --max-time 30 -A "$UA" "https://news.google.com/rss/search?q=$q&hl=en-US&gl=US&ceid=US:en" -o g.xml -w "google $q %{http_code} %{size_download}\n" || true
+            echo "items $(grep -o '<item>' g.xml | wc -l) sources $(grep -o '<source url="[^"]*"' g.xml | sort -u | wc -l)"; grep -o '<source url="[^"]*">[^<]*' g.xml | head -3
+            grep -o '<link>[^<]*' g.xml | sed -n 2p; grep -o '<pubDate>[^<]*' g.xml | head -2
+          done
+          curl -s --max-time 30 -A "$UA" "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en" -o g.xml -w "google top %{http_code} %{size_download}\n"; grep -o '<item>' g.xml | wc -l
+          curl -s --max-time 30 -A "$UA" "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en" -o g.xml -w "google world %{http_code}\n"; grep -o '<item>' g.xml | wc -l
+          curl -s --max-time 30 -A "$UA" "https://www.bing.com/news/search?q=Kenya&format=rss" -o b.xml -w "bing %{http_code} %{size_download}\n" || true; grep -o '<item>' b.xml | wc -l; head -c 600 b.xml; echo
+          curl -s --max-time 40 -A "$UA" "https://api.gdeltproject.org/api/v2/doc/doc?query=Kenya&mode=artlist&format=json&maxrecords=50" -o d.json -w "gdelt %{http_code} %{size_download}\n" || true; head -c 300 d.json; echo
+          # rate test: 40 quick google requests
+          ok=0; for i in $(seq 1 40); do c=$(curl -s --max-time 20 -A "$UA" -o /dev/null -w '%{http_code}' "https://news.google.com/rss/search?q=country$i+news&hl=en-US&gl=US&ceid=US:en"); [ "$c" = 200 ] && ok=$((ok+1)); done; echo "google 40 burst ok=$ok"
