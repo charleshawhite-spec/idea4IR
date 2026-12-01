@@ -13,7 +13,7 @@ export function fetchNews(): Promise<NewsFile> {
     if (!res.ok) throw new Error(`The live news file returned ${res.status}`);
     return res.json() as Promise<NewsFile>;
   }).then((news) => {
-    registerSources(news.sources ?? {}); // TRANSITION: remove "?? {}" once the live file has "sources"
+    registerSources(news.sources);
     return news;
   });
 }

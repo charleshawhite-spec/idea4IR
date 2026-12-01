@@ -32,7 +32,7 @@ export function Alerts() {
       <div className="page-head">
         <h1>{t("alerts.title")}</h1>
         {brief.status === "ready" && (
-          <p className="hint">Collected {new Date(brief.news.fetchedAt).toLocaleString(document.documentElement.lang, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} from {(brief.news.outlets ?? brief.news.feeds).toLocaleString()} outlets · {t("alerts.count", { n: brief.ranked.filter((r) => r.score > 0).length, total: brief.ranked.length })}</p>
+          <p className="hint">Collected {new Date(brief.news.fetchedAt).toLocaleString(document.documentElement.lang, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} from {brief.news.outlets.toLocaleString()} outlets · {t("alerts.count", { n: brief.ranked.filter((r) => r.score > 0).length, total: brief.ranked.length })}</p>
         )}
       </div>
       <Composer example={`For example: warn me about protests or elections in ${first}`} />

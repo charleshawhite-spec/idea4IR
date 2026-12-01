@@ -12,7 +12,7 @@ const MAX_SHOWN = 150;
 type Scope = "focus" | "countries" | "all";
 // Runs on every load of the file, before it is shown: register the Google News outlets it names, then list its ids.
 const idsOf = (f: NewsFile) => {
-  registerSources(f.sources ?? {}); // TRANSITION: remove "?? {}" once the live file has "sources"
+  registerSources(f.sources);
   return f.articles.map((a) => a.id);
 };
 
