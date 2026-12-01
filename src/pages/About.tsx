@@ -2,7 +2,7 @@ import FEEDS from "../data/feeds.json";
 import { outlet } from "../lib/outlets";
 
 const STEPS = [
-  ["Read", "Every hour, GitHub reads the news feeds of the outlets listed below and keeps articles from the last three days."],
+  ["Read", "Every five minutes, GitHub reads the news feeds of the outlets listed below and a Google News search for every country, which brings in articles from thousands more outlets, and keeps articles from the last three days."],
   ["Match countries", "Each article is tagged with the countries its headline or summary names."],
   ["Group", "Articles about the same country that share key headline words become one story."],
   ["Rank", "Stories are ranked by your focus areas, then by how many independent outlets reported them, then by time."],

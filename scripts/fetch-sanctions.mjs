@@ -4,7 +4,8 @@
 //
 // Matching is by full name only, so it can be wrong: a common name can belong to someone else.
 // To keep false matches down, a name must have at least two words that are not company suffixes,
-// a ship must be named next to a word such as "tanker", and each match carries a confidence:
+// an entity name cannot be made only of generic words such as "ministry" or "defence",
+// a ship must be named right after a word such as "tanker", and each match carries a confidence:
 // high for a person's name of three or more words or a company name of three or more words, medium otherwise.
 import { readFileSync, writeFileSync } from "node:fs";
 import { XMLParser } from "fast-xml-parser";
@@ -115,28 +116,34 @@ for (const [l, n] of Object.entries(counts)) if (n < 100) throw new Error(`Only 
 
 // ---- Match names against the news
 const norm = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim();
-const SUFFIX = new Set("of the and de la al el co ltd llc limited inc company corp group sa ooo jsc ao pjsc llp gmbh plc fze fzco".split(" "));
+// Words that do not tell one name from another: articles, company forms and Arabic name particles.
+const SUFFIX = new Set("of the and de la al el abd abu bin ibn bint co ltd llc limited inc company corp group sa ooo jsc ao pjsc llp gmbh plc fze fzco".split(" "));
 const words = (n) => n.split(" ").filter((w) => !SUFFIX.has(w));
+// An entity named only with these words ("Ministry of Defence", "Main Directorate") matches every country's news.
+const GENERIC = new Set("ministry defence defense energy finance economy main general directorate staff foreign affairs interior intelligence security service services central bank state national committee council office department army navy air force forces guard police agency oil gas port university institute centre center research development investment fund trade trading international global power electric industries industrial union front party movement people popular liberation justice health education culture transport communications federal federation republic".split(" "));
 const byName = new Map();
 for (const e of entries) {
   const n = norm(e.name);
   if (words(n).length < 2 || n.length < 8) continue;
+  if (e.type !== "person" && words(n).every((w) => GENERIC.has(w))) continue;
   if (!byName.has(n)) byName.set(n, []);
   byName.get(n).push(e);
 }
-const SHIP_WORD = /\b(tanker|vessel|ship|freighter|carrier|cargo)\b/i;
+// A ship counts only when the text calls it one right before its name ("the tanker Sparta II").
+const shipNamed = (text, key) => new RegExp(`(tanker|vessel|ship|freighter|carrier|boat)( the)? ${key}( |$)`).test(text);
 
 const { articles } = JSON.parse(readFileSync(new URL("../public/news/articles.json", import.meta.url), "utf8"));
 const found = new Map();
 for (const a of articles) {
   const raw = `${a.title}. ${a.summary}`;
-  const tokens = norm(raw).split(" ");
+  const normed = norm(raw);
+  const tokens = normed.split(" ");
   for (let i = 0; i < tokens.length; i++) {
     for (let n = 2; n <= 8 && i + n <= tokens.length; n++) {
       const key = tokens.slice(i, i + n).join(" ");
       const hits = byName.get(key);
       if (!hits) continue;
-      const kept = hits.filter((e) => e.type !== "vessel" || SHIP_WORD.test(raw));
+      const kept = hits.filter((e) => e.type !== "vessel" || shipNamed(normed, key));
       if (!kept.length) continue;
       if (!found.has(key)) found.set(key, { name: kept[0].name, entries: kept, articles: new Map() });
       found.get(key).articles.set(a.id, { id: a.id, title: a.title, url: a.url, outlet: a.outlet, published: a.published });
@@ -144,15 +151,30 @@ for (const a of articles) {
   }
 }
 // A shorter name inside a longer matched one ("Ali Khan" in "Ali Khan Mohammed") is dropped.
-const keys = [...found.keys()];
-const matches = keys
-  .filter((k) => !keys.some((o) => o !== k && o.includes(k)))
-  .map((k) => {
-    const m = found.get(k);
-    const type = m.entries[0].type;
-    const confidence = words(k).length >= 3 ? "high" : "medium";
-    const lists = [...new Map(m.entries.map((e) => [`${e.list}|${e.ref}`, { list: e.list, ref: e.ref, program: e.program, listed: e.listed }])).values()];
-    return { name: m.name, type, confidence, lists, articles: [...m.articles.values()].sort((x, y) => y.published.localeCompare(x.published)) };
+const keys = [...found.keys()].filter((k, _, all) => !all.some((o) => o !== k && o.includes(k)));
+// Spellings of the same listed record ("IRGC", "Islamic Revolution Guards Corps") become one match.
+const groups = [];
+for (const k of keys) {
+  const refs = new Set(found.get(k).entries.map((e) => `${e.list}|${e.ref}`));
+  const g = groups.find((x) => [...refs].some((r) => x.refs.has(r)));
+  if (g) { g.keys.push(k); refs.forEach((r) => g.refs.add(r)); }
+  else groups.push({ keys: [k], refs });
+}
+const matches = groups
+  .map(({ keys: ks }) => {
+    const parts = ks.map((k) => found.get(k));
+    const all = parts.flatMap((m) => m.entries);
+    const best = ks.reduce((x, y) => (words(y).length > words(x).length ? y : x));
+    const lists = [...new Map(all.map((e) => [`${e.list}|${e.ref}`, { list: e.list, ref: e.ref, program: e.program, listed: e.listed }])).values()];
+    const articles = [...new Map(parts.flatMap((m) => [...m.articles.values()]).map((a) => [a.id, a])).values()];
+    return {
+      name: found.get(best).name,
+      also: ks.filter((k) => k !== best).map((k) => found.get(k).name),
+      type: all[0].type,
+      confidence: words(best).length >= 3 ? "high" : "medium",
+      lists,
+      articles: articles.sort((x, y) => y.published.localeCompare(x.published)),
+    };
   })
   .sort((a, b) => (a.confidence === b.confidence ? b.articles.length - a.articles.length : a.confidence === "high" ? -1 : 1));
 
@@ -167,6 +189,25 @@ const recent = entries
 
 const lists = Object.fromEntries(["ofac", "un", "eu", "uk"].map((l) => [l, { name: LISTS[l].name, page: LISTS[l].page, records: counts[l] }]));
 writeFileSync(new URL("../public/news/sanctions.json", import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), lists, matches, recent }));
+// ---- Every name and alias, for screening partner names in the browser (the names a user checks never leave their device).
+const records = [];
+const recordIndex = new Map();
+const names = [];
+const seenName = new Set();
+for (const e of entries) {
+  const id = `${e.list}|${e.ref}`;
+  if (!recordIndex.has(id)) {
+    recordIndex.set(id, records.length);
+    records.push([e.list, e.ref, e.type, e.program, e.name, e.listed]);
+  }
+  const n = norm(e.name);
+  if (n && !seenName.has(`${n}|${id}`)) {
+    seenName.add(`${n}|${id}`);
+    names.push([n, recordIndex.get(id)]);
+  }
+}
+writeFileSync(new URL("../public/news/sanctions-names.json", import.meta.url), JSON.stringify({ fetchedAt: new Date().toISOString(), lists, records, names }));
+
 console.log(`Read ${entries.length} names (${Object.entries(counts).map(([l, n]) => `${l} ${n}`).join(", ")}); ${byName.size} usable for matching`);
 console.log(`${matches.length} listed names in the news (${matches.filter((m) => m.confidence === "high").length} high confidence); ${recent.length} listed in the last ${RECENT_DAYS} days`);
 for (const m of matches.slice(0, 25)) console.log(`  [${m.confidence}] ${m.name} (${m.type}; ${m.lists.map((l) => l.list).join(", ")}) in ${m.articles.length}: ${m.articles[0].title}`);

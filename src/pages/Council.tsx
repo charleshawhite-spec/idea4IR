@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { WordsVotes } from "./WordsVotes";
 import { CountryVotes, useUnVotes, VoteList } from "./UnVotes";
 
 interface Meeting {
@@ -28,7 +29,7 @@ export function Council() {
   }, []);
 
   const votes = useUnVotes();
-  const [tab, setTab] = useState<"votes" | "country" | "meetings">("votes");
+  const [tab, setTab] = useState<"votes" | "country" | "words" | "meetings">("votes");
   const today = new Date().toISOString().slice(0, 10);
   const range = votes.status === "ready" && votes.file.votes.length > 0 ? `${votes.file.votes.length} votes since ${new Date(`${votes.file.votes.at(-1)!.date}T12:00:00Z`).toLocaleDateString(document.documentElement.lang, { month: "long", year: "numeric" })}` : "";
   return (
@@ -40,12 +41,14 @@ export function Council() {
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === "votes"} onClick={() => setTab("votes")}>Votes</button>
         <button role="tab" aria-selected={tab === "country"} onClick={() => setTab("country")}>How a country votes</button>
+        <button role="tab" aria-selected={tab === "words"} onClick={() => setTab("words")}>Words vs votes</button>
         <button role="tab" aria-selected={tab === "meetings"} onClick={() => setTab("meetings")}>Security Council meetings</button>
       </div>
       {tab !== "meetings" && votes.status === "loading" && <p className="hint">Loading UN votes…</p>}
       {tab !== "meetings" && votes.status === "error" && <p className="error">The UN votes could not be loaded ({votes.message}).</p>}
       {tab === "votes" && votes.status === "ready" && <VoteList file={votes.file} />}
       {tab === "country" && votes.status === "ready" && <CountryVotes file={votes.file} />}
+      {tab === "words" && votes.status === "ready" && <WordsVotes file={votes.file} />}
       {tab === "meetings" && (
         <>
           <p className="hint">Meetings of the last two weeks and those already scheduled. Listing from UN Web TV via <a href="https://transcripts.un.org" target="_blank" rel="noreferrer">transcripts.un.org</a>, checked every hour. The Council often schedules meetings only a few days ahead.</p>

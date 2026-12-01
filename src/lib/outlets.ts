@@ -26,8 +26,16 @@ export function recommendFor(watch: string[]): Recommendation[] {
   return [...local, ...regional, ...global];
 }
 
+// Outlets found through Google News ("g:site"), registered from each news file as it loads.
+const found = new Map<string, Outlet>();
+export function registerSources(sources: Record<string, { name: string; site: string }>) {
+  for (const [id, s] of Object.entries(sources)) {
+    if (!found.has(id)) found.set(id, { id, name: s.name, url: `https://${s.site}`, lean: "Not rated", ownership: "Unknown", reliability: "Not rated", covers: "global", note: "Found through Google News; not yet rated by this site" });
+  }
+}
+
 export function outlet(id: string): Outlet {
-  const o = OUTLETS.find((x) => x.id === id);
+  const o = OUTLETS.find((x) => x.id === id) ?? found.get(id);
   if (!o) throw new Error(`Unknown outlet: ${id}`);
   return o;
 }

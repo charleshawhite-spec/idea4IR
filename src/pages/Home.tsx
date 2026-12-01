@@ -54,12 +54,25 @@ export function Home() {
 
   return (
     <main className="home">
+      <section className="inner">
+       <div className="brief-band">
+        <div>
+          <h2>{t("home.own")}</h2>
+          <p>{t("home.lede")}</p>
+        </div>
+        <div className="row">
+          <a className="btn" href="#setup">{t("home.cta")}</a>
+          {profile ? <a className="textlink" href="#alerts">{t("home.open")} →</a> : <button className="linkbtn" onClick={observe}>{t("home.observe")} →</button>}
+        </div>
+       </div>
+      </section>
+
       <section className="inner today">
         <div className="front-head">
           <h1>{t("home.h1")}</h1>
           {news.status === "ready" && (
             <p className="hint">
-              Most-reported stories of the last three days · {news.news.articles.length.toLocaleString()} articles from {news.news.feeds} feeds · updated {new Date(news.news.fetchedAt).toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" })}
+              Most-reported stories of the last three days · {news.news.articles.length.toLocaleString()} articles from {(news.news.outlets ?? news.news.feeds).toLocaleString()} outlets · updated {new Date(news.news.fetchedAt).toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" })}
             </p>
           )}
         </div>
@@ -90,14 +103,6 @@ export function Home() {
         )}
       </section>
 
-      <section className="inner own">
-        <h2>{t("home.own")}</h2>
-        <p>{t("home.lede")}</p>
-        <div className="row">
-          <a className="btn" href="#setup">{t("home.cta")}</a>
-          {profile ? <a className="textlink" href="#alerts">{t("home.open")} →</a> : <button className="linkbtn" onClick={observe}>{t("home.observe")} →</button>}
-        </div>
-      </section>
 
       {news.status === "ready" && (
         <section className="inner where">

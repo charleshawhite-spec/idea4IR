@@ -75,3 +75,27 @@ export async function readFeed({ outlet, url }) {
   });
 }
 
+
+// ---- Google News: the search feed for one country gathers up to about 100 recent articles from thousands of outlets.
+const GOOGLE_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+const hostOf = (u) => new URL(u).hostname.replace(/^www\./, "");
+
+/** Articles from Google News naming a country; each keeps its publisher's name and site. */
+export async function readGoogleNews(c) {
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(`"${c.name}" when:2d`)}&hl=en-US&gl=US&ceid=US:en`;
+  const res = await fetch(url, { headers: { "User-Agent": GOOGLE_UA }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const items = asArray(parser.parse(await res.text()).rss?.channel?.item);
+  return items.flatMap((item) => {
+    const source = item.source;
+    const site = typeof source === "object" ? source["@url"] : null;
+    const name = plain(text(source));
+    const published = new Date(text(item.pubDate));
+    if (!site || !name || isNaN(published)) return [];
+    // Google appends " - Publisher" to each headline.
+    const title = plain(text(item.title)).replace(new RegExp(`\\s+-\\s+${escape(name)}$`), "");
+    const link = decode(text(item.link)).trim();
+    const named = countriesIn(title);
+    return [{ id: createHash("sha1").update(link).digest("hex").slice(0, 12), title, summary: "", url: link, source: { name, site: hostOf(site) }, image: null, published: published.toISOString(), countries: [c.code, ...named.filter((x) => x !== c.code)] }];
+  });
+}

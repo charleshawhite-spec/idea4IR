@@ -38,6 +38,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run summaries
+      - run: npm run sanctions
       - run: npm run unsc
       - run: npm run unvotes
       - run: npm run feeds

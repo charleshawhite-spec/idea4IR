@@ -5,7 +5,9 @@ export function ago(iso: string): string {
   const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
   if (mins < 60) return `${Math.max(1, mins)} min ago`;
   const h = Math.round(mins / 60);
-  return h < 24 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
+  if (h < 24) return `${h} h ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "1 day ago" : `${d} days ago`;
 }
 
 export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");

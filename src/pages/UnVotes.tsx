@@ -1,9 +1,10 @@
+import { CountrySelect } from "../components/CountrySelect";
 import { useEffect, useState } from "react";
 import { COUNTRIES } from "../data/countries";
 import { country } from "../lib/countries";
 import { useStore } from "../lib/store";
 
-type Cast = "Y" | "N" | "A" | "X"; // yes, no, abstained, did not vote
+export type Cast = "Y" | "N" | "A" | "X"; // yes, no, abstained, did not vote
 export interface UnVote {
   id: string;
   symbol: string;
@@ -38,7 +39,7 @@ export function useUnVotes(): State {
   return state;
 }
 
-const CAST_LABEL: Record<Cast, string> = { Y: "Yes", N: "No", A: "Abstained", X: "Did not vote" };
+export const CAST_LABEL: Record<Cast, string> = { Y: "Yes", N: "No", A: "Abstained", X: "Did not vote" };
 const shortDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short", year: "numeric" });
 /** Only adopted texts get a resolution symbol (A/RES/…, S/RES/…); a recorded vote under a draft symbol failed. */
 const adopted = (v: UnVote) => /^[AS]\/RES\//.test(v.symbol);
@@ -111,13 +112,13 @@ export function VoteList({ file }: { file: UnVotesFile }) {
 
 const votesWord = (n: number) => `${n} ${n === 1 ? "vote" : "votes"}`;
 const P5 = ["US", "CN", "RU", "GB", "FR"];
-const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
+export const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
 
 /** One country's record: how often it voted yes, no or abstained, who it voted with, and each vote. */
 export function CountryVotes({ file }: { file: UnVotesFile }) {
   const { profile } = useStore();
-  const [name, setName] = useState(profile && profile.watch[0] ? country(profile.watch[0]).name : "United States");
-  const c = SORTED.find((x) => x.name.toLowerCase() === name.trim().toLowerCase());
+  const [code, setCode] = useState(profile && profile.watch[0] ? profile.watch[0] : "US");
+  const c = SORTED.find((x) => x.code === code);
   const mine = c ? file.votes.filter((v) => v.votes[c.code]) : [];
   const count = (cast: Cast) => mine.filter((v) => v.votes[c!.code] === cast).length;
   const pct = (n: number, d: number) => `${Math.round((n / d) * 100)}%`;
@@ -128,8 +129,7 @@ export function CountryVotes({ file }: { file: UnVotesFile }) {
   return (
     <section className="council">
       <div className="row">
-        <input list="un-countries" aria-label="Country" placeholder="Type or pick a country" value={name} onChange={(e) => setName(e.target.value)} onFocus={(e) => e.target.select()} />
-        <datalist id="un-countries">{SORTED.map((x) => <option key={x.code} value={x.name} />)}</datalist>
+        <CountrySelect id="un-country" value={code} onChange={setCode} placeholder="Type a country" />
       </div>
       {!c ? <p className="hint">Pick a country from the list.</p> : mine.length === 0 ? <p className="hint">{c.observer ? `${c.name} is a UN observer state: it takes part in General Assembly debates but cannot vote, so it has no recorded votes. Resolutions about it are listed under Votes.` : `${c.name} took part in none of these recorded votes.`}</p> : (
         <>

@@ -6,6 +6,7 @@ const SCALE = LEANS.filter((l) => l !== "State-aligned");
 /** Five-step left-to-right scale with a marker, or a badge for state-aligned outlets. */
 export function LeanScale({ lean }: { lean: LeanT }) {
   if (lean === "State-aligned") return <span className="pill p-unv">State-aligned</span>;
+  if (lean === "Not rated") return <span className="hint">Lean not rated</span>;
   const pos = SCALE.indexOf(lean);
   return (
     <span className="lean" title={lean}>

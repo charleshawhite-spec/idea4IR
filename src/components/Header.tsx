@@ -8,12 +8,14 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "alerts", key: "nav.alerts" },
   { page: "live", key: "nav.live" },
   { page: "osint", key: "nav.osint" },
+  { page: "sanctions", key: "nav.sanctions" },
   { page: "focus", key: "nav.focus" },
   { page: "sources", key: "nav.sources" },
   { page: "balance", key: "nav.balance" },
   { page: "notebook", key: "nav.notebook" },
   { page: "markets", key: "nav.markets" },
   { page: "council", key: "nav.council" },
+  { page: "business", key: "nav.business" },
   { page: "about", key: "nav.about" },
 ];
 
@@ -35,12 +37,8 @@ export function Header({ page }: { page: Page }) {
     <header className={`site-header${open ? " open" : ""}`}>
       <div className="inner bar">
         <Wordmark />
+        <a href="#live" className="live-mark" aria-label="Live news"><i aria-hidden="true" />Live</a>
         <button className="menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Menu"}</button>
-        <nav id="site-menu" aria-label="Main">
-          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "live" || n.page === "osint" || n.page === "balance" || n.page === "council" || n.page === "markets")).map((n) => (
-            <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
-          ))}
-        </nav>
         <div className="tools">
           <label className="sr" htmlFor="lang">{t("head.language")}</label>
           <select id="lang" value={lang} onChange={(e) => { const l = e.target.value as Lang; prepareTranslator(l).catch(() => undefined); setLang(l); }}>
@@ -52,9 +50,16 @@ export function Header({ page }: { page: Page }) {
           {profile ? (
             <a href="#settings" className="who" aria-current={page === "settings" ? "page" : undefined}>{profile.name}</a>
           ) : (
-            <a href="#setup" className="btn small">{t("head.start")}</a>
+            <a href="#setup" className="btn small">{t("home.cta")}</a>
           )}
         </div>
+      </div>
+      <div className="inner navrow">
+        <nav id="site-menu" aria-label="Main">
+          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "live" || n.page === "osint" || n.page === "sanctions" || n.page === "balance" || n.page === "council" || n.page === "markets" || n.page === "business")).map((n) => (
+            <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
+          ))}
+        </nav>
       </div>
       <p className="dateline"><span className="inner"><span>{new Date().toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>{(support === "browser" || support === "none") && <span>{t(support === "browser" ? "notice.translated" : "notice.untranslated")}</span>}</span></p>
     </header>

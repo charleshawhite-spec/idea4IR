@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { NewsFile } from "../types";
 import { liveUrl } from "./live";
+import { registerSources } from "./outlets";
 import { rank, type Ranked } from "./relevance";
 import { hydrateStories } from "./stories";
 import { useStore } from "./store";
@@ -11,6 +12,9 @@ export function fetchNews(): Promise<NewsFile> {
   return fetch(liveUrl("articles.json"), { cache: "no-cache" }).then((res) => {
     if (!res.ok) throw new Error(`The live news file returned ${res.status}`);
     return res.json() as Promise<NewsFile>;
+  }).then((news) => {
+    registerSources(news.sources ?? {}); // TRANSITION: remove "?? {}" once the live file has "sources"
+    return news;
   });
 }
 

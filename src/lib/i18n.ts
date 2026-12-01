@@ -11,7 +11,7 @@ const en = {
   "nav.news": "Headlines",
   "nav.focus": "Focus areas",
   "nav.sources": "Sources",
-  "nav.note": "Daily note", "nav.notebook": "Notebook", "nav.live": "Live", "nav.osint": "OSINT", "nav.balance": "Balance", "nav.council": "UN", "nav.markets": "Markets",
+  "nav.note": "Daily note", "nav.notebook": "Notebook", "nav.live": "Live", "nav.osint": "OSINT", "nav.sanctions": "Sanctions", "nav.business": "Business", "nav.balance": "Balance", "nav.council": "UN", "nav.markets": "Markets",
   "nav.about": "How it works",
   "nav.settings": "Settings",
   "head.start": "Get started",
@@ -37,7 +37,7 @@ const en = {
   "home.for.mnc.d": "See regulation, export controls and unrest that affect operations abroad.",
   "home.stepsTitle": "How it works",
   "home.step1": "You choose the countries to watch and describe your topics in your own words.",
-  "home.step2": "Every hour the news feeds of about 50 outlets are read, and each article is tagged with the countries it names.",
+  "home.step2": "Every five minutes the feeds of about 150 outlets and a Google News search for every country are read, bringing in articles from thousands of outlets, and each article is tagged with the countries it names.",
   "home.step3": "Articles about the same development are grouped into one story, and you see how many independent outlets reported it.",
   "home.step4": "Stories are ranked by your focus areas, and you keep what matters, with your notes and next steps, in your notebook.",
   "footer.tagline": "Political early warning for governments, NGOs, international organisations and companies.",
@@ -79,7 +79,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const fr: Record<Key, string> = {
-  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.notebook": "Carnet", "nav.live": "En direct", "nav.osint": "OSINT", "nav.balance": "Équilibre", "nav.council": "ONU", "nav.markets": "Marchés", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
+  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.notebook": "Carnet", "nav.live": "En direct", "nav.osint": "OSINT", "nav.sanctions": "Sanctions", "nav.business": "Entreprises", "nav.balance": "Équilibre", "nav.council": "ONU", "nav.markets": "Marchés", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
   "head.start": "Commencer", "head.theme": "Thème", "head.language": "Langue",
   "theme.light": "Clair", "theme.dark": "Sombre",
   "notice": "Actualités réelles de médias internationaux et régionaux, collectées toutes les quelques minutes.",
@@ -95,7 +95,7 @@ const fr: Record<Key, string> = {
   "home.for.mnc": "Entreprises", "home.for.mnc.d": "Voir la réglementation, les contrôles à l'exportation et les troubles qui touchent vos activités.",
   "home.stepsTitle": "Comment le point est préparé",
   "home.step1": "Vous choisissez les pays à suivre et décrivez vos thèmes avec vos mots.",
-  "home.step2": "Toutes les heures, les flux d'environ 50 médias sont lus et chaque article est associé aux pays qu'il mentionne.",
+  "home.step2": "Toutes les cinq minutes, les flux d'environ 150 médias et une recherche Google Actualités pour chaque pays sont lus, soit des articles de milliers de médias, et chaque article est associé aux pays qu'il mentionne.",
   "home.step3": "Les articles sur un même événement sont regroupés en un sujet, avec le nombre de médias indépendants qui l'ont couvert.",
   "home.step4": "Les sujets sont classés selon vos thèmes et vous gardez l'essentiel, avec vos notes et prochaines étapes, dans votre carnet.",
   "footer.tagline": "Alerte précoce politique pour les gouvernements, ONG, organisations internationales et entreprises.",
@@ -114,7 +114,7 @@ const fr: Record<Key, string> = {
 };
 
 const es: Record<Key, string> = {
-  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.notebook": "Cuaderno", "nav.live": "En vivo", "nav.osint": "OSINT", "nav.balance": "Equilibrio", "nav.council": "ONU", "nav.markets": "Mercados", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
+  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.notebook": "Cuaderno", "nav.live": "En vivo", "nav.osint": "OSINT", "nav.sanctions": "Sanciones", "nav.business": "Empresas", "nav.balance": "Equilibrio", "nav.council": "ONU", "nav.markets": "Mercados", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
   "head.start": "Empezar", "head.theme": "Tema", "head.language": "Idioma",
   "theme.light": "Claro", "theme.dark": "Oscuro",
   "notice": "Noticias reales de medios internacionales y regionales, recogidas cada pocos minutos.",
@@ -130,7 +130,7 @@ const es: Record<Key, string> = {
   "home.for.mnc": "Empresas", "home.for.mnc.d": "Vea la regulación, los controles de exportación y los disturbios que afectan a sus operaciones.",
   "home.stepsTitle": "Cómo se elabora el resumen",
   "home.step1": "Usted elige los países y describe sus temas con sus propias palabras.",
-  "home.step2": "Cada hora se leen los canales de unos 50 medios y cada artículo se etiqueta con los países que menciona.",
+  "home.step2": "Cada cinco minutos se leen los canales de unos 150 medios y una búsqueda de Google Noticias para cada país, con artículos de miles de medios, y cada artículo se etiqueta con los países que menciona.",
   "home.step3": "Los artículos sobre un mismo hecho se agrupan en una historia y se ve cuántos medios independientes informaron de ella.",
   "home.step4": "Las historias se ordenan según sus temas y guarda lo importante, con sus notas y próximos pasos, en su cuaderno.",
   "footer.tagline": "Alerta temprana política para gobiernos, ONG, organismos internacionales y empresas.",
@@ -149,7 +149,7 @@ const es: Record<Key, string> = {
 };
 
 const ar: Record<Key, string> = {
-  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.notebook": "دفتر الملاحظات", "nav.live": "مباشر", "nav.osint": "OSINT", "nav.balance": "التوازن", "nav.council": "الأمم المتحدة", "nav.markets": "الأسواق", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
+  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.notebook": "دفتر الملاحظات", "nav.live": "مباشر", "nav.osint": "OSINT", "nav.sanctions": "العقوبات", "nav.business": "الأعمال", "nav.balance": "التوازن", "nav.council": "الأمم المتحدة", "nav.markets": "الأسواق", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
   "head.start": "ابدأ", "head.theme": "المظهر", "head.language": "اللغة",
   "theme.light": "فاتح", "theme.dark": "داكن",
   "notice": "أخبار حقيقية من وسائل إعلام دولية وإقليمية تُجمع كل بضع دقائق.",
@@ -165,7 +165,7 @@ const ar: Record<Key, string> = {
   "home.for.mnc": "الشركات", "home.for.mnc.d": "اطّلع على اللوائح وضوابط التصدير والاضطرابات التي تمس عملياتك في الخارج.",
   "home.stepsTitle": "كيف يُعدّ الموجز",
   "home.step1": "تختار الدول التي تتابعها وتصف مواضيعك بكلماتك.",
-  "home.step2": "كل ساعة تُقرأ خلاصات نحو 50 وسيلة إعلام، ويُوسم كل مقال بالدول التي يذكرها.",
+  "home.step2": "كل خمس دقائق تُقرأ خلاصات نحو 150 وسيلة إعلام وبحث في أخبار Google لكل دولة، فتصل مقالات من آلاف الوسائل، ويُوسم كل مقال بالدول التي يذكرها.",
   "home.step3": "تُجمع المقالات عن التطور نفسه في قصة واحدة، مع عدد وسائل الإعلام المستقلة التي غطّتها.",
   "home.step4": "تُرتَّب القصص حسب مواضيعك، وتحفظ المهم مع ملاحظاتك وخطواتك التالية في دفترك.",
   "footer.tagline": "إنذار سياسي مبكر للحكومات والمنظمات غير الحكومية والمنظمات الدولية والشركات.",
@@ -184,7 +184,7 @@ const ar: Record<Key, string> = {
 };
 
 const zh: Record<Key, string> = {
-  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.notebook": "笔记本", "nav.live": "实时", "nav.osint": "开源情报", "nav.balance": "平衡", "nav.council": "联合国", "nav.markets": "市场", "nav.about": "工作原理", "nav.settings": "设置",
+  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.notebook": "笔记本", "nav.live": "实时", "nav.osint": "开源情报", "nav.sanctions": "制裁", "nav.business": "商业", "nav.balance": "平衡", "nav.council": "联合国", "nav.markets": "市场", "nav.about": "工作原理", "nav.settings": "设置",
   "head.start": "开始使用", "head.theme": "主题", "head.language": "语言",
   "theme.light": "浅色", "theme.dark": "深色",
   "notice": "每隔几分钟从国际和地区媒体收集的真实新闻。",
@@ -200,7 +200,7 @@ const zh: Record<Key, string> = {
   "home.for.mnc": "企业", "home.for.mnc.d": "了解影响海外业务的监管、出口管制和社会动荡。",
   "home.stepsTitle": "简报如何生成",
   "home.step1": "您选择关注的国家，并用自己的话描述关注主题。",
-  "home.step2": "每小时读取约 50 家媒体的新闻源，并为每篇文章标注其提到的国家。",
+  "home.step2": "每五分钟读取约 150 家媒体的新闻源以及针对每个国家的 Google 新闻搜索，汇集数千家媒体的文章，并为每篇文章标注其提到的国家。",
   "home.step3": "关于同一事态的文章归为一个事件，并显示有多少家独立媒体报道。",
   "home.step4": "新闻按您的主题排序，重要内容连同笔记和后续步骤都保存在您的笔记本中。",
   "footer.tagline": "面向政府、非政府组织、国际组织和企业的政治预警。",
@@ -219,7 +219,7 @@ const zh: Record<Key, string> = {
 };
 
 const ru: Record<Key, string> = {
-  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.notebook": "Блокнот", "nav.live": "Лента", "nav.osint": "OSINT", "nav.balance": "Баланс", "nav.council": "ООН", "nav.markets": "Рынки", "nav.about": "Как это работает", "nav.settings": "Настройки",
+  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.notebook": "Блокнот", "nav.live": "Лента", "nav.osint": "OSINT", "nav.sanctions": "Санкции", "nav.business": "Бизнес", "nav.balance": "Баланс", "nav.council": "ООН", "nav.markets": "Рынки", "nav.about": "Как это работает", "nav.settings": "Настройки",
   "head.start": "Начать", "head.theme": "Тема", "head.language": "Язык",
   "theme.light": "Светлая", "theme.dark": "Тёмная",
   "notice": "Реальные новости международных и региональных СМИ, собираются каждые несколько минут.",
@@ -235,7 +235,7 @@ const ru: Record<Key, string> = {
   "home.for.mnc": "Компании", "home.for.mnc.d": "Регулирование, экспортный контроль и беспорядки, которые затрагивают работу за рубежом.",
   "home.stepsTitle": "Как готовится сводка",
   "home.step1": "Вы выбираете страны и своими словами описываете темы.",
-  "home.step2": "Каждый час читаются ленты около 50 СМИ, и каждая статья помечается странами, которые в ней названы.",
+  "home.step2": "Каждые пять минут читаются ленты около 150 СМИ и поиск Google Новостей по каждой стране, что даёт статьи тысяч СМИ, и каждая статья помечается странами, которые в ней названы.",
   "home.step3": "Статьи об одном событии объединяются в сюжет, и видно, сколько независимых СМИ о нём сообщили.",
   "home.step4": "Сюжеты ранжируются по вашим темам, а важное вместе с заметками и следующими шагами хранится в вашем блокноте.",
   "footer.tagline": "Политическое раннее предупреждение для правительств, НКО, международных организаций и компаний.",

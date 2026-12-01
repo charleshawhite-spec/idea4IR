@@ -1,12 +1,13 @@
 import type { Lean, Outlet, Story } from "../types";
 
-export type Side = "left" | "centre" | "right" | "state";
-export const SIDE_LABEL: Record<Side, string> = { left: "Left-leaning", centre: "Centre", right: "Right-leaning", state: "State-aligned" };
+export type Side = "left" | "centre" | "right" | "state" | "unrated";
+export const SIDE_LABEL: Record<Side, string> = { left: "Left-leaning", centre: "Centre", right: "Right-leaning", state: "State-aligned", unrated: "Not rated" };
 
 export function sideOf(lean: Lean): Side {
   if (lean === "Left" || lean === "Centre-left") return "left";
   if (lean === "Right" || lean === "Centre-right") return "right";
   if (lean === "State-aligned") return "state";
+  if (lean === "Not rated") return "unrated";
   return "centre";
 }
 
