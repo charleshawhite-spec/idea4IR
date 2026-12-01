@@ -40,8 +40,8 @@ export interface FocusArea {
 
 export type FocusDraft = Omit<FocusArea, "id" | "on" | "sources">;
 
-export type Lean = "Left" | "Centre-left" | "Centre" | "Centre-right" | "Right" | "State-aligned";
-export type Ownership = "Public media" | "State-controlled" | "Private" | "Nonprofit" | "Cooperative" | "Intergovernmental";
+export type Lean = "Left" | "Centre-left" | "Centre" | "Centre-right" | "Right" | "State-aligned" | "Not rated";
+export type Ownership = "Public media" | "State-controlled" | "Private" | "Nonprofit" | "Cooperative" | "Intergovernmental" | "Unknown";
 
 export interface Outlet {
   id: string;
@@ -49,7 +49,7 @@ export interface Outlet {
   url: string;
   lean: Lean; // prototype estimate, not a verified rating
   ownership: Ownership;
-  reliability: "High" | "Mixed" | "Low";
+  reliability: "High" | "Mixed" | "Low" | "Not rated";
   covers: "global" | Region | string[]; // string[] = ISO codes of home countries
   note: string;
 }
@@ -73,6 +73,7 @@ export interface Article {
   image: string | null; // the outlet's own image for this article
   published: string; // ISO date
   countries: string[]; // ISO codes named in the title or summary
+  via?: "google"; // found through Google News search rather than the outlet's own feed
 }
 
 /** A story as the hourly run writes it: article ids, grouped by shared headline words. */
@@ -87,6 +88,8 @@ export interface StoryRecord {
 export interface NewsFile {
   fetchedAt: string;
   feeds: number;
+  outlets: number; // distinct outlets among the articles
+  sources: Record<string, { name: string; site: string }>; // outlets found through Google News ("g:site")
   articles: Article[];
   stories: StoryRecord[];
 }

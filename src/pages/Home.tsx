@@ -72,7 +72,7 @@ export function Home() {
           <h1>{t("home.h1")}</h1>
           {news.status === "ready" && (
             <p className="hint">
-              Most-reported stories of the last three days · {news.news.articles.length.toLocaleString()} articles from {news.news.feeds} feeds · updated {new Date(news.news.fetchedAt).toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" })}
+              Most-reported stories of the last three days · {news.news.articles.length.toLocaleString()} articles from {(news.news.outlets ?? news.news.feeds).toLocaleString()} outlets · updated {new Date(news.news.fetchedAt).toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" })}
             </p>
           )}
         </div>

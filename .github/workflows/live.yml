@@ -50,6 +50,9 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Google News is read for a third of the countries each round; the others come from the last published file.
+          mkdir -p public/news
+          curl -sf -o public/news/articles.json "${OSINT_URL%osint.json}articles.json" || echo "No published news file yet"
           for round in $(seq 1 12); do
             started=$(date +%s)
             if npm run news; then

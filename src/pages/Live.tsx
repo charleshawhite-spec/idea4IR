@@ -1,3 +1,4 @@
+import { registerSources } from "../lib/outlets";
 import { useMemo, useState } from "react";
 import { ArticleRow } from "../components/StoryParts";
 import { country } from "../lib/countries";
@@ -9,7 +10,11 @@ import type { Article, FocusArea, NewsFile } from "../types";
 const MAX_SHOWN = 150;
 
 type Scope = "focus" | "countries" | "all";
-const idsOf = (f: NewsFile) => f.articles.map((a) => a.id);
+// Runs on every load of the file, before it is shown: register the Google News outlets it names, then list its ids.
+const idsOf = (f: NewsFile) => {
+  registerSources(f.sources ?? {}); // TRANSITION: remove "?? {}" once the live file has "sources"
+  return f.articles.map((a) => a.id);
+};
 
 const text = (a: Article) => `${a.title} ${a.summary}`;
 const inFocus = (a: Article, watch: string[], focus: FocusArea[]) =>

@@ -5,7 +5,7 @@ import { READ_HOURLY, outlet, recommendFor } from "../lib/outlets";
 import { useT } from "../lib/i18n";
 import { useProfile, useStore } from "../lib/store";
 
-const REL_CLASS = { High: "p-pos", Mixed: "p-med", Low: "p-high" } as const;
+const REL_CLASS = { High: "p-pos", Mixed: "p-med", Low: "p-high", "Not rated": "p-line" } as const;
 
 export function Sources() {
   const profile = useProfile();
