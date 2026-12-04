@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 /** Files on the "live" branch, rewritten every five minutes by .github/workflows/live.yml.
  * GitHub's file server caches them for up to five minutes more. */
-export const liveUrl = (file: "articles.json" | "osint.json") => `https://raw.githubusercontent.com/charleshawhite-spec/idea4IR/live/${file}`;
+export type LiveFile = "articles.json" | "osint.json" | "flights.json";
+export const liveUrl = (file: LiveFile) => `https://raw.githubusercontent.com/charleshawhite-spec/idea4IR/live/${file}`;
 
 export type LiveState<T> = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; file: T; checked: Date };
 
@@ -10,7 +11,7 @@ const POLL_MS = 60_000;
 
 /** Loads a live file and checks it again every minute while the tab is visible.
  * `fresh` holds the ids that appeared after the page was opened. */
-export function useLiveFile<T>(file: "articles.json" | "osint.json", idsOf: (f: T) => string[]): { state: LiveState<T>; fresh: Set<string> } {
+export function useLiveFile<T>(file: LiveFile, idsOf: (f: T) => string[]): { state: LiveState<T>; fresh: Set<string> } {
   const [state, setState] = useState<LiveState<T>>({ status: "loading" });
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   const seen = useRef<Set<string> | null>(null);
