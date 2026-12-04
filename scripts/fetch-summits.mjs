@@ -15,6 +15,7 @@ const BODIES = ["G7 summit", "G20 summit", "ASEAN Summit", "East Asia Summit", "
 
 async function search(query) {
   const data = await json(`action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=20`);
+  if (!data.query) throw new Error(`Wikidata search for "${query}" failed: ${JSON.stringify(data.error ?? data)}`);
   return data.query.search.map((s) => s.title);
 }
 async function entities(ids) {
