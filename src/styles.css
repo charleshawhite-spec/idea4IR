@@ -783,6 +783,8 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
   .warmap-map { height: 380px }
   .warmap-list { height: auto; max-height: 420px }
 }
+.risk-big { margin: 0; font-size: 15px; color: var(--muted) }
+.risk-big b { font-family: var(--f-head); font-size: 34px; color: var(--ink) }
 .warmap-key { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px }
 .warmap-key i, .warmap-key .k-plane { display: inline-block; width: 12px; height: 12px; margin-inline-end: 8px; vertical-align: -1px; border-radius: 50% }
 .warmap-key .k-report { background: #C0392B }

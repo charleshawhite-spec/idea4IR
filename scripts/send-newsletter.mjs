@@ -1,7 +1,7 @@
 // Emails the day's most-reported stories to the Buttondown newsletter's subscribers.
 // Needs BUTTONDOWN_API_KEY (a repository secret). Sends only when SEND=yes; otherwise it prints the email.
 // Buttondown keeps the subscriber list and handles unsubscribing, so the site never stores an address.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const API = "https://api.buttondown.com/v1";
 const SITE = "https://charleshawhite-spec.github.io/idea4IR/";
@@ -34,6 +34,12 @@ const top = stories
   .slice(0, TOP);
 if (top.length === 0) throw new Error("No stories to send");
 
+// Today's regional summaries, when the site run has written them (the workflow downloads the published file).
+const REGIONS = new URL("../public/news/regions.json", import.meta.url);
+const regionsFile = existsSync(REGIONS) ? JSON.parse(readFileSync(REGIONS, "utf8")) : null;
+const regions = regionsFile?.date === new Date().toISOString().slice(0, 10) ? regionsFile.regions : [];
+console.log(regions.length ? `Including ${regions.length} regional summaries` : "No regional summaries from today; leaving them out");
+
 const day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const subject = `${day}: ${top[0].list[0].title}`;
 const body = [
@@ -45,6 +51,7 @@ const body = [
     `Reported by ${s.outlets.map((o) => outletName[o] ?? o).join(", ")}`,
     "",
   ]),
+  ...(regions.length ? ["**The day by region**", "", ...regions.flatMap((r) => [`*${r.name}.* ${r.summary}`, ""]), `More on the [regions page](${SITE}#regions).`, ""] : []),
   `Rank stories by your own countries and topics at [Early Warning Brief](${SITE}). Headlines are grouped automatically and not checked by an editor.`,
 ].join("\n");
 

@@ -30,6 +30,8 @@ export function Footer() {
           <a href="#elections">{t("nav.elections")}</a>
           <a href="#summits">{t("nav.summits")}</a>
           <a href="#statements">{t("nav.statements")}</a>
+          <a href="#risk">{t("nav.risk")}</a>
+          <a href="#regions">{t("nav.regions")}</a>
           <a href="#about">{t("nav.about")}</a>
           <a href="#settings">{t("nav.settings")}</a>
           <a href="https://github.com/charleshawhite-spec/idea4IR">GitHub</a>

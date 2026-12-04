@@ -23,6 +23,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run news
+      # Today's regional summaries, written by the hourly site run. Without one from today the email leaves them out.
+      - name: Regional summaries
+        run: curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/regions.json -o public/news/regions.json || echo "No published regional summaries"
       - run: npm run newsletter
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}

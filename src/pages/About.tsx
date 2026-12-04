@@ -39,7 +39,7 @@ export function About() {
           <ul>
             <li>Grouping and ranking use word matching, so some stories are split or merged wrongly, and a country can be tagged because its name appears in passing.</li>
             <li>Feeds are English-language for now.</li>
-            <li>The top stories carry a short AI summary from Google Gemini, written hourly from the headlines and feed summaries of the linked articles only. It is labelled, and it can be wrong.</li>
+            <li>The top stories carry a short AI summary from Google Gemini, written hourly from the headlines and feed summaries of the linked articles only. It is labelled, and it can be wrong. The regional summaries on "The day by region" are written the same way, once a day.</li>
             <li>Lean labels are rough estimates made for this prototype, not verified ratings.</li>
             <li>Suggested next steps are written by hand for each topic and type of reader; they are not AI.</li>
           </ul>

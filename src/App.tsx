@@ -24,6 +24,8 @@ import { Summits } from "./pages/Summits";
 import { Elections } from "./pages/Elections";
 import { Refugees } from "./pages/Refugees";
 import { Statements } from "./pages/Statements";
+import { Risk } from "./pages/Risk";
+import { Regions } from "./pages/Regions";
 
 const NEEDS_PROFILE: Page[] = ["alerts", "focus", "sources", "notebook", "settings"];
 
@@ -59,6 +61,8 @@ export function App() {
           {page === "elections" && <Elections />}
           {page === "refugees" && <Refugees />}
           {page === "statements" && <Statements />}
+          {page === "risk" && <Risk />}
+          {page === "regions" && <Regions />}
           {page === "about" && <About />}
           {page === "settings" && <Settings />}
           </PageError>

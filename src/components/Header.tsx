@@ -21,6 +21,8 @@ const NAV: { page: Page; key: Key; more?: true }[] = [
   { page: "refugees", key: "nav.refugees", more: true },
   { page: "summits", key: "nav.summits", more: true },
   { page: "statements", key: "nav.statements", more: true },
+  { page: "risk", key: "nav.risk", more: true },
+  { page: "regions", key: "nav.regions", more: true },
   { page: "balance", key: "nav.balance", more: true },
   { page: "business", key: "nav.business", more: true },
   { page: "focus", key: "nav.focus", more: true },
