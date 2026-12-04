@@ -24,8 +24,8 @@ const NAV: { page: Page; key: Key; more?: true }[] = [
   { page: "balance", key: "nav.balance", more: true },
   { page: "business", key: "nav.business", more: true },
   { page: "focus", key: "nav.focus", more: true },
-  { page: "sources", key: "nav.sources", more: true },
-  { page: "notebook", key: "nav.notebook", more: true },
+  { page: "sources", key: "nav.sources" },
+  { page: "notebook", key: "nav.notebook" },
   { page: "about", key: "nav.about", more: true },
 ];
 
