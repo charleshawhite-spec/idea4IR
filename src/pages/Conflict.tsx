@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WarMap } from "../components/WarMap";
 import { WorldMap } from "../components/WorldMap";
 import { country } from "../lib/countries";
 import { fmtCount, rememberCountry, shortDate, useNewsFile } from "../lib/data";
@@ -17,10 +18,14 @@ export function Conflict() {
         <h1>Conflict events</h1>
         <p className="hint">
           Every event of organised violence with at least one death, coded by the <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noreferrer">Uppsala Conflict Data Program</a> (Candidate Events Dataset, CC BY 4.0).
-          UCDP releases each month about a month after it ends, so this map runs a few weeks behind the news.
+          UCDP releases each month about a month after it ends, so the deaths map below runs a few weeks behind the news; the War monitor above is live.
           {state.status === "ready" && ` Events from ${shortDate(state.file.from)} to ${shortDate(state.file.to)} (releases ${state.file.versions.join(", ")}).`}
         </p>
       </div>
+      <section className="council">
+        <h2>War monitor</h2>
+        <WarMap />
+      </section>
       {state.status === "loading" && <p className="hint">Loading conflict events…</p>}
       {state.status === "error" && <p className="error">The conflict events could not be loaded ({state.message}).</p>}
       {state.status === "ready" && (() => {
