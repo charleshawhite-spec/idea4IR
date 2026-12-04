@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ago } from "../components/ui";
 import { country } from "../lib/countries";
 import { fuzzyDate, shortDate, useNewsFile } from "../lib/data";
 import type { SummitsFile, TreatiesFile } from "../types";
@@ -51,7 +52,7 @@ function SummitList() {
           )}
         </section>
       ))}
-      <p className="hint">A date shown as a month or a year has not been fixed yet. Wikidata is edited by volunteers: a summit appears here once someone has added it with a date.</p>
+      <p className="hint">A date shown as a month or a year has not been fixed yet. Wikidata is edited by volunteers: a summit appears here once someone has added it with a date. Read {ago(state.file.fetchedAt)}.</p>
     </>
   );
 }

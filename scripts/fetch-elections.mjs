@@ -7,16 +7,12 @@ import { writeNews } from "./lib/http.mjs";
 const OURS = new Set(countries.map((c) => c.code));
 const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 
-// Starting from the countries keeps the query small (a few dozen elections each) instead of scanning every dated
-// item in Wikidata; the optimizer hint keeps that order.
 const rows = await sparql(`
 SELECT ?e ?label ?date ?precision ?iso ?article WHERE {
-  hint:Query hint:optimizer "None" .
-  ?c wdt:P297 ?iso .
-  ?e wdt:P1001 ?c .
   ?e p:P585/psv:P585 [ wikibase:timeValue ?date; wikibase:timePrecision ?precision ] .
   FILTER(?date >= "${day(-30)}T00:00:00Z"^^xsd:dateTime && ?date <= "${day(366)}T00:00:00Z"^^xsd:dateTime)
-  ?e wdt:P31/wdt:P279* wd:Q40231 .
+  ?e wdt:P31/wdt:P279* wd:Q40231 ; wdt:P1001 ?c .
+  ?c wdt:P297 ?iso .
   ?e rdfs:label ?label . FILTER(LANG(?label) = "en")
   OPTIONAL { ?article schema:about ?e ; schema:isPartOf <https://en.wikipedia.org/> }
 }`);

@@ -24,7 +24,7 @@ export function Elections() {
     <div className="stack">
       <div className="page-head">
         <h1>Elections</h1>
-        <p className="hint">National elections in the next twelve months, from <a href="https://www.wikidata.org" target="_blank" rel="noreferrer">Wikidata</a>, checked every hour. A date shown as a month or a year has not been fixed yet. Under each election: the newest headlines in today's news that name the country together with words such as vote, campaign, protest or fraud.</p>
+        <p className="hint">National elections in the next twelve months, from <a href="https://www.wikidata.org" target="_blank" rel="noreferrer">Wikidata</a>, checked every hour. A date shown as a month or a year has not been fixed yet.{state.status === "ready" && ` Read ${ago(state.file.fetchedAt)}.`} Under each election: the newest headlines in today's news that name the country together with words such as vote, campaign, protest or fraud.</p>
       </div>
       <div className="seg-toggle" role="group" aria-label="Show">
         <button aria-pressed={!past} onClick={() => setPast(false)}>Coming up</button>
