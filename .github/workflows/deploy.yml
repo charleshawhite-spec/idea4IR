@@ -52,6 +52,8 @@ jobs:
           curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/statements.json -o public/news/statements.json || echo "No published statements yet"
       - run: npm run conflict
         continue-on-error: true
+      - run: npm run frontline
+        continue-on-error: true
       - run: npm run refugees
         continue-on-error: true
       - run: npm run disasters

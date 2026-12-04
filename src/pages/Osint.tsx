@@ -15,7 +15,7 @@ interface OsintSource {
   note: string;
   stance: string;
 }
-interface Post {
+export interface Post {
   id: string;
   source: string; // id in data/osint.json
   text: string;
@@ -24,7 +24,7 @@ interface Post {
   media: boolean;
   countries: string[];
 }
-interface OsintFile {
+export interface OsintFile {
   fetchedAt: string;
   sources: number;
   posts: Post[];

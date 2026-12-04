@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "gen:countries": "node scripts/gen-countries.mjs",
     "gen:map": "node --experimental-strip-types scripts/gen-map.mjs",
+    "gen:places": "node --experimental-strip-types scripts/gen-places.mjs",
     "news": "node scripts/fetch-news.mjs",
     "newsletter": "node scripts/send-newsletter.mjs",
     "unsc": "node scripts/fetch-unsc.mjs",
@@ -19,6 +20,7 @@
     "summaries": "node scripts/summarize.mjs",
     "sanctions": "node scripts/fetch-sanctions.mjs",
     "conflict": "node scripts/fetch-conflict.mjs",
+    "frontline": "node scripts/fetch-frontline.mjs",
     "refugees": "node scripts/fetch-refugees.mjs",
     "disasters": "node scripts/fetch-disasters.mjs",
     "elections": "node scripts/fetch-elections.mjs",
@@ -27,13 +29,16 @@
     "statements": "node scripts/fetch-statements.mjs"
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.23",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "all-the-cities": "^3.1.0",
     "d3-geo": "^3.1.2",
     "fast-xml-parser": "^4.5.7",
     "i18n-iso-countries": "^7.14.0",

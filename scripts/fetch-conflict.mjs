@@ -63,10 +63,12 @@ const events = files.flatMap((f) => f.rows).map((r) => ({
   type: TYPE[r.type_of_violence],
   sides: `${r.side_a} – ${r.side_b}`,
   place: r.where_coordinates,
+  lat: Number(r.latitude),
+  lon: Number(r.longitude),
   deaths: Number(r.best),
   civilians: Number(r.deaths_civilians),
 })).sort((a, b) => b.date.localeCompare(a.date));
-if (events.some((e) => !e.date || !e.type || Number.isNaN(e.deaths))) throw new Error("UCDP file has unexpected columns");
+if (events.some((e) => !e.date || !e.type || Number.isNaN(e.deaths) || Number.isNaN(e.lat) || Number.isNaN(e.lon))) throw new Error("UCDP file has unexpected columns");
 
 const byCountry = {};
 for (const e of events) {
