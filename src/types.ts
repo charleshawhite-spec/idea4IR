@@ -219,3 +219,41 @@ export interface FrontlineFile {
   fetchedAt: string;
   ukraine: { date: string; area: GeoJSON.MultiPolygon };
 }
+
+/** public/news/defence.json: SIPRI military spending and arms trade via the World Bank (scripts/fetch-defence.mjs). */
+export interface DefenceFigure {
+  value: number;
+  year: number;
+}
+export interface DefenceFile {
+  fetchedAt: string;
+  byCountry: Record<string, { spending?: DefenceFigure; share?: DefenceFigure; exports?: DefenceFigure; imports?: DefenceFigure }>;
+}
+
+/** public/news/risk.json: a simple risk score per country and its daily history (scripts/fetch-risk.mjs). */
+export interface RiskScore {
+  score: number;
+  conflict: number;
+  headlines: number;
+  election: number;
+  sanctions: number;
+  deaths: number;
+  alarms: number; // alarming headlines in the last three days
+  names: number; // sanctioned names in news about the country
+  electionInDays: number | null;
+}
+export interface RiskFile {
+  fetchedAt: string;
+  date: string;
+  conflictFrom: string;
+  conflictTo: string;
+  scores: Record<string, RiskScore>;
+  history: Record<string, Record<string, number>>; // date -> country -> score (zero scores left out)
+}
+
+/** public/news/regions.json: the day's summary per region (scripts/regional-brief.mjs). */
+export interface RegionsFile {
+  date: string;
+  generatedAt: string;
+  regions: { name: string; summary: string; stories: { title: string; url: string; country: string; outlets: number }[] }[];
+}

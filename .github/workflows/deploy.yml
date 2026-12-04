@@ -48,7 +48,7 @@ jobs:
       # and a page whose source is down this hour keeps its last good file (each page shows when it was read).
       - name: Previously published analysis files
         run: |
-          for f in conflict frontline refugees disasters elections summits treaties statements; do
+          for f in conflict frontline refugees disasters elections summits treaties statements defence risk regions; do
             curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/$f.json -o public/news/$f.json || echo "No published $f.json yet"
           done
       - run: npm run conflict
@@ -67,6 +67,17 @@ jobs:
         continue-on-error: true
       - run: npm run statements
         continue-on-error: true
+      - run: npm run defence
+        continue-on-error: true
+      # After the steps above: the score is built from their files.
+      - run: npm run risk
+        continue-on-error: true
+      # Once a day (the first run after midnight UTC); later runs keep that day's file. Same key rules as Summaries.
+      - name: Regional summaries
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run regions
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

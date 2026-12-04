@@ -43,10 +43,10 @@ export function Statements() {
           <>
             {state.file.failed.length > 0 && <p className="hint">Not reachable at the last check: {state.file.failed.map((c) => ministries[c]!.name).join(", ")}. Earlier statements stay listed.</p>}
             <div className="filters">
-              <div className="seg-toggle" role="group" aria-label="Ministry">
-                <button aria-pressed={ministry === ""} onClick={() => setMinistry("")}>All</button>
-                {Object.entries(ministries).map(([code, m]) => <button key={code} aria-pressed={ministry === code} title={m.name} onClick={() => setMinistry(code)}>{country(code).name}</button>)}
-              </div>
+              <select aria-label="Ministry" value={ministry} onChange={(e) => setMinistry(e.target.value)}>
+                <option value="">All {Object.keys(ministries).length} ministries</option>
+                {Object.entries(ministries).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([code, m]) => <option key={code} value={code}>{m.name}</option>)}
+              </select>
               <label className="hint" htmlFor="st-country">Naming</label>
               <CountrySelect id="st-country" value={named} onChange={setNamed} placeholder="Any country" />
               {named && <button className="textlink" onClick={() => setNamed("")}>Clear</button>}
@@ -71,7 +71,7 @@ export function Statements() {
                 {list.length > limit && <button className="btn ghost small" onClick={() => setLimit(limit + PAGE)}>Show {Math.min(PAGE, list.length - limit)} more</button>}
               </section>
             </div>
-            <p className="hint">Sources: {Object.values(ministries).map((m, i) => <span key={m.source}>{i > 0 && ", "}<a href={m.source} target="_blank" rel="noreferrer">{m.name}</a></span>)}. Ministries without a public feed or page that can be read automatically are not included yet.</p>
+            <p className="hint">Sources: {Object.values(ministries).map((m, i) => <span key={m.source}>{i > 0 && ", "}<a href={m.source} target="_blank" rel="noreferrer">{m.name}</a></span>)}. A statement without a date in its feed or link is dated when it was first seen here.</p>
           </>
         );
       })()}

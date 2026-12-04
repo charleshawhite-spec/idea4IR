@@ -783,3 +783,5 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
   .warmap-map { height: 380px }
   .warmap-list { height: auto; max-height: 420px }
 }
+.risk-big { margin: 0; font-size: 15px; color: var(--muted) }
+.risk-big b { font-family: var(--f-head); font-size: 34px; color: var(--ink) }

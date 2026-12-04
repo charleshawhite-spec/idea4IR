@@ -8,8 +8,9 @@ import { fmtChange, fmtFigure, fmtNumber, useMarkets } from "../lib/markets";
 import { useNews } from "../lib/news";
 import { outlet } from "../lib/outlets";
 import { useStore } from "../lib/store";
-import type { ConflictFile, ElectionsFile, RefugeesFile, StatementsFile, SummitsFile, TreatiesFile } from "../types";
+import type { ConflictFile, DefenceFigure, DefenceFile, ElectionsFile, RefugeesFile, RiskFile, StatementsFile, SummitsFile, TreatiesFile } from "../types";
 import { abroad } from "./Refugees";
+import { baseline } from "./Risk";
 import { useSanctions } from "./Sanctions";
 import { CAST_LABEL, useUnVotes } from "./UnVotes";
 
@@ -62,12 +63,35 @@ function Profile({ code }: { code: string }) {
   const votes = useUnVotes();
   const sanctions = useSanctions();
   const markets = useMarkets();
+  const defence = useNewsFile<DefenceFile>("defence.json");
+  const risk = useNewsFile<RiskFile>("risk.json");
   const today = new Date().toISOString().slice(0, 10);
   const articles = news.status === "ready" ? news.news.articles.filter((a) => a.countries.includes(code)).sort((x, y) => y.published.localeCompare(x.published)) : [];
   const articleIds = new Set(articles.map((a) => a.id));
 
   return (
     <div className="profile-grid">
+      <Box title="Risk score" link={["#risk", "All countries' risk"]}>
+        <Loaded state={risk} what="Risk scores">
+          {(f) => {
+            const s = f.scores[code]!;
+            const base = baseline(f);
+            const change = base ? s.score - (base.scores[code] ?? 0) : null;
+            return (
+              <>
+                <p className="risk-big"><b>{s.score}</b> / 100{change !== null && change !== 0 && <span className={change > 0 ? "c-n" : "c-y"}> {change > 0 ? "+" : "−"}{Math.abs(change)} since {shortDate(base!.date)}</span>}</p>
+                <dl className="facts">
+                  <dt>Conflict</dt><dd>{s.conflict} ({fmtCount(s.deaths)} deaths)</dd>
+                  <dt>Alarming headlines</dt><dd>{s.headlines} ({s.alarms} in 3 days)</dd>
+                  <dt>Election</dt><dd>{s.election}{s.electionInDays !== null && ` (in ${s.electionInDays} days)`}</dd>
+                  <dt>Sanctioned names</dt><dd>{s.sanctions} ({s.names})</dd>
+                </dl>
+              </>
+            );
+          }}
+        </Loaded>
+      </Box>
+
       <Box title="In the news" link={["#live", "All live headlines"]}>
         {news.status === "loading" && <p className="hint">Loading the news…</p>}
         {news.status === "error" && <p className="error">The news could not be loaded ({news.message}).</p>}
@@ -176,6 +200,27 @@ function Profile({ code }: { code: string }) {
             const list = f.matches.filter((m) => m.articles.some((a) => articleIds.has(a.id)));
             return list.length === 0 ? <p className="hint">No name on the US, UN, EU or UK lists appears in today's news about {name}.</p> : (
               <ul className="compact-list">{list.slice(0, 5).map((m) => <li key={m.name}><b>{m.name}</b><span className="hint">{m.confidence === "high" ? "High" : "Medium"} confidence · {m.lists.map((l) => l.list.toUpperCase()).join(", ")}</span></li>)}</ul>
+            );
+          }}
+        </Loaded>
+      </Box>
+
+      <Box title="Defence and arms trade">
+        <Loaded state={defence} what="SIPRI figures">
+          {(f) => {
+            const d = f.byCountry[code];
+            if (!d) return <p className="hint">SIPRI publishes no military spending or arms trade figures for {name}.</p>;
+            const tiv = (x: DefenceFigure | undefined) => (x ? `${fmtCount(Math.round(x.value / 1e6))} million TIV (${x.year})` : "–");
+            return (
+              <>
+                <dl className="facts">
+                  <dt>Military spending</dt><dd>{d.spending ? `$${(d.spending.value / 1e9).toFixed(1)} billion (${d.spending.year})` : "–"}</dd>
+                  <dt>Share of GDP</dt><dd>{d.share ? `${d.share.value.toFixed(1)}% (${d.share.year})` : "–"}</dd>
+                  <dt>Arms imports</dt><dd>{tiv(d.imports)}</dd>
+                  <dt>Arms exports</dt><dd>{tiv(d.exports)}</dd>
+                </dl>
+                <p className="hint">SIPRI, via the World Bank. Arms trade is in SIPRI trend-indicator values (TIV), which measure military capability transferred, not price.</p>
+              </>
             );
           }}
         </Loaded>
