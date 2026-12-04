@@ -145,6 +145,8 @@ export interface ConflictEvent {
   type: "State-based" | "Non-state" | "One-sided";
   sides: string;
   place: string;
+  lat: number;
+  lon: number;
   deaths: number; // UCDP's best estimate
   civilians: number;
 }
@@ -210,4 +212,10 @@ export interface StatementsFile {
   failed: string[]; // ministries that could not be read in the last run
   ministries: Record<string, { name: string; source: string }>;
   statements: Statement[];
+}
+
+/** public/news/frontline.json, from DeepStateMap via cyterat/deepstate-map-data (scripts/fetch-frontline.mjs). */
+export interface FrontlineFile {
+  fetchedAt: string;
+  ukraine: { date: string; area: GeoJSON.MultiPolygon };
 }

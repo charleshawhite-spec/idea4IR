@@ -48,10 +48,12 @@ jobs:
       # and a page whose source is down this hour keeps its last good file (each page shows when it was read).
       - name: Previously published analysis files
         run: |
-          for f in conflict refugees disasters elections summits treaties statements; do
+          for f in conflict frontline refugees disasters elections summits treaties statements; do
             curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/$f.json -o public/news/$f.json || echo "No published $f.json yet"
           done
       - run: npm run conflict
+        continue-on-error: true
+      - run: npm run frontline
         continue-on-error: true
       - run: npm run refugees
         continue-on-error: true

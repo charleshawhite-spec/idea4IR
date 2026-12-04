@@ -769,3 +769,17 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
   .nav-more-list { position: static; border: 0; padding: 0 0 0 14px; min-width: 0 }
   .nav-more summary { padding: 10px 0 }
 }
+
+/* War monitor on the front page: the map beside a short list of the latest reports. */
+.warmap { display: flex; flex-direction: column; gap: 10px }
+.warmap-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px }
+.warmap-map { height: 520px; border: 1px solid var(--line); background: var(--subtle) }
+.warmap-list { height: 520px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px }
+.warmap-list h3 { font-family: var(--f-head); font-size: 20px; margin: 0 }
+.warmap .leaflet-container { font-family: var(--f-body) }
+.warmap .tabs button { padding: 6px 10px }
+@media (max-width: 900px) {
+  .warmap-body { grid-template-columns: minmax(0, 1fr) }
+  .warmap-map { height: 380px }
+  .warmap-list { height: auto; max-height: 420px }
+}
