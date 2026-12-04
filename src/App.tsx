@@ -18,6 +18,12 @@ import { Markets } from "./pages/Markets";
 import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
 import { Sources } from "./pages/Sources";
+import { Conflict } from "./pages/Conflict";
+import { Country } from "./pages/Country";
+import { Summits } from "./pages/Summits";
+import { Elections } from "./pages/Elections";
+import { Refugees } from "./pages/Refugees";
+import { Statements } from "./pages/Statements";
 
 const NEEDS_PROFILE: Page[] = ["alerts", "focus", "sources", "notebook", "settings"];
 
@@ -47,6 +53,12 @@ export function App() {
           {page === "balance" && <Balance />}
           {page === "council" && <Council />}
           {page === "markets" && <Markets />}
+          {page === "conflict" && <Conflict />}
+          {page === "country" && <Country />}
+          {page === "summits" && <Summits />}
+          {page === "elections" && <Elections />}
+          {page === "refugees" && <Refugees />}
+          {page === "statements" && <Statements />}
           {page === "about" && <About />}
           {page === "settings" && <Settings />}
           </PageError>

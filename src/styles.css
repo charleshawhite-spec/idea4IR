@@ -735,3 +735,22 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
 .cs { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap }
 .cs input { width: 230px; max-width: 100% }
 .cs-hint { font-size: 13px; color: var(--muted) }
+/* Analysis pages: conflict, countries, summits, elections, refugees, statements */
+.data-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums }
+.data-table th { text-align: start; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); padding: 4px 8px 4px 0 }
+.data-table td { border-bottom: 1px solid var(--line); padding: 5px 8px 5px 0 }
+.data-table th:not(:first-child), .data-table td:not(:first-child) { text-align: end }
+.data-table tr.sel td { background: color-mix(in srgb, var(--mark) 25%, transparent) }
+.data-table .textlink { text-decoration: none; color: var(--ink); font-weight: 600; text-align: start }
+.profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; align-items: start }
+@media (max-width: 960px) { .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 640px) { .profile-grid { grid-template-columns: minmax(0, 1fr) } }
+.profile-grid .facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; font-size: 15px }
+.profile-grid .facts dt { color: var(--muted) }
+.profile-grid .facts dd { margin: 0; font-variant-numeric: tabular-nums }
+.months { display: flex; align-items: flex-end; gap: 3px; height: 56px }
+.months span { flex: 1; background: var(--accent); min-height: 1px }
+.months-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted) }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center }
+.stack-tight { display: flex; flex-direction: column; gap: 3px }
+.meetings .hint a { font-family: var(--f-body); font-size: inherit; font-weight: 400; color: inherit }
