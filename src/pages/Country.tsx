@@ -108,7 +108,7 @@ function Profile({ code }: { code: string }) {
                   <dt>Hosted from abroad</dt><dd>{hosted ? fmtCount(abroad(hosted)) : "–"}</dd>
                   <dt>Stateless</dt><dd>{hosted ? fmtCount(hosted.stateless) : "–"}</dd>
                 </dl>
-                <p className="hint">UNHCR, end of {f.year}.</p>
+                <p className="hint">UNHCR, {f.year} figures.</p>
               </>
             );
           }}

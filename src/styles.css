@@ -754,3 +754,18 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
 .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center }
 .stack-tight { display: flex; flex-direction: column; gap: 3px }
 .meetings .hint a { font-family: var(--f-body); font-size: inherit; font-weight: 400; color: inherit }
+/* "More" menu in the header: the less used pages */
+.nav-more { position: relative }
+.nav-more summary { list-style: none; cursor: pointer; font-family: var(--f-head); font-size: 17px; font-weight: 500; padding: 8px 0 6px; color: var(--mast-muted); border-bottom: 2px solid transparent }
+.nav-more summary::-webkit-details-marker { display: none }
+.nav-more summary::after { content: " ▾"; font-size: 12px }
+.nav-more[open] summary::after { content: " ▴" }
+.nav-more summary:hover, .nav-more[open] summary { color: var(--mast-ink) }
+.nav-more summary[aria-current="page"] { color: var(--mast-ink); border-bottom-color: var(--mark) }
+.nav-more-list { position: absolute; right: 0; top: 100%; z-index: 20; min-width: 200px; display: flex; flex-direction: column; background: var(--mast); border: 1px solid var(--mast-line); border-top: 3px solid var(--mark); padding: 6px 16px }
+.site-header .nav-more-list a { padding: 7px 0; border-bottom: 1px solid var(--mast-line) }
+.site-header .nav-more-list a:last-child { border-bottom: 0 }
+@media (max-width: 1120px) {
+  .nav-more-list { position: static; border: 0; padding: 0 0 0 14px; min-width: 0 }
+  .nav-more summary { padding: 10px 0 }
+}

@@ -1,7 +1,8 @@
 // Writes public/news/statements.json: statements by foreign ministries, kept over time. Each run adds the newest
 // items to the previously published file (downloaded by the workflow), so the history grows to a year.
-// US State Department and UK FCDO: their own RSS/Atom feeds. China's foreign ministry has no feed, so its
-// spokesperson page (fmprc.gov.cn) is read.
+// UK FCDO: its Atom feed. China's foreign ministry has no feed, so its spokesperson page (fmprc.gov.cn) is read.
+// The US State Department's feed refuses requests from GitHub's servers (HTTP 403), so it is not included.
+// A ministry that cannot be read this hour keeps what was read before, and the file names it so the page can say so.
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { countriesIn, plain, readFeed } from "./lib/feeds.mjs";
@@ -10,7 +11,6 @@ import { get, writeNews } from "./lib/http.mjs";
 const PREVIOUS = new URL("../public/news/statements.json", import.meta.url);
 const KEEP_DAYS = 366;
 const MINISTRIES = {
-  US: { name: "US State Department", feed: "https://www.state.gov/rss-feed/press-releases/feed/" },
   GB: { name: "UK Foreign Office (FCDO)", feed: "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=foreign-commonwealth-development-office" },
   CN: { name: "China's Foreign Ministry", page: "https://www.fmprc.gov.cn/eng/xw/fyrbt/" },
 };
@@ -35,10 +35,15 @@ async function china(code, url) {
   return found;
 }
 
-const latest = (await Promise.all(Object.entries(MINISTRIES).map(([code, m]) => (m.feed ? feed(code, m.feed) : china(code, m.page))))).flat();
+const codes = Object.keys(MINISTRIES);
+const results = await Promise.allSettled(Object.values(MINISTRIES).map((m, i) => (m.feed ? feed(codes[i], m.feed) : china(codes[i], m.page))));
+results.forEach((r, i) => r.status === "rejected" && console.error(`${codes[i]}: ${r.reason.message}`));
+const failed = codes.filter((_, i) => results[i].status === "rejected");
+if (failed.length === codes.length) throw new Error("No ministry could be read");
+const latest = results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
 const previous = existsSync(PREVIOUS) ? JSON.parse(readFileSync(PREVIOUS, "utf8")).statements : [];
 const cutoff = new Date(Date.now() - KEEP_DAYS * 86400000).toISOString();
 const merged = new Map([...previous, ...latest].map((s) => [s.id, s]));
 const statements = [...merged.values()].filter((s) => s.published >= cutoff).sort((a, b) => b.published.localeCompare(a.published));
-writeNews("statements.json", { ministries: Object.fromEntries(Object.entries(MINISTRIES).map(([c, m]) => [c, { name: m.name, source: m.feed ?? m.page }])), statements });
-console.log(`Read ${latest.length} statements, ${statements.length} kept`);
+writeNews("statements.json", { failed, ministries: Object.fromEntries(Object.entries(MINISTRIES).map(([c, m]) => [c, { name: m.name, source: m.feed ?? m.page }])), statements });
+console.log(`Read ${latest.length} statements, ${statements.length} kept${failed.length ? `; could not read ${failed.join(", ")}` : ""}`);

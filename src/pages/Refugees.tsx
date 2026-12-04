@@ -20,7 +20,7 @@ export function Refugees() {
       <div className="page-head">
         <h1>Refugees and emergencies</h1>
         <p className="hint">
-          People forced to flee, from the <a href="https://www.unhcr.org/refugee-statistics/" target="_blank" rel="noreferrer">UNHCR Refugee Data Finder</a>{unhcr.status === "ready" && `, end of ${unhcr.file.year}`}. UNHCR publishes yearly figures about six months after the year ends.
+          People forced to flee, from the <a href="https://www.unhcr.org/refugee-statistics/" target="_blank" rel="noreferrer">UNHCR Refugee Data Finder</a>{unhcr.status === "ready" && `, ${unhcr.file.year} figures`}, the newest year UNHCR has published.
           Current emergencies from <a href="https://reliefweb.int/disasters" target="_blank" rel="noreferrer">ReliefWeb</a> (UN OCHA), checked every hour.
         </p>
       </div>
