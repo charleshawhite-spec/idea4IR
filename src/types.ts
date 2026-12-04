@@ -136,3 +136,77 @@ export interface Company {
   sell: string[]; // customers are here
   goods: string[]; // words for what it moves or depends on: "oil", "wheat", "chips"
 }
+
+/** public/news/conflict.json, from the UCDP Candidate Events Dataset (scripts/fetch-conflict.mjs). */
+export interface ConflictEvent {
+  id: string;
+  date: string;
+  country: string; // ISO code
+  type: "State-based" | "Non-state" | "One-sided";
+  sides: string;
+  place: string;
+  deaths: number; // UCDP's best estimate
+  civilians: number;
+}
+export interface ConflictFile {
+  fetchedAt: string;
+  versions: string[];
+  from: string;
+  to: string;
+  byCountry: Record<string, { events: number; deaths: number; civilians: number }>;
+  events: ConflictEvent[]; // the deadliest events of each country
+}
+
+/** public/news/refugees.json, from the UNHCR Refugee Data Finder (scripts/fetch-refugees.mjs). */
+export interface Displaced {
+  refugees: number;
+  asylum_seekers: number;
+  idps: number;
+  oip: number; // others in need of international protection
+  stateless: number;
+}
+export interface RefugeesFile {
+  fetchedAt: string;
+  year: number;
+  origin: Record<string, Displaced>;
+  asylum: Record<string, Displaced>;
+}
+
+/** public/news/disasters.json, from ReliefWeb (scripts/fetch-disasters.mjs). */
+export interface DisastersFile {
+  fetchedAt: string;
+  disasters: { id: string; title: string; summary: string; url: string; published: string; countries: string[] }[];
+}
+
+/** public/news/elections.json and summits.json, from Wikidata. A date is exact only to its precision. */
+export type Precision = "day" | "month" | "year";
+export interface ElectionsFile {
+  fetchedAt: string;
+  elections: { id: string; name: string; date: string; precision: Precision; country: string; url: string }[];
+}
+export interface SummitsFile {
+  fetchedAt: string;
+  summits: { id: string; name: string; date: string; end: string | null; precision: Precision; country: string | null; url: string }[];
+}
+
+/** public/news/treaties.json, from the UN Treaty Collection's depositary notifications (scripts/fetch-treaties.mjs). */
+export interface TreatiesFile {
+  fetchedAt: string;
+  notifications: { id: string; date: string; participant: string; country: string | null; action: string; ref: string; treaty: string; url: string }[];
+}
+
+/** public/news/statements.json, foreign ministry statements kept over time (scripts/fetch-statements.mjs). */
+export interface Statement {
+  id: string;
+  ministry: string; // ISO code of the ministry's country
+  title: string;
+  summary: string;
+  url: string;
+  published: string;
+  countries: string[]; // other countries the statement names
+}
+export interface StatementsFile {
+  fetchedAt: string;
+  ministries: Record<string, { name: string; source: string }>;
+  statements: Statement[];
+}

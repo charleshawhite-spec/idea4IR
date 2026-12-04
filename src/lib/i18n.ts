@@ -11,7 +11,7 @@ const en = {
   "nav.news": "Headlines",
   "nav.focus": "Focus areas",
   "nav.sources": "Sources",
-  "nav.note": "Daily note", "nav.notebook": "Notebook", "nav.live": "Live", "nav.osint": "OSINT", "nav.sanctions": "Sanctions", "nav.business": "Business", "nav.balance": "Balance", "nav.council": "UN", "nav.markets": "Markets",
+  "nav.note": "Daily note", "nav.notebook": "Notebook", "nav.live": "Live", "nav.osint": "OSINT", "nav.sanctions": "Sanctions", "nav.business": "Business", "nav.balance": "Balance", "nav.council": "UN", "nav.markets": "Markets", "nav.country": "Countries", "nav.conflict": "Conflict", "nav.refugees": "Refugees", "nav.elections": "Elections", "nav.summits": "Summits", "nav.statements": "Statements",
   "nav.about": "How it works",
   "nav.settings": "Settings",
   "head.start": "Get started",
@@ -79,7 +79,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const fr: Record<Key, string> = {
-  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.notebook": "Carnet", "nav.live": "En direct", "nav.osint": "OSINT", "nav.sanctions": "Sanctions", "nav.business": "Entreprises", "nav.balance": "Équilibre", "nav.council": "ONU", "nav.markets": "Marchés", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
+  "nav.alerts": "Alertes", "nav.news": "À la une", "nav.focus": "Thèmes suivis", "nav.sources": "Sources", "nav.note": "Note du jour", "nav.notebook": "Carnet", "nav.live": "En direct", "nav.osint": "OSINT", "nav.sanctions": "Sanctions", "nav.business": "Entreprises", "nav.balance": "Équilibre", "nav.council": "ONU", "nav.markets": "Marchés", "nav.country": "Pays", "nav.conflict": "Conflits", "nav.refugees": "Réfugiés", "nav.elections": "Élections", "nav.summits": "Sommets", "nav.statements": "Déclarations", "nav.about": "Fonctionnement", "nav.settings": "Paramètres",
   "head.start": "Commencer", "head.theme": "Thème", "head.language": "Langue",
   "theme.light": "Clair", "theme.dark": "Sombre",
   "notice": "Actualités réelles de médias internationaux et régionaux, collectées toutes les quelques minutes.",
@@ -114,7 +114,7 @@ const fr: Record<Key, string> = {
 };
 
 const es: Record<Key, string> = {
-  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.notebook": "Cuaderno", "nav.live": "En vivo", "nav.osint": "OSINT", "nav.sanctions": "Sanciones", "nav.business": "Empresas", "nav.balance": "Equilibrio", "nav.council": "ONU", "nav.markets": "Mercados", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
+  "nav.alerts": "Alertas", "nav.news": "Titulares", "nav.focus": "Temas", "nav.sources": "Fuentes", "nav.note": "Nota diaria", "nav.notebook": "Cuaderno", "nav.live": "En vivo", "nav.osint": "OSINT", "nav.sanctions": "Sanciones", "nav.business": "Empresas", "nav.balance": "Equilibrio", "nav.council": "ONU", "nav.markets": "Mercados", "nav.country": "Países", "nav.conflict": "Conflictos", "nav.refugees": "Refugiados", "nav.elections": "Elecciones", "nav.summits": "Cumbres", "nav.statements": "Declaraciones", "nav.about": "Cómo funciona", "nav.settings": "Ajustes",
   "head.start": "Empezar", "head.theme": "Tema", "head.language": "Idioma",
   "theme.light": "Claro", "theme.dark": "Oscuro",
   "notice": "Noticias reales de medios internacionales y regionales, recogidas cada pocos minutos.",
@@ -149,7 +149,7 @@ const es: Record<Key, string> = {
 };
 
 const ar: Record<Key, string> = {
-  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.notebook": "دفتر الملاحظات", "nav.live": "مباشر", "nav.osint": "OSINT", "nav.sanctions": "العقوبات", "nav.business": "الأعمال", "nav.balance": "التوازن", "nav.council": "الأمم المتحدة", "nav.markets": "الأسواق", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
+  "nav.alerts": "التنبيهات", "nav.news": "العناوين", "nav.focus": "مجالات التركيز", "nav.sources": "المصادر", "nav.note": "المذكرة اليومية", "nav.notebook": "دفتر الملاحظات", "nav.live": "مباشر", "nav.osint": "OSINT", "nav.sanctions": "العقوبات", "nav.business": "الأعمال", "nav.balance": "التوازن", "nav.council": "الأمم المتحدة", "nav.markets": "الأسواق", "nav.country": "الدول", "nav.conflict": "النزاعات", "nav.refugees": "اللاجئون", "nav.elections": "الانتخابات", "nav.summits": "القمم", "nav.statements": "التصريحات", "nav.about": "طريقة العمل", "nav.settings": "الإعدادات",
   "head.start": "ابدأ", "head.theme": "المظهر", "head.language": "اللغة",
   "theme.light": "فاتح", "theme.dark": "داكن",
   "notice": "أخبار حقيقية من وسائل إعلام دولية وإقليمية تُجمع كل بضع دقائق.",
@@ -184,7 +184,7 @@ const ar: Record<Key, string> = {
 };
 
 const zh: Record<Key, string> = {
-  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.notebook": "笔记本", "nav.live": "实时", "nav.osint": "开源情报", "nav.sanctions": "制裁", "nav.business": "商业", "nav.balance": "平衡", "nav.council": "联合国", "nav.markets": "市场", "nav.about": "工作原理", "nav.settings": "设置",
+  "nav.alerts": "预警", "nav.news": "头条", "nav.focus": "关注领域", "nav.sources": "信息来源", "nav.note": "每日简报", "nav.notebook": "笔记本", "nav.live": "实时", "nav.osint": "开源情报", "nav.sanctions": "制裁", "nav.business": "商业", "nav.balance": "平衡", "nav.council": "联合国", "nav.markets": "市场", "nav.country": "国家", "nav.conflict": "冲突", "nav.refugees": "难民", "nav.elections": "选举", "nav.summits": "峰会", "nav.statements": "声明", "nav.about": "工作原理", "nav.settings": "设置",
   "head.start": "开始使用", "head.theme": "主题", "head.language": "语言",
   "theme.light": "浅色", "theme.dark": "深色",
   "notice": "每隔几分钟从国际和地区媒体收集的真实新闻。",
@@ -219,7 +219,7 @@ const zh: Record<Key, string> = {
 };
 
 const ru: Record<Key, string> = {
-  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.notebook": "Блокнот", "nav.live": "Лента", "nav.osint": "OSINT", "nav.sanctions": "Санкции", "nav.business": "Бизнес", "nav.balance": "Баланс", "nav.council": "ООН", "nav.markets": "Рынки", "nav.about": "Как это работает", "nav.settings": "Настройки",
+  "nav.alerts": "Оповещения", "nav.news": "Заголовки", "nav.focus": "Темы", "nav.sources": "Источники", "nav.note": "Сводка дня", "nav.notebook": "Блокнот", "nav.live": "Лента", "nav.osint": "OSINT", "nav.sanctions": "Санкции", "nav.business": "Бизнес", "nav.balance": "Баланс", "nav.council": "ООН", "nav.markets": "Рынки", "nav.country": "Страны", "nav.conflict": "Конфликты", "nav.refugees": "Беженцы", "nav.elections": "Выборы", "nav.summits": "Саммиты", "nav.statements": "Заявления", "nav.about": "Как это работает", "nav.settings": "Настройки",
   "head.start": "Начать", "head.theme": "Тема", "head.language": "Язык",
   "theme.light": "Светлая", "theme.dark": "Тёмная",
   "notice": "Реальные новости международных и региональных СМИ, собираются каждые несколько минут.",

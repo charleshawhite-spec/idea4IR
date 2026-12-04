@@ -13,11 +13,11 @@ function level(n: number, max: number): number {
  * World map shaded by how often each country is in the news. Countries without a count are drawn
  * as background. With onSelect, countries with news can be clicked.
  */
-export function WorldMap({ counts, unit, selected = null, onSelect, compact = false }: { counts: Record<string, number>; unit: [string, string]; selected?: string | null; onSelect?: (code: string) => void; compact?: boolean }) {
+export function WorldMap({ counts, unit, selected = null, onSelect, compact = false, label = "World map shaded by how much each country is in the news", hint = "Click a country to see only its stories." }: { counts: Record<string, number>; unit: [string, string]; selected?: string | null; onSelect?: (code: string) => void; compact?: boolean; label?: string; hint?: string }) {
   const max = Math.max(1, ...Object.values(counts));
   return (
     <figure className={`worldmap${compact ? " compact" : ""}`}>
-      <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} role="img" aria-label="World map shaded by how much each country is in the news">
+      <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} role="img" aria-label={label}>
         <path d={MAP.other} className="lv-x" />
         {Object.entries(PATHS).map(([code, d]) => {
           const n = counts[code];
@@ -35,7 +35,7 @@ export function WorldMap({ counts, unit, selected = null, onSelect, compact = fa
         <span className="key"><i className="lv-1" />Some</span>
         <span className="key"><i className="lv-2" />More</span>
         <span className="key"><i className="lv-3" />Most</span>
-        {onSelect && <span className="hint">Click a country to see only its stories.</span>}
+        {onSelect && <span className="hint">{hint}</span>}
       </figcaption>
     </figure>
   );

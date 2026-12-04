@@ -4,6 +4,9 @@ import { LANGS, useT, type Key, type Lang } from "../lib/i18n";
 import type { Page } from "../lib/route";
 import { useStore } from "../lib/store";
 
+// Pages that need a profile are shown in the menu only once the reader has one.
+const NEEDS_PROFILE: Page[] = ["alerts", "focus", "sources", "notebook"];
+
 const NAV: { page: Page; key: Key }[] = [
   { page: "alerts", key: "nav.alerts" },
   { page: "live", key: "nav.live" },
@@ -15,6 +18,12 @@ const NAV: { page: Page; key: Key }[] = [
   { page: "notebook", key: "nav.notebook" },
   { page: "markets", key: "nav.markets" },
   { page: "council", key: "nav.council" },
+  { page: "country", key: "nav.country" },
+  { page: "conflict", key: "nav.conflict" },
+  { page: "refugees", key: "nav.refugees" },
+  { page: "elections", key: "nav.elections" },
+  { page: "summits", key: "nav.summits" },
+  { page: "statements", key: "nav.statements" },
   { page: "business", key: "nav.business" },
   { page: "about", key: "nav.about" },
 ];
@@ -56,7 +65,7 @@ export function Header({ page }: { page: Page }) {
       </div>
       <div className="inner navrow">
         <nav id="site-menu" aria-label="Main">
-          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => n.page === "about" || n.page === "live" || n.page === "osint" || n.page === "sanctions" || n.page === "balance" || n.page === "council" || n.page === "markets" || n.page === "business")).map((n) => (
+          {(profile ? NAV.filter((n) => n.page !== "about") : NAV.filter((n) => !NEEDS_PROFILE.includes(n.page))).map((n) => (
             <a key={n.page} href={`#${n.page}`} aria-current={page === n.page ? "page" : undefined}>{t(n.key)}</a>
           ))}
         </nav>

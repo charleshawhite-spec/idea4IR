@@ -17,7 +17,14 @@
     "unvotes": "node scripts/fetch-unvotes.mjs",
     "osint": "node scripts/fetch-osint.mjs",
     "summaries": "node scripts/summarize.mjs",
-    "sanctions": "node scripts/fetch-sanctions.mjs"
+    "sanctions": "node scripts/fetch-sanctions.mjs",
+    "conflict": "node scripts/fetch-conflict.mjs",
+    "refugees": "node scripts/fetch-refugees.mjs",
+    "disasters": "node scripts/fetch-disasters.mjs",
+    "elections": "node scripts/fetch-elections.mjs",
+    "summits": "node scripts/fetch-summits.mjs",
+    "treaties": "node scripts/fetch-treaties.mjs",
+    "statements": "node scripts/fetch-statements.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

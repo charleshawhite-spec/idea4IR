@@ -43,6 +43,27 @@ jobs:
       - run: npm run unvotes
       - run: npm run feeds
       - run: npm run markets
+      # The analysis pages. Each source is read on its own, so one that is down leaves only its own page empty
+      # (the page says so) instead of stopping the whole site from updating.
+      # Treaty notifications and ministry statements build up over time: the published files are downloaded first.
+      - name: Previous treaties and statements
+        run: |
+          curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/treaties.json -o public/news/treaties.json || echo "No published treaties yet"
+          curl -sfL https://charleshawhite-spec.github.io/idea4IR/news/statements.json -o public/news/statements.json || echo "No published statements yet"
+      - run: npm run conflict
+        continue-on-error: true
+      - run: npm run refugees
+        continue-on-error: true
+      - run: npm run disasters
+        continue-on-error: true
+      - run: npm run elections
+        continue-on-error: true
+      - run: npm run summits
+        continue-on-error: true
+      - run: npm run treaties
+        continue-on-error: true
+      - run: npm run statements
+        continue-on-error: true
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
