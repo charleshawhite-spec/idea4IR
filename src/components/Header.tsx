@@ -17,7 +17,7 @@ const NAV: { page: Page; key: Key; more?: true }[] = [
   { page: "council", key: "nav.council" },
   { page: "markets", key: "nav.markets" },
   { page: "sanctions", key: "nav.sanctions" },
-  { page: "osint", key: "nav.osint", more: true },
+  { page: "osint", key: "nav.osint" },
   { page: "refugees", key: "nav.refugees", more: true },
   { page: "summits", key: "nav.summits", more: true },
   { page: "statements", key: "nav.statements", more: true },
