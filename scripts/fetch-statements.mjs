@@ -3,8 +3,10 @@
 // The ministries are in src/data/ministries.json: an RSS/Atom feed where the ministry has one, otherwise its news
 // page, from which the links matching the ministry's link pattern are taken. A page item's date comes from its link
 // when the link holds one (2026/12/03 or 20261203); otherwise it is the time the item was first seen.
-// The US State Department's own feed refuses requests from GitHub's servers (HTTP 403); the US Mission to the UN
-// stands in for it. A ministry that cannot be read this hour keeps what was read before, and the file names it.
+// Tried and left out (December 2026): from GitHub's servers the US State Department and US Mission to the UN,
+// India, Japan answer 403; Brazil's feed is 404; Pakistan, South Korea, Iran do not answer; Australia times out;
+// South Africa's feed is too deeply nested to parse; Germany's newsroom has no plain links.
+// A ministry that cannot be read this hour keeps what was read before, and the file names it.
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { countriesIn, plain, readFeed } from "./lib/feeds.mjs";
