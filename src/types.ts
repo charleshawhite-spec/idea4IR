@@ -207,6 +207,7 @@ export interface Statement {
 }
 export interface StatementsFile {
   fetchedAt: string;
+  failed: string[]; // ministries that could not be read in the last run
   ministries: Record<string, { name: string; source: string }>;
   statements: Statement[];
 }

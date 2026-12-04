@@ -41,6 +41,7 @@ export function Statements() {
         const first = statements.at(-1);
         return (
           <>
+            {state.file.failed.length > 0 && <p className="hint">Not reachable at the last check: {state.file.failed.map((c) => ministries[c]!.name).join(", ")}. Earlier statements stay listed.</p>}
             <div className="filters">
               <div className="seg-toggle" role="group" aria-label="Ministry">
                 <button aria-pressed={ministry === ""} onClick={() => setMinistry("")}>All</button>

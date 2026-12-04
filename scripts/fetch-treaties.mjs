@@ -14,10 +14,13 @@ const BY_NAME = new Map(countries.map((c) => [c.name.toLowerCase(), c.code]));
 const UN_NAMES = { "united kingdom of great britain and northern ireland": "GB", "united states of america": "US", "russian federation": "RU", "republic of korea": "KR", "democratic people's republic of korea": "KP", "iran (islamic republic of)": "IR", "syrian arab republic": "SY", "viet nam": "VN", "lao people's democratic republic": "LA", "republic of moldova": "MD", "united republic of tanzania": "TZ", "bolivia (plurinational state of)": "BO", "venezuela (bolivarian republic of)": "VE", "democratic republic of the congo": "CD", congo: "CG", "côte d'ivoire": "CI", "türkiye": "TR", "brunei darussalam": "BN", "cabo verde": "CV", "state of palestine": "PS", "holy see": "VA", "netherlands (kingdom of the)": "NL", "micronesia (federated states of)": "FM" };
 
 const html = await (await get(`${BASE}/pages/CNs.aspx?cnTab=tab1&clang=_en`)).text();
-const table = html.match(/<table[^>]*dgLatestCNs[\s\S]*?<\/table>/)?.[0];
-if (!table) throw new Error("No dgLatestCNs table on the UN Treaty Collection page");
-const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => c[1]));
-const head = rows[0].map((h) => plain(h));
+// The grid holds a pager row with its own nested table, so rows are read from the grid's start onwards and the
+// header is the row that names the columns.
+const start = html.search(/<table[^>]*dgLatestCNs/);
+if (start < 0) throw new Error("No dgLatestCNs table on the UN Treaty Collection page");
+const rows = [...html.slice(start).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => c[1]));
+const head = rows.map((r) => r.map(plain)).find((r) => r.includes("Date of Issuance"));
+if (!head) throw new Error("No header row naming \"Date of Issuance\" in the dgLatestCNs table");
 const col = (name) => {
   const i = head.indexOf(name);
   if (i < 0) throw new Error(`Column "${name}" not found; columns: ${head.join(" | ")}`);
@@ -25,7 +28,7 @@ const col = (name) => {
 };
 const [cDate, cNumber, cWho, cAction, cRef, cTreaty] = ["Date of Issuance", "CN Number", "Participant", "Action", "Treaty Reference", "Treaty in English"].map(col);
 
-const latest = rows.slice(1).filter((r) => r.length === head.length).map((r) => {
+const latest = rows.filter((r) => r.length === head.length && /^\d{2}\/\d{2}\/\d{4}$/.test(plain(r[cDate]))).map((r) => {
   const [d, m, y] = plain(r[cDate]).split("/");
   const who = plain(r[cWho]);
   const pdf = r.join(" ").match(/href="([^"]*-Eng\.pdf)"/i)?.[1];

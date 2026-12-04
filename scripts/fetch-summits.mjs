@@ -1,6 +1,6 @@
 // Writes public/news/summits.json: summits (G7, G20, ASEAN, AU, NATO and others) from two weeks ago to a year ahead,
-// from Wikidata. Wikidata's search finds the newest items called "summit" that carry a date; their dates, host
-// country and English Wikipedia article are then read.
+// from Wikidata. Wikidata's search finds the newest items called "summit" that carry a date or name this year or
+// the next; their dates, host country and English Wikipedia article are then read.
 import { countries } from "./lib/feeds.mjs";
 import { get, writeNews } from "./lib/http.mjs";
 import { precisionOf } from "./lib/wikidata.mjs";
@@ -10,8 +10,8 @@ const OURS = new Set(countries.map((c) => c.code));
 const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 const json = async (params) => (await get(API + params)).json();
 
-async function search(prop) {
-  const data = await json(`action=query&list=search&srsearch=${encodeURIComponent(`summit haswbstatement:${prop}`)}&srlimit=500&srsort=create_timestamp_desc`);
+async function search(query) {
+  const data = await json(`action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=500&srsort=create_timestamp_desc`);
   return data.query.search.map((s) => s.title);
 }
 async function entities(ids) {
@@ -21,7 +21,9 @@ async function entities(ids) {
 }
 const claim = (e, p) => e.claims?.[p]?.[0]?.mainsnak?.datavalue?.value;
 
-const ids = [...new Set([...(await search("P580")), ...(await search("P585"))])];
+const year = new Date().getUTCFullYear();
+const queries = ["summit haswbstatement:P580", "summit haswbstatement:P585", `summit ${year}`, `summit ${year + 1}`];
+const ids = [...new Set((await Promise.all(queries.map(search))).flat())];
 const found = Object.values(await entities(ids)).flatMap((e) => {
   const label = e.labels?.en?.value;
   const time = claim(e, "P580") ?? claim(e, "P585");
@@ -41,3 +43,4 @@ const summits = found
 if (summits.length === 0) throw new Error(`None of the ${ids.length} Wikidata summit items falls in the coming year`);
 writeNews("summits.json", { summits });
 console.log(`Wrote ${summits.length} summits (from ${ids.length} Wikidata items)`);
+for (const s of summits) console.log(`  ${s.date} ${s.name}`);
