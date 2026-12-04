@@ -12,7 +12,8 @@ import { WAR_COUNTRIES } from "../lib/places";
 import { useStore } from "../lib/store";
 import { locate, type Place } from "../lib/warmap";
 import type { OsintFile, Post } from "../pages/Osint";
-import type { Article, ConflictFile, FrontlineFile } from "../types";
+import CENTROIDS from "../data/centroids.json";
+import type { Article, ConflictFile, FiresFile, FlightsFile, FrontlineFile, OutagesFile } from "../types";
 
 const THEATRES: { name: string; bounds: L.LatLngBoundsExpression }[] = [
   { name: "All wars", bounds: [[-6, -20], [56, 100]] },
@@ -34,6 +35,8 @@ const LIST = 12;
 type Report = { at: string; place: Place } & ({ kind: "news"; a: Article } | { kind: "osint"; p: Post });
 
 const idsOf = (f: OsintFile) => f.posts.map((p) => p.id);
+const flightIds = (f: FlightsFile) => f.flights.map((a) => a.hex);
+const POINT = CENTROIDS as unknown as Record<string, [number, number]>;
 const recent = (iso: string) => Date.now() - Date.parse(iso) < HOURS * 3600_000;
 const atWar = (codes: string[]) => codes.filter((c) => WARS.has(c));
 
@@ -51,12 +54,15 @@ export function WarMap() {
   const { state: osint } = useLiveFile<OsintFile>("osint.json", idsOf);
   const front = useNewsFile<FrontlineFile>("frontline.json");
   const conflict = useNewsFile<ConflictFile>("conflict.json");
+  const fires = useNewsFile<FiresFile>("fires.json");
+  const outages = useNewsFile<OutagesFile>("outages.json");
+  const { state: flights } = useLiveFile<FlightsFile>("flights.json", flightIds);
   const { theme } = useStore();
   const [theatre, setTheatre] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<L.Map | null>(null);
-  const [layers] = useState(() => ({ front: L.layerGroup(), reports: L.layerGroup(), ucdp: L.layerGroup() }));
+  const [layers] = useState(() => ({ front: L.layerGroup(), reports: L.layerGroup(), ucdp: L.layerGroup(), fires: L.layerGroup(), flights: L.layerGroup(), outages: L.layerGroup() }));
 
   const reports = useMemo(() => {
     const out: Report[] = [];
@@ -88,6 +94,9 @@ export function WarMap() {
     L.control.layers(undefined, {
       "Occupied area (DeepStateMap)": layers.front.addTo(m),
       [`Reports, last ${HOURS} hours`]: layers.reports.addTo(m),
+      "Fires seen by satellite, 24 hours (NASA)": layers.fires.addTo(m),
+      "Military aircraft (adsb.fi)": layers.flights.addTo(m),
+      "Internet outages (IODA)": layers.outages.addTo(m),
       "Deadliest recorded events (UCDP)": layers.ucdp.addTo(m),
     }, { collapsed: true }).addTo(m);
     setMap(m);
@@ -128,6 +137,40 @@ export function WarMap() {
         .addTo(layers.ucdp);
     }
   }, [conflict, layers]);
+
+  useEffect(() => {
+    layers.fires.clearLayers();
+    if (fires.status !== "ready") return;
+    for (const f of fires.file.fires) {
+      L.circleMarker([f.lat, f.lon], { radius: 2.5, stroke: false, fillColor: "#E67E22", fillOpacity: 0.85 })
+        .bindTooltip(`Fire or heat spot · ${ago(f.at)} · ${Math.round(f.frp)} MW`)
+        .addTo(layers.fires);
+    }
+  }, [fires, layers]);
+
+  useEffect(() => {
+    layers.flights.clearLayers();
+    if (flights.status !== "ready") return;
+    for (const a of flights.file.flights) {
+      const icon = L.divIcon({ className: "plane", html: `<span style="transform:rotate(${(a.track ?? 90) - 90}deg)">✈</span>`, iconSize: [16, 16] });
+      const name = [a.callsign, a.type, a.reg].filter(Boolean).join(" · ") || a.hex;
+      L.marker([a.lat, a.lon], { icon, keyboard: false })
+        .bindTooltip(`${name}${a.alt === null ? "" : ` · ${a.alt.toLocaleString()} ft`}`)
+        .addTo(layers.flights);
+    }
+  }, [flights, layers]);
+
+  useEffect(() => {
+    layers.outages.clearLayers();
+    if (outages.status !== "ready") return;
+    for (const o of outages.file.outages) {
+      const at = POINT[o.country];
+      if (!at) continue; // Tuvalu: too small to pin
+      L.circleMarker(at, { radius: 14, color: "#6C3483", weight: 2, dashArray: "4 3", fillColor: "#8E44AD", fillOpacity: 0.15 })
+        .bindTooltip(`${country(o.country).name}: internet outage signals in the last 24 hours (IODA score ${o.score.toLocaleString()})`)
+        .addTo(layers.outages);
+    }
+  }, [outages, layers]);
 
   useEffect(() => {
     layers.reports.clearLayers();
@@ -173,12 +216,14 @@ export function WarMap() {
           </ol>
         </aside>
       </div>
-      <p className="hint">
-        Red pins: news and OSINT posts from the last {HOURS} hours, placed at the first town they name (matched automatically against <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>, so a pin shows where a report is about, not a confirmed strike).
-        {" "}Shaded red: Russian-occupied Ukraine from <a href="https://deepstatemap.live/" target="_blank" rel="noreferrer">DeepStateMap</a>{front.status === "ready" && `, ${shortDate(front.file.ukraine.date)}`}, via <a href="https://github.com/cyterat/deepstate-map-data" target="_blank" rel="noreferrer">deepstate-map-data</a>.
-        {" "}No free, openly reusable control map exists for the other wars, so they show reports only.
-        {" "}Grey dots: the deadliest events recorded by <a href="https://ucdp.uu.se/" target="_blank" rel="noreferrer">UCDP</a>, about a month behind. Click the map to zoom with the scroll wheel.
-      </p>
+      <ul className="warmap-key hint">
+        <li><i className="k-report" />News and OSINT from the last {HOURS} hours, at the first town they name (found automatically, so not a confirmed strike)</li>
+        <li><i className="k-front" />Russian-occupied Ukraine, <a href="https://deepstatemap.live/" target="_blank" rel="noreferrer">DeepStateMap</a>{front.status === "ready" && ` ${shortDate(front.file.ukraine.date)}`} via <a href="https://github.com/cyterat/deepstate-map-data" target="_blank" rel="noreferrer">deepstate-map-data</a>. No free control map exists for the other wars</li>
+        <li><i className="k-fire" />Fires and heat spots seen by <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noreferrer">NASA FIRMS</a> satellites in 24 hours, near the front lines only (often strikes, shelling or burning depots)</li>
+        <li><span className="k-plane">✈</span>Military aircraft broadcasting their position, from <a href="https://adsb.fi/" target="_blank" rel="noreferrer">adsb.fi</a>; most combat aircraft switch this off</li>
+        <li><i className="k-outage" />Countries with internet outage signals in 24 hours, from <a href="https://ioda.inetintel.cc.gatech.edu/" target="_blank" rel="noreferrer">IODA</a>{outages.status === "ready" && `: ${outages.file.outages.map((o) => country(o.country).name).join(", ") || "none"}`}</li>
+        <li><i className="k-ucdp" />Deadliest events recorded by <a href="https://ucdp.uu.se/" target="_blank" rel="noreferrer">UCDP</a>, about a month behind. Turn layers on and off with the button at the top right; click the map to zoom with the scroll wheel</li>
+      </ul>
     </div>
   );
 }

@@ -257,3 +257,21 @@ export interface RegionsFile {
   generatedAt: string;
   regions: { name: string; summary: string; stories: { title: string; url: string; country: string; outlets: number }[] }[];
 }
+
+/** public/news/fires.json, from NASA FIRMS (scripts/fetch-fires.mjs). */
+export interface FiresFile {
+  fetchedAt: string;
+  fires: { lat: number; lon: number; at: string; frp: number }[]; // frp: fire radiative power, megawatts
+}
+
+/** public/news/outages.json, from IODA (scripts/fetch-outages.mjs). */
+export interface OutagesFile {
+  fetchedAt: string;
+  outages: { country: string; score: number; events: number }[];
+}
+
+/** flights.json on the live branch, from adsb.fi (scripts/fetch-flights.mjs). */
+export interface FlightsFile {
+  fetchedAt: string;
+  flights: { hex: string; callsign: string; type: string; reg: string; lat: number; lon: number; alt: number | null; track: number | null }[];
+}
