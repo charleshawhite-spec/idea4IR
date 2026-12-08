@@ -9,7 +9,6 @@ import { useLiveFile } from "../lib/live";
 import { useNews } from "../lib/news";
 import { outlet } from "../lib/outlets";
 import { WAR_COUNTRIES } from "../lib/places";
-import { useStore } from "../lib/store";
 import { locate, type Place } from "../lib/warmap";
 import type { OsintFile, Post } from "../pages/Osint";
 import CENTROIDS from "../data/centroids.json";
@@ -57,7 +56,6 @@ export function WarMap() {
   const fires = useNewsFile<FiresFile>("fires.json");
   const outages = useNewsFile<OutagesFile>("outages.json");
   const { state: flights } = useLiveFile<FlightsFile>("flights.json", flightIds);
-  const { theme } = useStore();
   const [theatre, setTheatre] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -106,15 +104,15 @@ export function WarMap() {
     };
   }, [layers]);
 
+  // OpenStreetMap's own tiles: free and keyless, credited as its tile policy asks. Dark mode inverts them in CSS.
   useEffect(() => {
     if (!map) return;
-    const tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${theme === "dark" ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: "abcd",
+    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 13,
     }).addTo(map);
     return () => void tiles.remove();
-  }, [map, theme]);
+  }, [map]);
 
   useEffect(() => {
     map?.fitBounds(THEATRES[theatre]!.bounds);
