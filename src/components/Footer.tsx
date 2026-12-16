@@ -26,6 +26,7 @@ export function Footer() {
           <a href="#council">{t("nav.council")}</a>
           <a href="#country">{t("nav.country")}</a>
           <a href="#conflict">{t("nav.conflict")}</a>
+          <a href="#aviation">{t("nav.aviation")}</a>
           <a href="#refugees">{t("nav.refugees")}</a>
           <a href="#elections">{t("nav.elections")}</a>
           <a href="#summits">{t("nav.summits")}</a>

@@ -796,3 +796,4 @@ h1, h2 { font-family: var(--f-head); font-weight: 700; letter-spacing: 0 }
 .warmap .plane { color: #1F4E79; font-size: 15px; line-height: 16px; text-align: center; text-shadow: 0 0 2px #fff }
 .warmap .plane span { display: inline-block }
 :root[data-theme="dark"] .warmap .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) }
+.warn-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center }

@@ -33,7 +33,8 @@
     "elections": "node scripts/fetch-elections.mjs",
     "summits": "node scripts/fetch-summits.mjs",
     "treaties": "node scripts/fetch-treaties.mjs",
-    "statements": "node scripts/fetch-statements.mjs"
+    "statements": "node scripts/fetch-statements.mjs",
+    "aviation": "node scripts/fetch-aviation.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
@@ -48,6 +49,7 @@
     "all-the-cities": "^3.1.0",
     "d3-geo": "^3.1.2",
     "fast-xml-parser": "^4.5.7",
+    "h3-js": "^4.5.0",
     "i18n-iso-countries": "^7.14.0",
     "topojson-client": "^3.1.0",
     "typescript": "5.6",
