@@ -275,3 +275,10 @@ export interface FlightsFile {
   fetchedAt: string;
   flights: { hex: string; callsign: string; type: string; reg: string; lat: number; lon: number; alt: number | null; track: number | null }[];
 }
+
+/** public/news/aviation.json, from EASA and gpsjam.org (scripts/fetch-aviation.mjs). */
+export interface AviationFile {
+  fetchedAt: string;
+  warnings: { kind: "czib" | "note"; title: string; number: string; issued: string | null; revised: string | null; until: string | null; airspace: string; advice: string; avoid: boolean; url: string }[];
+  gps: { date: string; hexes: { level: "high" | "medium"; share: number; aircraft: number; country: string; ring: [number, number][] }[] };
+}

@@ -19,6 +19,7 @@ import { Settings } from "./pages/Settings";
 import { Setup } from "./pages/Setup";
 import { Sources } from "./pages/Sources";
 import { Conflict } from "./pages/Conflict";
+import { Aviation } from "./pages/Aviation";
 import { Country } from "./pages/Country";
 import { Summits } from "./pages/Summits";
 import { Elections } from "./pages/Elections";
@@ -56,6 +57,7 @@ export function App() {
           {page === "council" && <Council />}
           {page === "markets" && <Markets />}
           {page === "conflict" && <Conflict />}
+          {page === "aviation" && <Aviation />}
           {page === "country" && <Country />}
           {page === "summits" && <Summits />}
           {page === "elections" && <Elections />}

@@ -13,6 +13,7 @@ const NAV: { page: Page; key: Key; more?: true }[] = [
   { page: "live", key: "nav.live" },
   { page: "country", key: "nav.country" },
   { page: "conflict", key: "nav.conflict" },
+  { page: "aviation", key: "nav.aviation" },
   { page: "elections", key: "nav.elections" },
   { page: "council", key: "nav.council" },
   { page: "markets", key: "nav.markets" },
